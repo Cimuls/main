@@ -1,316 +1,173 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Elvano Station: rental PS3, PS4, Steam Deck, tempat mabar, turnamen komunitas, loyalty card, dan WiFi gaming di Gembongan Mekar.">
-    <title>ELVANO STATION — Rental PlayStation, Mabar & Komunitas</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Rajdhani, Orbitron, Barlow Condensed & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        obsidian: '#080B12',
-                        surface: '#151B27',
-                        borderline: '#252D3A',
-                        eblue: {
-                            DEFAULT: '#0866FF',
-                            dark: '#0047AB',
-                            accent: '#00A3FF'
-                        },
-                        lime: {
-                            DEFAULT: '#B7FF00',
-                            dark: '#78B900',
-                            accent: '#D4FF66'
-                        },
-                        fox: {
-                            DEFAULT: '#FF7518',
-                            dark: '#C94D13',
-                            accent: '#FFAA55'
-                        }
-                    },
-                    fontFamily: {
-                        display: ['Orbitron', '"Barlow Condensed"', 'sans-serif'],
-                        heading: ['Rajdhani', '"Barlow Condensed"', 'sans-serif'],
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Latar Belakang Obsidian + Pola Kisi Heksagonal & Garis Diagonal */
-        body {
-            background-color: #080B12;
-            color: #FFFFFF;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-            background-image:
-                radial-gradient(circle at 12% 10%, rgba(8, 102, 255, 0.16) 0%, transparent 42%),
-                radial-gradient(circle at 88% 85%, rgba(255, 117, 24, 0.10) 0%, transparent 40%),
-                radial-gradient(circle at 50% 50%, rgba(183, 255, 0, 0.04) 0%, transparent 55%),
-                url("data:image/svg+xml,%3Csvg width='56' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23252D3A' stroke-opacity='0.35' stroke-width='1'/%3E%3C/svg%3E");
-        }
-
-        /* Potongan Sudut Geometris Tajam */
-        .clip-angled {
-            clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
-        }
-        .clip-angled-sm {
-            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-        }
-        .clip-btn {
-            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-        }
-
-        /* Efek Sudut Siku HUD */
-        .hud-box {
-            position: relative;
-            background: rgba(21, 27, 39, 0.90);
-            border: 1px solid #252D3A;
-            backdrop-filter: blur(12px);
-        }
-        .hud-box::before, .hud-box::after {
-            content: '';
-            position: absolute;
-            width: 14px;
-            height: 14px;
-            pointer-events: none;
-        }
-        .hud-box::before {
-            top: -1px; left: -1px;
-            border-top: 2px solid #B7FF00;
-            border-left: 2px solid #B7FF00;
-        }
-        .hud-box::after {
-            bottom: -1px; right: -1px;
-            border-bottom: 2px solid #0866FF;
-            border-right: 2px solid #0866FF;
-        }
-
-        /* Glow Neon Terkendali */
-        .glow-blue { box-shadow: 0 0 22px rgba(8, 102, 255, 0.35); }
-        .glow-lime { box-shadow: 0 0 18px rgba(183, 255, 0, 0.28); }
-        .glow-fox  { box-shadow: 0 0 20px rgba(255, 117, 24, 0.32); }
-        .text-glow-blue { text-shadow: 0 0 14px rgba(8, 102, 255, 0.75); }
-        .text-glow-lime { text-shadow: 0 0 12px rgba(183, 255, 0, 0.55); }
-
-        /* Diagonal Speed Lines */
-        .diagonal-lines {
-            background: repeating-linear-gradient(
-                -45deg,
-                rgba(8, 102, 255, 0.06),
-                rgba(8, 102, 255, 0.06) 8px,
-                transparent 8px,
-                transparent 18px
-            );
-        }
-
-        /* Scrollbar */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #080B12; }
-        ::-webkit-scrollbar-thumb { background: #252D3A; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #0866FF; }
-
-        /* View Animation */
-        .view-section { animation: fadeInUp 0.3s ease-out forwards; }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes pulse-live {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.45); opacity: 0.4; }
-        }
-        .live-dot { animation: pulse-live 1.7s infinite; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Elvano Station — rental PS3, PS4, Steam Deck, tempat mabar, booking gaming, turnamen komunitas, dan member rewards di Gembongan Mekar.">
+  <title>ELVANO STATION — Rental PlayStation & Gaming Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="min-h-screen flex flex-col selection:bg-eblue selection:text-white">
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Elvano Station beranda">
+      <img class="brand-logo" src="assets/logo_elvano.png" alt="Logo rubah Elvano Station">
+      <span>ELVANO <b>STATION</b></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+    <nav class="nav" id="mainNav" aria-label="Navigasi utama">
+      <a href="index.html" aria-current="page">Beranda</a>
+      <a href="booking.html">Booking</a>
+      <a href="tournament.html">Turnamen</a>
+      <a href="member.html">Member</a>
+      <a class="nav-cta" href="booking.html">Booking Sekarang</a>
+    </nav>
+  </header>
 
-    <!-- ==================== STICKY HUD NAVBAR ==================== -->
-    <header class="sticky top-0 z-50 bg-obsidian/92 backdrop-blur-md border-b border-borderline">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 md:h-20">
-                <!-- Brand Logo: SVG Fox 'ES' Emblem -->
-                <button onclick="switchView('home')" class="flex items-center gap-3 group focus:outline-none">
-                    <div class="w-11 h-11 clip-angled-sm bg-gradient-to-br from-surface via-obsidian to-eblue-dark/60 flex items-center justify-center border border-eblue-accent/70 glow-blue transition-transform group-hover:scale-105">
-                        <!-- Custom Fox + ES Geometric Emblem -->
-                        <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Fox Ears & Face Contour -->
-                            <path d="M8 8L18 16H30L40 8L38 24L24 41L10 24L8 8Z" fill="#151B27" stroke="#FF7518" stroke-width="2.2" stroke-linejoin="miter"/>
-                            <path d="M11 11L17 16L13 21L11 11Z" fill="#FF7518"/>
-                            <path d="M37 11L31 16L35 21L37 11Z" fill="#FF7518"/>
-                            <!-- Stylized ES Monogram -->
-                            <path d="M16 21H23V23.5H19V25.5H22.5V28H19V30H23V32.5H16V21Z" fill="#B7FF00"/>
-                            <path d="M25.5 21H32V23.5H28.5V25.5H32V32.5H25.5V30H29V28H25.5V21Z" fill="#0866FF"/>
-                        </svg>
-                    </div>
-                    <div class="text-left">
-                        <div class="font-display font-black text-lg md:text-xl tracking-wider uppercase leading-none text-white">
-                            ELVANO <span class="text-lime text-glow-lime">STATION</span>
-                        </div>
-                        <div class="text-[10px] tracking-[0.22em] text-fox uppercase font-heading font-bold">
-                            Rental PlayStation & Gaming Community
-                        </div>
-                    </div>
-                </button>
-
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
-                    <button data-nav="home" onclick="switchView('home')" class="nav-btn px-3.5 py-2 font-heading font-bold uppercase tracking-wider text-sm transition-all border-b-2">
-                        <i class="fa-solid fa-house mr-1.5"></i>Beranda
-                    </button>
-                    <button data-nav="booking" onclick="switchView('booking')" class="nav-btn px-3.5 py-2 font-heading font-bold uppercase tracking-wider text-sm transition-all border-b-2">
-                        <i class="fa-solid fa-gamepad mr-1.5"></i>Booking
-                    </button>
-                    <button data-nav="tournament" onclick="switchView('tournament')" class="nav-btn px-3.5 py-2 font-heading font-bold uppercase tracking-wider text-sm transition-all border-b-2">
-                        <i class="fa-solid fa-trophy mr-1.5"></i>Turnamen
-                    </button>
-                    <button data-nav="member" onclick="switchView('member')" class="nav-btn px-3.5 py-2 font-heading font-bold uppercase tracking-wider text-sm transition-all border-b-2">
-                        <i class="fa-solid fa-id-card mr-1.5"></i>Member
-                    </button>
-                    <button data-nav="admin" onclick="switchView('admin')" class="nav-btn px-3.5 py-2 font-heading font-bold uppercase tracking-wider text-sm transition-all border-b-2 text-fox">
-                        <i class="fa-solid fa-shield-halved mr-1.5"></i>Admin
-                    </button>
-                </nav>
-
-                <!-- CTA & Mobile Toggle -->
-                <div class="flex items-center gap-3">
-                    <button onclick="switchView('booking')" class="hidden sm:inline-flex items-center gap-2 bg-eblue hover:bg-eblue-accent text-white font-display font-bold text-xs uppercase tracking-wider px-4 py-2.5 clip-btn glow-blue transition-all">
-                        <span class="w-2 h-2 rounded-full bg-lime live-dot"></span>
-                        BOOKING SEKARANG
-                    </button>
-                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 text-gray-300 hover:text-white border border-borderline bg-surface rounded">
-                        <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
-                    </button>
-                </div>
-            </div>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> RENTAL PLAYSTATION • MABAR • KOMUNITAS</p>
+        <h1>PLAY MORE.<br><em>LIVE THE GAME.</em></h1>
+        <p class="hero-text">Tempat mabar dan gaming lokal untuk menikmati game favorit, bermain bersama teman, dan jadi bagian dari komunitas Elvano Station.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="booking.html"><i class="fa-solid fa-bolt"></i> BOOKING SLOT</a>
+          <a class="button button-outline" href="tournament.html"><i class="fa-solid fa-trophy"></i> LIHAT TURNAMEN</a>
         </div>
-
-        <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-borderline bg-surface/95 backdrop-blur-lg">
-            <div class="px-4 py-3 space-y-1">
-                <button onclick="switchView('home'); toggleMobileMenu()" class="w-full text-left px-4 py-3 font-heading font-bold uppercase tracking-wider text-sm flex items-center gap-3 hover:bg-obsidian/60">
-                    <i class="fa-solid fa-house w-5 text-eblue-accent"></i> Beranda
-                </button>
-                <button onclick="switchView('booking'); toggleMobileMenu()" class="w-full text-left px-4 py-3 font-heading font-bold uppercase tracking-wider text-sm flex items-center gap-3 hover:bg-obsidian/60">
-                    <i class="fa-solid fa-gamepad w-5 text-lime"></i> Booking
-                </button>
-                <button onclick="switchView('tournament'); toggleMobileMenu()" class="w-full text-left px-4 py-3 font-heading font-bold uppercase tracking-wider text-sm flex items-center gap-3 hover:bg-obsidian/60">
-                    <i class="fa-solid fa-trophy w-5 text-fox"></i> Turnamen
-                </button>
-                <button onclick="switchView('member'); toggleMobileMenu()" class="w-full text-left px-4 py-3 font-heading font-bold uppercase tracking-wider text-sm flex items-center gap-3 hover:bg-obsidian/60">
-                    <i class="fa-solid fa-id-card w-5 text-eblue-accent"></i> Member
-                </button>
-                <button onclick="switchView('admin'); toggleMobileMenu()" class="w-full text-left px-4 py-3 font-heading font-bold uppercase tracking-wider text-sm flex items-center gap-3 hover:bg-obsidian/60 text-fox">
-                    <i class="fa-solid fa-shield-halved w-5"></i> Admin
-                </button>
-            </div>
+        <p class="tagline">PLAY <i>•</i> CONNECT <i>•</i> REPEAT</p>
+      </div>
+      <div class="hero-art">
+        <div class="art-frame">
+          <img src="assets/logo_elvano.png" alt="Maskot rubah Elvano Station">
         </div>
-    </header>
+        <span class="art-label">ELVANO FOXES / GAMING COMMUNITY</span>
+      </div>
+    </section>
 
-    <!-- ==================== MAIN CONTENT ==================== -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
+    <section class="stats-strip" aria-label="Informasi Elvano Station">
+      <div class="stat"><span>PLATFORM</span><strong>PS3 • PS4</strong><small>STEAM DECK</small></div>
+      <div class="stat"><span>JAM OPERASIONAL</span><strong>07.30–21.00</strong><small>SETIAP HARI</small></div>
+      <div class="stat"><span>LOKASI</span><strong>GEMBONGAN</strong><small>MEKAR</small></div>
+      <div class="stat"><span>COMMUNITY</span><strong>PLAY TOGETHER</strong><small>EVENT & MABAR</small></div>
+    </section>
 
-        <!-- ==================== 1. BERANDA (index.html) ==================== -->
-        <section id="view-home" class="view-section space-y-12">
-            <!-- Hero Section -->
-            <div class="hud-box clip-angled p-6 md:p-12 overflow-hidden relative diagonal-lines">
-                <div class="absolute -right-24 -top-24 w-72 h-72 bg-eblue/20 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-fox/15 rounded-full blur-3xl pointer-events-none"></div>
+    <section class="section" id="services">
+      <div class="section-heading">
+        <p class="eyebrow">CHOOSE YOUR PLAY</p>
+        <h2>LAYANAN <em>ELVANO</em></h2>
+        <p>Pilih perangkat dan pengalaman bermain yang paling cocok untuk sesi gaming kamu.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <i class="fa-solid fa-gamepad service-icon" aria-hidden="true"></i>
+          <h3>PLAYSTATION 3</h3>
+          <p>Main game favorit dan seru-seruan bareng teman dengan pilihan game multiplayer.</p>
+        </article>
+        <article class="service-card">
+          <i class="fa-solid fa-tv service-icon" aria-hidden="true"></i>
+          <h3>PLAYSTATION 4</h3>
+          <p>Nikmati pengalaman gaming generasi lebih baru untuk bermain sendiri atau mabar.</p>
+        </article>
+        <article class="service-card">
+          <i class="fa-solid fa-gamepad service-icon" aria-hidden="true"></i>
+          <h3>STEAM DECK</h3>
+          <p>Jelajahi pengalaman PC gaming dalam perangkat handheld yang praktis.</p>
+        </article>
+        <article class="service-card">
+          <i class="fa-solid fa-users service-icon" aria-hidden="true"></i>
+          <h3>COMMUNITY</h3>
+          <p>Ikuti event, turnamen, dan aktivitas komunitas gaming Elvano Station.</p>
+        </article>
+      </div>
+    </section>
 
-                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-7 space-y-5">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-obsidian/80 border border-lime/50 text-[11px] font-heading font-bold uppercase tracking-[0.18em] text-lime">
-                            <span class="w-2 h-2 rounded-full bg-lime live-dot"></span>
-                            RENTAL PLAYSTATION • MABAR • KOMUNITAS
-                        </div>
-                        <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.04]">
-                            ELVANO <span class="text-lime text-glow-lime">STATION</span>
-                        </h1>
-                        <p class="text-gray-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-                            Tempat mabar dan gaming lokal dengan pilihan <span class="text-white font-semibold"><span class="text-white font-semibold">PS3</span>, <span class="text-white font-semibold">PS4</span>, dan <span class="text-white font-semibold">Steam Deck</span>. Main bareng teman, pilih game favorit, dan nikmati suasana Elvano Station.
-                        </p>
-                        <div class="flex flex-wrap gap-4 pt-2">
-                            <button onclick="switchView('booking')" class="bg-lime hover:bg-lime-accent text-obsidian font-display font-black text-sm uppercase tracking-wider px-7 py-3.5 clip-btn glow-lime transition-all flex items-center gap-2">
-                                <i class="fa-solid fa-bolt"></i> Booking Slot
-                            </button>
-                            <button onclick="switchView('tournament')" class="bg-obsidian/90 hover:bg-borderline border border-eblue text-white font-display font-bold text-sm uppercase tracking-wider px-7 py-3.5 clip-btn transition-all flex items-center gap-2">
-                                <i class="fa-solid fa-trophy text-fox"></i> Lihat Turnamen
-                            </button>
-                        </div>
-                    </div>
+    <section class="section price-section" id="pricing">
+      <div class="section-heading">
+        <p class="eyebrow">SIMPLE • CLEAR • AFFORDABLE</p>
+        <h2>HARGA <em>BERMAIN</em></h2>
+        <p>Harga sewa reguler per jam. Konfirmasi ketersediaan unit melalui halaman booking.</p>
+      </div>
+      <div class="price-grid">
+        <article class="price-card">
+          <p>PLAYSTATION 3</p>
+          <strong>Rp5.000</strong>
+          <span>per jam</span>
+        </article>
+        <article class="price-card featured">
+          <p>PLAYSTATION 4</p>
+          <strong>Rp7.000</strong>
+          <span>per jam</span>
+        </article>
+        <article class="price-card">
+          <p>STEAM DECK</p>
+          <strong>Rp7.000</strong>
+          <span>per jam</span>
+        </article>
+      </div>
+      <p class="small-note">Harga dan ketersediaan dapat dikonfirmasi kepada operator sebelum bermain.</p>
+      <div class="takehome">
+        <div>
+          <p class="eyebrow">PLAY AT HOME</p>
+          <h3>SEWA <em>BAWA PULANG</em></h3>
+          <p class="muted">Pilihan paket sewa perangkat untuk bermain di rumah. Detail unit dan ketersediaan mengikuti halaman booking.</p>
+        </div>
+        <div class="takehome-prices">
+          <div><span>PS3 • 12 JAM</span><strong>Rp45.000</strong></div>
+          <div><span>PS3 • 24 JAM</span><strong>Rp75.000</strong></div>
+          <div><span>PS4 • 12 JAM</span><strong>Rp70.000</strong></div>
+          <div><span>PS4 • 24 JAM</span><strong>Rp125.000</strong></div>
+        </div>
+      </div>
+      <p class="small-note">Paket perangkat + TV tersedia untuk PS3 dan PS4. Lihat pilihan lengkap pada halaman booking.</p>
+      <div class="center-action"><a class="button button-primary" href="booking.html">CEK PAKET & BOOKING <i class="fa-solid fa-arrow-right"></i></a></div>
+    </section>
 
-                    <!-- Esports Poster / Mascot Showcase Frame -->
-                    <div class="lg:col-span-5">
-                        <div class="hud-box clip-angled-sm p-5 bg-gradient-to-br from-surface via-obsidian to-eblue-dark/30 border border-eblue/60 text-center space-y-4">
-                            <div class="flex items-center justify-between text-[10px] font-mono text-gray-400 border-b border-borderline pb-2">
-                                <span><i class="fa-solid fa-crosshairs text-fox mr-1"></i>ELVANO STATION</span>
-                                <span class="text-lime">OPEN DAILY • 07.30–21.00</span>
-                            </div>
-                            <!-- Large Geometric Fox Emblem Showcase -->
-                            <div class="py-3 flex justify-center">
-                                <svg class="w-40 h-40 drop-shadow-[0_0_24px_rgba(8,102,255,0.45)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <polygon points="60,4 110,32 110,88 60,116 10,88 10,32" fill="#080B12" stroke="#0866FF" stroke-width="2.5"/>
-                                    <polygon points="60,12 102,36 102,84 60,108 18,84 18,36" fill="#151B27" stroke="#252D3A" stroke-width="1"/>
-                                    <!-- Fox Mask -->
-                                    <path d="M28 28L48 44H72L92 28L88 62L60 94L32 62L28 28Z" fill="#080B12" stroke="#FF7518" stroke-width="3.5"/>
-                                    <path d="M33 34L46 44L37 55L33 34Z" fill="#FF7518"/>
-                                    <path d="M87 34L74 44L83 55L87 34Z" fill="#FF7518"/>
-                                    <!-- Cyber Eyes -->
-                                    <polygon points="40,56 54,60 44,64" fill="#B7FF00"/>
-                                    <polygon points="80,56 66,60 76,64" fill="#B7FF00"/>
-                                    <!-- Center Core -->
-                                    <polygon points="60,68 68,76 60,86 52,76" fill="#0866FF"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="font-display font-black text-xl uppercase tracking-widest text-white">ELVANO <span class="text-fox">FOXES</span></div>
-                                <div class="text-xs text-gray-400 font-heading uppercase tracking-wider mt-0.5">Play • Connect • Repeat</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="split-section member-promo">
+      <div>
+        <p class="eyebrow">PLAY MORE • GET MORE</p>
+        <h2>LEVEL UP YOUR <em>MEMBERSHIP.</em></h2>
+        <p>Gabung Member Elvano untuk memiliki identitas gaming dan memantau poin digital dari transaksi yang terverifikasi. Kumpulkan poin dan ikuti program reward sesuai ketentuan yang berlaku.</p>
+        <a class="text-link" href="member.html">EXPLORE MEMBER REWARDS <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="reward-stamp" aria-label="Elvano Member Rewards">
+        <span>ELVANO</span>
+        <strong>MEMBER</strong>
+        <small>REWARDS</small>
+      </div>
+    </section>
 
-            <!-- Quick Stats Bar -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="hud-box p-4 clip-angled-sm border-l-4 border-l-eblue">
-                    <div class="font-display font-black text-2xl sm:text-3xl text-white">4</div>
-                    <div class="text-xs font-heading font-bold uppercase tracking-wider text-gray-400">Unit Gaming Aktif</div>
-                </div>
-                <div class="hud-box p-4 clip-angled-sm border-l-4 border-l-lime">
-                    <div class="font-display font-black text-2xl sm:text-3xl text-lime">07.30–21.00</div>
-                    <div class="text-xs font-heading font-bold uppercase tracking-wider text-gray-400">Jam Operasional</div>
-                </div>
-                <div class="hud-box p-4 clip-angled-sm border-l-4 border-l-fox">
-                    <div class="font-display font-black text-2xl sm:text-3xl text-fox" id="home-stat-tour">1</div>
-                    <div class="text-xs font-heading font-bold uppercase tracking-wider text-gray-400">Event Komunitas</div>
-                </div>
-                <div class="hud-box p-4 clip-angled-sm border-l-4 border-l-eblue-accent">
-                    <div class="font-display font-black text-2xl sm:text-3xl text-eblue-accent">20</div>
-                    <div class="text-xs font-heading font-bold uppercase tracking-wider text-gray-400">Stempel Loyalty</div>
-                </div>
-            </div>
+    <section class="section event-section">
+      <div class="section-heading">
+        <p class="eyebrow">COMMUNITY • COMPETITION • FUN</p>
+        <h2>READY FOR THE <em>NEXT MATCH?</em></h2>
+        <p>Ikuti informasi turnamen dan event komunitas Elvano Station. Pantau jadwal, format pertandingan, dan ketentuan pendaftaran melalui halaman event.</p>
+        <div class="center-action"><a class="button button-outline" href="tournament.html"><i class="fa-solid fa-trophy"></i> JELAJAHI TURNAMEN</a></div>
+      </div>
+    </section>
 
-            <!-- Layanan & Fasilitas -->
-            <div class="space-y-5">
-                <div class="border-b border-borderline pb-3">
-                    <span class="text-xs font-heading font-bold uppercase tracking-widest text-eblue-accent">Arena & Spesifikasi</span>
-                    <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase text-white">Layanan & Fasilitas</h2>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <div class="hud-box p-5 clip-angled-sm hover:border-eblue transition-all">
-                        <div class="w-11 h-11 bg-eblue/15 border border-eblue/50 flex items-center justify-center mb-4 text-eblue-accent">
-                   
+    <section class="contact-section">
+      <p class="eyebrow">YOUR NEXT GAME STARTS HERE</p>
+      <h2>LET'S <em>PLAY.</em></h2>
+      <p>Siapkan squad kamu, pilih game favorit, dan booking sesi bermain di Elvano Station.</p>
+      <div class="contact-actions">
+        <a class="button button-primary" href="booking.html"><i class="fa-solid fa-calendar-check"></i> BOOKING SEKARANG</a>
+        <a class="button button-outline" href="https://wa.me/6281220262827?text=Halo%20Elvano%20Station%2C%20saya%20ingin%20bertanya%20tentang%20layanan." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> HUBUNGI KAMI</a>
+      </div>
+      <p class="location-note">Gembongan Mekar • Buka setiap hari, 07.30–21.00</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>ELVANO STATION</p>
+    <small>© <span id="year"></span> Elvano Station. Play • Connect • Repeat.</small>
+    <a href="admin.html" aria-label="Admin access">Admin Access</a>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
