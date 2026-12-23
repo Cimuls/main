@@ -118,6 +118,13 @@
             );
         }
 
+
+        /* Elvano Station brand polish */
+        :root { --elvano-black:#080B12; --elvano-blue:#0866FF; --elvano-lime:#B7FF00; --elvano-fox:#FF7518; }
+        .brand-fox-accent { color: var(--elvano-fox); }
+        .brand-panel { border-color: rgba(8,102,255,.55); box-shadow: 0 12px 38px rgba(8,102,255,.10); }
+        .brand-mascot { filter: drop-shadow(0 0 18px rgba(8,102,255,.30)); }
+
         /* Scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #080B12; }
@@ -160,17 +167,8 @@
             <div class="flex items-center justify-between h-16 md:h-20">
                 <!-- Brand Logo: SVG Fox 'ES' Emblem -->
                 <button onclick="switchView('home')" class="flex items-center gap-3 group focus:outline-none">
-                    <div class="w-11 h-11 clip-angled-sm bg-gradient-to-br from-surface via-obsidian to-eblue-dark/60 flex items-center justify-center border border-eblue-accent/70 glow-blue transition-transform group-hover:scale-105">
-                        <!-- Custom Fox + ES Geometric Emblem -->
-                        <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Fox Ears & Face Contour -->
-                            <path d="M8 8L18 16H30L40 8L38 24L24 41L10 24L8 8Z" fill="#151B27" stroke="#FF7518" stroke-width="2.2" stroke-linejoin="miter"/>
-                            <path d="M11 11L17 16L13 21L11 11Z" fill="#FF7518"/>
-                            <path d="M37 11L31 16L35 21L37 11Z" fill="#FF7518"/>
-                            <!-- Stylized ES Monogram -->
-                            <path d="M16 21H23V23.5H19V25.5H22.5V28H19V30H23V32.5H16V21Z" fill="#B7FF00"/>
-                            <path d="M25.5 21H32V23.5H28.5V25.5H32V32.5H25.5V30H29V28H25.5V21Z" fill="#0866FF"/>
-                        </svg>
+                    <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-[#080B12] border border-[#0866FF]/70 shadow-[0_0_18px_rgba(8,102,255,.25)] overflow-hidden">
+                        <img src="assets/logo-header.png" alt="Logo Elvano Station" class="w-full h-full object-contain p-1" onerror="this.onerror=null;this.src='assets/logo-elvano.png';">
                     </div>
                     <div class="text-left">
                         <div class="font-display font-black text-lg md:text-xl tracking-wider uppercase leading-none text-white">
@@ -278,21 +276,10 @@
                                 <span><i class="fa-solid fa-crosshairs text-fox mr-1"></i>ELVANO STATION</span>
                                 <span class="text-lime">OPEN DAILY • 07.30–23.00</span>
                             </div>
-                            <!-- Large Geometric Fox Emblem Showcase -->
+                            <!-- Official Elvano fox mascot asset -->
                             <div class="py-3 flex justify-center">
-                                <svg class="w-40 h-40 drop-shadow-[0_0_24px_rgba(8,102,255,0.45)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <polygon points="60,4 110,32 110,88 60,116 10,88 10,32" fill="#080B12" stroke="#0866FF" stroke-width="2.5"/>
-                                    <polygon points="60,12 102,36 102,84 60,108 18,84 18,36" fill="#151B27" stroke="#252D3A" stroke-width="1"/>
-                                    <!-- Fox Mask -->
-                                    <path d="M28 28L48 44H72L92 28L88 62L60 94L32 62L28 28Z" fill="#080B12" stroke="#FF7518" stroke-width="3.5"/>
-                                    <path d="M33 34L46 44L37 55L33 34Z" fill="#FF7518"/>
-                                    <path d="M87 34L74 44L83 55L87 34Z" fill="#FF7518"/>
-                                    <!-- Cyber Eyes -->
-                                    <polygon points="40,56 54,60 44,64" fill="#B7FF00"/>
-                                    <polygon points="80,56 66,60 76,64" fill="#B7FF00"/>
-                                    <!-- Center Core -->
-                                    <polygon points="60,68 68,76 60,86 52,76" fill="#0866FF"/>
-                                </svg>
+                                <img src="assets/fox-mascot.png" alt="Maskot rubah Elvano Station" class="w-44 h-44 object-contain drop-shadow-[0_0_24px_rgba(8,102,255,0.4)]" onerror="this.onerror=null;this.src='assets/logo-elvano.png';">
+                            </div>
                             </div>
                             <div>
                                 <div class="font-display font-black text-xl uppercase tracking-widest text-white">ELVANO <span class="text-fox">FOXES</span></div>
