@@ -380,7 +380,7 @@
                             <div class="font-display font-black text-xl text-lime my-3">TANYA ADMIN</div>
                             <ul class="space-y-2 text-sm text-gray-300">
                                 <li><i class="fa-solid fa-check text-lime mr-2"></i>Pilihan bermain hingga 3 controller (sesuai ketersediaan)</li>
-                                <li><i class="fa-solid fa-check text-lime mr-2"></i>Biaya tambahan controller ketiga dikonfirmasi kepada admin</li>
+                                <li><i class="fa-solid fa-check text-lime mr-2"></i>Tambahan controller ketiga Rp 1.000/jam</li>
                                 <li><i class="fa-solid fa-check text-lime mr-2"></i>Bermain bersama teman jadi lebih seru</li>
                                 <li><i class="fa-solid fa-check text-lime mr-2"></i>Tersedia program loyalitas Elvano</li>
                             </ul>
@@ -632,6 +632,13 @@
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
+                                <label class="block text-xs uppercase font-heading font-bold text-gray-400 mb-1">Jumlah Controller</label>
+                                <select id="booking-controllers" onchange="updateBookingSummary()" class="w-full bg-obsidian border border-borderline focus:border-eblue text-white px-3 py-2.5 text-sm outline-none">
+                                    <option value="2" selected>2 Controller — termasuk tarif</option>
+                                    <option value="3">3 Controller — tambah Rp 1.000/jam</option>
+                                </select>
+                            </div>
+                            <div>
                                 <label class="block text-xs uppercase font-heading font-bold text-gray-400 mb-1">Nomor Member (Opsional)</label>
                                 <input type="text" id="booking-member-id" oninput="updateBookingSummary()" placeholder="Contoh: ELV-MEM-101" class="w-full bg-obsidian border border-borderline focus:border-lime text-white px-3 py-2.5 text-sm outline-none uppercase">
                             </div>
@@ -655,6 +662,7 @@
                             <div class="flex justify-between"><span class="text-gray-400">Unit Dipilih</span><span class="font-mono font-bold text-eblue-accent" id="sum-station">-</span></div>
                             <div class="flex justify-between"><span class="text-gray-400">Tarif / Jam</span><span class="font-mono text-white" id="sum-rate">Rp 5.000</span></div>
                             <div class="flex justify-between"><span class="text-gray-400">Durasi</span><span class="font-bold text-white" id="sum-duration">2 Jam</span></div>
+                            <div class="flex justify-between"><span class="text-gray-400">Controller ke-3</span><span class="font-mono text-white" id="sum-controller-fee">Rp 0</span></div>
                             
                             <div id="sum-package-note" class="hidden text-xs text-lime bg-lime/10 border border-lime/40 p-2">Paket Hemat aktif — 3 jam pertama Rp 20.000, jam berikutnya Rp 6.000/jam.</div>
                             <div class="flex justify-between border-t border-borderline pt-3">
@@ -1053,13 +1061,16 @@
 
         function updateBookingSummary() {
             const dur = parseInt(document.getElementById('booking-duration').value || 1);
+            const controllers = parseInt(document.getElementById('booking-controllers')?.value || 2);
+            const controllerFee = controllers >= 3 ? 1000 * dur : 0;
             const packageActive = (selCat === 'PS4' || selCat === 'Steam Deck') && dur >= 3;
-            const total = getBookingTotal(selCat, dur);
+            const total = getBookingTotal(selCat, dur) + controllerFee;
 
             document.getElementById('sum-category').textContent = selCat;
             document.getElementById('sum-station').textContent = selUnit || '-';
             document.getElementById('sum-rate').textContent = rp(RATES[selCat]);
             document.getElementById('sum-duration').textContent = dur + ' Jam';
+            document.getElementById('sum-controller-fee').textContent = rp(controllerFee);
             document.getElementById('sum-total').textContent = rp(total);
             document.getElementById('sum-package-note').classList.toggle('hidden', !packageActive);
         }
@@ -1080,12 +1091,13 @@
             if (!selUnit) return toast('Pilih Slot', 'Pilih nomor unit yang tersedia.', true);
             if (!name || !phone) return toast('Data Kurang', 'Nama dan No. WhatsApp wajib diisi.', true);
 
-            const total = getBookingTotal(selCat, dur);
+            const controllers = parseInt(document.getElementById('booking-controllers')?.value || 2);
+            const total = getBookingTotal(selCat, dur) + (controllers >= 3 ? 1000 * dur : 0);
 
             const booking = {
                 id: 'ELV-' + Math.floor(1000 + Math.random() * 9000),
                 name, phone, category: selCat, station: selUnit,
-                date, time, duration: dur, total, status: 'Pending', notes
+                date, time, duration: dur, controllers, total, status: 'Pending', notes
             };
             const list = load('elvano_bookings', SEED_BOOKINGS);
             list.unshift(booking);
