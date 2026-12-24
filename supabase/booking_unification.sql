@@ -20,7 +20,7 @@ create or replace function public.normalize_phone(raw_phone text)
 returns text
 language plpgsql
 immutable
-as $
+as $normalize$
 declare digits text;
 begin
  digits := regexp_replace(coalesce(raw_phone,''), '[^0-9]', '', 'g');
@@ -31,7 +31,7 @@ begin
  end if;
  return digits;
 end;
-$;
+$normalize$;
 
 -- Satukan booking lama berdasarkan nomor telepon yang dinormalisasi.
 insert into public.customers(name, phone, phone_normalized, booking_count, created_at, updated_at)
