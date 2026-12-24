@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELVANO STATION — BILLING HUD</title>
+  <!-- Tailwind CSS untuk layout responsif -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts bergaya Esports & Futuristik -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#080B12',
+            surface: '#101624',
+            eblue: '#0866FF',
+            eblueGlow: '#00A3FF',
+            elime: '#B7FF00',
+            fox: '#FF7518',
+            foxAlt: '#FFAA55',
+            danger: '#FF3B5C',
+            hudBorder: '#1E2942'
+          },
+          fontFamily: {
+            hud: ['"Chakra Petch"', 'sans-serif'],
+            digital: ['"Orbitron"', 'monospace'],
+            sans: ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #080B12;
+      --surface: #101624;
+      --blue: #0866FF;
+      --blue-glow: #00A3FF;
+      --lime: #B7FF00;
+      --fox: #FF7518;
+      --danger: #FF3B5C;
+      --border: #1E2942;
+      --text: #F4F7FF;
+      --muted: #8E9BB5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(8, 102, 255, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 10%, rgba(255, 117, 24, 0.12), transparent 32%),
+        radial-gradient(circle at 50% 95%, rgba(183, 255, 0, 0.06), transparent 40%),
+        url("data:image/svg+xml,%3Csvg width='60' height='52' viewBox='0 0 60 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 0h30l15 26-15 26H15L0 26z' fill='none' stroke='%230866FF' stroke-opacity='0.07' stroke-width='1'/%3E%3C/svg%3E");
+      background-attachment: fixed;
+    }
+
+    /* Chamfered HUD Card */
+    .hud-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(16, 22, 36, 0.96) 0%, rgba(11, 16, 27, 0.98) 100%);
+      border: 1px solid var(--border);
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+      transition: border-color 0.2s ease, box-shadow 0.25s ease;
+    }
+    .hud-card::before,
+    .hud-card::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+    }
+    .hud-card::before {
+      top: 0;
+      left: 0;
+      border-top: 2px solid rgba(142, 155, 181, 0.35);
+      border-left: 2px solid rgba(142, 155, 181, 0.35);
+    }
+    .hud-card::after {
+      bottom: 0;
+      right: 0;
+      border-bottom: 2px solid rgba(142, 155, 181, 0.35);
+      border-right: 2px solid rgba(142, 155, 181, 0.35);
+    }
+
+    /* Status Card Glows */
+    .hud-card.status-running {
+      border-color: rgba(8, 102, 255, 0.7);
+      box-shadow: 0 0 22px rgba(8, 102, 255, 0.2);
+    }
+    .hud-card.status-running::before,
+    .hud-card.status-running::after { border-color: var(--blue-glow); }
+
+    .hud-card.status-warning {
+      border-color: rgba(255, 117, 24, 0.85);
+      box-shadow: 0 0 22px rgba(255, 117, 24, 0.28);
+    }
+    .hud-card.status-warning::before,
+    .hud-card.status-warning::after { border-color: var(--fox); }
+
+    .hud-card.status-paused {
+      border-color: rgba(255, 170, 85, 0.6);
+      box-shadow: 0 0 14px rgba(255, 170, 85, 0.14);
+    }
+
+    .hud-card.status-done {
+      border-color: var(--lime);
+      animation: pulseDone 1.05s infinite alternate;
+    }
+    .hud-card.status-done::before,
+    .hud-card.status-done::after { border-color: var(--lime); }
+
+    @keyframes pulseDone {
+      0% { box-shadow: 0 0 12px rgba(183, 255, 0, 0.25); }
+      100% { box-shadow: 0 0 30px rgba(183, 255, 0, 0.6); }
+    }
+
+    .blink-danger {
+      animation: blinkDanger 0.7s infinite alternate;
+    }
+    @keyframes blinkDanger {
+      0% { background-color: #FF3B5C; box-shadow: 0 0 10px rgba(255, 59, 92, 0.55); }
+      100% { background-color: #FF7518; box-shadow: 0 0 22px rgba(255, 117, 24, 0.9); }
+    }
+
+    .timer-display {
+      font-family: 'Orbitron', monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    .hud-btn {
+      font-family: 'Chakra Petch', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: all 0.15s ease;
+    }
+    .hud-btn:active { transform: scale(0.97); }
+
+    .dur-btn {
+      font-family: 'Chakra Petch', sans-serif;
+      background: #0B101B;
+      color: var(--muted);
+      border: 1px solid #1E2942;
+      transition: all 0.15s ease;
+    }
+    .dur-btn:hover { border-color: #0866FF; color: #F4F7FF; }
+    .dur-btn.selected {
+      background: rgba(183, 255, 0, 0.15);
+      color: #B7FF00;
+      border-color: #B7FF00;
+      box-shadow: 0 0 10px rgba(183, 255, 0, 0.18);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-[#F4F7FF] antialiased">
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- BANNER PERINGATAN ALARM (tampil jika ada unit done & belum di-mute) -->
+    <div id="alarmBanner" class="hidden flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-lg border border-fox bg-fox/15 backdrop-blur-md shadow-[0_0_24px_rgba(255,117,24,0.3)]">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex h-3 w-3 rounded-full bg-elime animate-ping"></span>
+        <div>
+          <p class="font-hud font-bold text-sm sm:text-base text-elime tracking-wide uppercase">
+            PERINGATAN WAKTU HABIS!
+          </p>
+          <p id="alarmBannerText" class="text-xs sm:text-sm text-white">Unit telah selesai bermain.</p>
+        </div>
+      </div>
+      <button id="bannerStopAlarmBtn" type="button" class="hud-btn blink-danger px-4 py-2 rounded-md text-xs sm:text-sm font-bold text-white cursor-pointer">
+        Matikan Sound
+      </button>
+    </div>
+
+    <!-- HEADER HUD -->
+    <header class="hud-card px-4 sm:px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3.5 h-3.5 rounded-full bg-elime shadow-[0_0_14px_#B7FF00]"></span>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-hud font-bold text-lg sm:text-2xl tracking-wider text-white uppercase">
+                ELVANO STATION <span class="text-eblueGlow">— BILLING</span>
+              </h1>
+              <span class="px-2 py-0.5 text-[10px] font-hud font-bold uppercase rounded bg-fox/20 text-foxAlt border border-fox/40">
+                @elvano_station
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 mt-0.5 text-[11px] sm:text-xs text-[#8E9BB5]">
+              <span id="headerRateText" class="text-elime font-semibold">PS3 Rp 5.000/jam • PS4/Steam Deck Rp 7.000/jam</span>
+              <span>•</span>
+              <span id="audioStatusBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#0B101B] border border-hudBorder text-[10px] font-hud uppercase text-[#8E9BB5]">
+                <span id="audioStatusDot" class="w-1.5 h-1.5 rounded-full bg-[#64748B]"></span>
+                <span id="audioStatusText">Audio Belum Aktif</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="px-3 py-1.5 rounded-md bg-[#0B101B] border border-hudBorder mr-1">
+          <div id="liveClock" class="timer-display text-sm font-bold text-elime leading-tight">00:00:00</div>
+          <div id="liveDate" class="text-[10px] text-[#8E9BB5] leading-tight">Memuat...</div>
+        </div>
+        <button id="unlockAudioBtn" type="button" class="hud-btn px-3 py-2 rounded-md text-xs font-bold bg-surface hover:bg-eblue/25 border border-eblue/50 text-white cursor-pointer">
+          Aktifkan Audio
+        </button>
+        <button id="testAlarmBtn" type="button" class="hud-btn px-3 py-2 rounded-md text-xs font-bold bg-surface hover:bg-fox/25 border border-fox/50 text-foxAlt cursor-pointer">
+          Tes Bunyi
+        </button>
+        <button id="stopAlarmBtn" type="button" class="hud-btn px-3 py-2 rounded-md text-xs font-bold bg-danger hover:bg-danger/85 text-white cursor-pointer">
+          Matikan Sound
+        </button>
+        <button id="openSettingsBtn" type="button" class="hud-btn px-3 py-2 rounded-md text-xs font-bold bg-eblue hover:bg-blue-600 text-white cursor-pointer">
+          Pengaturan
+        </button>
+        <button id="openHistoryBtn" type="button" class="hud-btn px-3 py-2 rounded-md text-xs font-bold bg-surface hover:bg-elime/20 border border-elime/50 text-elime cursor-pointer">
+          Riwayat
+        </button>
+      </div>
+    </header>
+
+    <!-- 4 KARTU STATISTIK RINGKAS -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="hud-card px-4 py-3">
+        <p class="font-hud text-[11px] uppercase tracking-wider text-[#8E9BB5]">Unit Aktif</p>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span id="statActive" class="timer-display text-xl sm:text-2xl font-bold text-eblueGlow">0/6</span>
+          <span id="statPaused" class="text-[11px] text-foxAlt font-medium"></span>
+        </div>
+      </div>
+
+      <div class="hud-card px-4 py-3">
+        <p class="font-hud text-[11px] uppercase tracking-wider text-[#8E9BB5]">Estimasi Berjalan</p>
+        <div class="mt-1">
+          <span id="statRunningRev" class="timer-display text-lg sm:text-xl font-bold text-white">Rp 0</span>
+        </div>
+      </div>
+
+      <div class="hud-card px-4 py-3">
+        <p class="font-hud text-[11px] uppercase tracking-wider text-[#8E9BB5]">Pendapatan Hari Ini</p>
+        <div class="mt-1">
+          <span id="statTodayRev" class="timer-display text-lg sm:text-xl font-bold text-elime">Rp 0</span>
+        </div>
+      </div>
+
+      <div class="hud-card px-4 py-3">
+        <p class="font-hud text-[11px] uppercase tracking-wider text-[#8E9BB5]">Unit Selesai / Alarm</p>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span id="statDone" class="timer-display text-xl sm:text-2xl font-bold text-fox">0</span>
+          <span class="text-[11px] text-[#8E9BB5]">unit</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER CEPAT STATUS & KATEGORI -->
+    <section class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[11px] font-hud uppercase text-[#8E9BB5] mr-1">Status:</span>
+        <button type="button" data-status-filter="all" class="status-tab hud-btn px-3 py-1.5 rounded-md text-xs font-bold bg-eblue text-white border border-eblue cursor-pointer">Semua</button>
+        <button type="button" data-status-filter="active" class="status-tab hud-btn px-3 py-1.5 rounded-md text-xs font-bold bg-surface text-[#8E9BB5] border border-hudBorder hover:border-eblue cursor-pointer">Berjalan</button>
+        <button type="button" data-status-filter="idle" class="status-tab hud-btn px-3 py-1.5 rounded-md text-xs font-bold bg-surface text-[#8E9BB5] border border-hudBorder hover:border-[#8E9BB5] cursor-pointer">Idle</button>
+        <button type="button" data-status-filter="done" class="status-tab hud-btn px-3 py-1.5 rounded-md text-xs font-bold bg-surface text-[#8E9BB5] border border-hudBorder hover:border-elime cursor-pointer">Selesai</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[11px] font-hud uppercase text-[#8E9BB5] mr-1">Kategori:</span>
+        <button type="button" data-cat-filter="all" class="cat-tab hud-btn px-3 py-1.5 rounded-md text-xs font-bold bg-eblue text-white border border-eblue cursor-pointer">Semua</button>
+        <button type="button" data-cat-filter="ps3" class="cat-tab hud-btn px-3 py-1.5 rounded-md text-xs font-bold bg-surface text-eblueGlow border border-eblue/40 hover:bg-eblue/20 cursor-pointer">PS3</button>
+        <button type="button" data-cat-filter="ps4" class="cat-tab hud-btn px-3 py-1.5 rounded-md text-xs font-bold bg-surface text-foxAlt border border-fox/40 hover:bg-fox/20 cursor-pointer">PS4 / Steam Deck</button>
+      </div>
+    </section>
+
+    <!-- GRID 6 UNIT GAMING -->
+    <main id="grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 pb-8"></main>
+  </div>
+
+  <!-- MODAL CHECKOUT -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="hud-card w-full max-w-md p-5 space-y-4 border-elime/60">
+      <div class="flex items-center justify-between border-b border-hudBorder pb-3">
+        <div>
+          <h2 class="font-hud font-bold text-lg text-elime uppercase tracking-wider">Checkout Billing</h2>
+          <p class="text-xs text-[#8E9BB5]">Rincian pembayaran sesi bermain</p>
+        </div>
+        <button type="button" data-close-modal="checkoutModal" class="text-[#8E9BB5] hover:text-white text-xl font-bold px-2 cursor-pointer">&times;</button>
+      </div>
+
+      <div class="bg-[#0B101B] border border-hudBorder rounded-lg p-3.5 space-y-2 text-sm">
+        <div class="flex justify-between">
+          <span class="text-[#8E9BB5]">Unit</span>
+          <span id="coUnitName" class="font-hud font-bold text-white">-</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-[#8E9BB5]">Kategori Konsol</span>
+          <span id="coCategory" class="font-hud text-[11px] font-bold px-2 py-0.5 rounded uppercase">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#8E9BB5]">Mode Billing</span>
+          <span id="coMode" class="font-semibold text-eblueGlow uppercase">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#8E9BB5]">Durasi</span>
+          <span id="coDuration" class="timer-display text-white">00:00:00</span>
+        </div>
+        <div class="border-t border-dashed border-hudBorder pt-2 mt-2 flex justify-between items-center">
+          <span class="font-hud font-bold text-[#8E9BB5] uppercase">Total Biaya</span>
+          <span id="coTotal" class="timer-display text-xl font-extrabold text-elime">Rp 0</span>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5">
+        <button type="button" data-close-modal="checkoutModal" class="hud-btn flex-1 py-2.5 rounded-md text-xs font-bold bg-surface border border-hudBorder text-white cursor-pointer">
+          Batal
+        </button>
+        <button id="confirmCheckoutBtn" type="button" class="hud-btn flex-1 py-2.5 rounded-md text-xs font-bold bg-elime hover:bg-lime-300 text-obsidian cursor-pointer">
+          Konfirmasi &amp; Simpan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PENGATURAN -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="hud-card w-full max-w-lg p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-hudBorder pb-3">
+        <h2 class="font-hud font-bold text-lg text-eblueGlow uppercase tracking-wider">Pengaturan Tarif &amp; Unit</h2>
+        <button type="button" data-close-modal="settingsModal" class="text-[#8E9BB5] hover:text-white text-xl font-bold px-2 cursor-pointer">&times;</button>
+      </div>
+
+      <div class="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="setRatePs3Input" class="block font-hud text-xs uppercase text-eblueGlow mb-1">Tarif PS3 (Rp/jam)</label>
+            <input id="setRatePs3Input" type="number" min="1000" step="500" class="w-full px-3 py-2 rounded-md bg-[#0B101B] border border-eblue/50 focus:border-eblue text-white font-digital text-sm outline-none" />
+          </div>
+          <div>
+            <label for="setRatePs4Input" class="block font-hud text-xs uppercase text-foxAlt mb-1">Tarif PS4 / Steam Deck (Rp/jam)</label>
+            <input id="setRatePs4Input" type="number" min="1000" step="500" class="w-full px-3 py-2 rounded-md bg-[#0B101B] border border-fox/50 focus:border-fox text-white font-digital text-sm outline-none" />
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-hudBorder">
+          <p class="font-hud text-xs uppercase text-[#8E9BB5] mb-2">Nama &amp; Kategori Unit 1–6</p>
+          <div id="setUnitList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5 pt-2 border-t border-hudBorder">
+        <button type="button" data-close-modal="settingsModal" class="hud-btn flex-1 py-2.5 rounded-md text-xs font-bold bg-surface border border-hudBorder text-white cursor-pointer">
+          Batal
+        </button>
+        <button id="saveSettingsBtn" type="button" class="hud-btn flex-1 py-2.5 rounded-md text-xs font-bold bg-eblue hover:bg-blue-600 text-white cursor-pointer">
+          Simpan Pengaturan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RIWAYAT TRANSAKSI -->
+  <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="hud-card w-full max-w-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-hudBorder pb-3">
+        <div>
+          <h2 class="font-hud font-bold text-lg text-white uppercase tracking-wider">Riwayat Transaksi</h2>
+          <p id="historySummary" class="text-xs text-elime font-semibold">0 transaksi • Total Rp 0</p>
+        </div>
+        <button type="button" data-close-modal="historyModal" class="text-[#8E9BB5] hover:text-white text-xl font-bold px-2 cursor-pointer">&times;</button>
+      </div>
+
+      <div class="max-h-[50vh] overflow-y-auto rounded-lg border border-hudBorder bg-[#0B101B]">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-surface text-[#8E9BB5] font-hud uppercase sticky top-0">
+            <tr>
+              <th class="px-3 py-2">Jam</th>
+              <th class="px-3 py-2">Unit</th>
+              <th class="px-3 py-2">Kategori</th>
+              <th class="px-3 py-2">Mode</th>
+              <th class="px-3 py-2">Durasi</th>
+              <th class="px-3 py-2 text-right">Total</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody" class="divide-y divide-hudBorder/60"></tbody>
+        </table>
+      </div>
+
+      <div class="flex flex-wrap gap-2 justify-between items-center">
+        <div class="flex gap-2">
+          <button id="copyHistoryBtn" type="button" class="hud-btn px-3.5 py-2 rounded-md text-xs font-bold bg-eblue hover:bg-blue-600 text-white cursor-pointer">
+            Salin Ringkasan
+          </button>
+          <button id="clearHistoryBtn" type="button" class="hud-btn px-3.5 py-2 rounded-md text-xs font-bold bg-danger/20 hover:bg-danger text-danger hover:text-white border border-danger/40 cursor-pointer">
+            Hapus Riwayat
+          </button>
+        </div>
+        <button type="button" data-close-modal="historyModal" class="hud-btn px-4 py-2 rounded-md text-xs font-bold bg-surface border border-hudBorder text-white cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toast" class="fixed bottom-4 right-4 z-[60] hidden px-4 py-2.5 rounded-md bg-surface border border-elime/70 text-xs font-hud font-bold text-elime shadow-[0_0_20px_rgba(0,0,0,0.65)]"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const UNIT_COUNT = 6;
+      const STORAGE_KEY = "elvano_billing_v4";
+      const DEFAULT_RATE_PS3 = 5000;
+      const DEFAULT_RATE_PS4 = 7000;
+      const DURATIONS = [
+        { label: "30d", sec: 30 },
+        { label: "30m", sec: 1800 },
+        { label: "1j", sec: 3600 },
+        { label: "2j", sec: 7200 },
+        { label: "3j", sec: 10800 }
+      ];
+
+      let audioCtx = null;
+      let alarmInterval = null;
+      let statusFilter = "all";
+      let categoryFilter = "all";
+      let pendingCheckoutUnitId = null;
+      let toastTimer = null;
+
+      function createDefaultUnits() {
+        return Array.from({ length: UNIT_COUNT }, function (_, i) {
+          return {
+            id: i + 1,
+            label: "Unit " + (i + 1),
+            category: i < 3 ? "ps3" : "ps4",
+            mode: "paket",
+            status: "idle",
+            selectedSec: 3600,
+            totalPackageSec: 3600,
+            remainingSec: 0,
+            elapsedSec: 0,
+            lastUpdated: Date.now(),
+            alarmed: false
+          };
+        });
+      }
+
+      function defaultState() {
+        return {
+          rates: {
+            ps3: DEFAULT_RATE_PS3,
+            ps4: DEFAULT_RATE_PS4
+          },
+          units: createDefaultUnits(),
+          transactions: []
+        };
+      }
+
+      function loadState() {
+        const fallback = defaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return fallback;
+
+          const rates = {
+            ps3: (parsed.rates && Number(parsed.rates.ps3) >= 1000) ? Number(parsed.rates.ps3) : DEFAULT_RATE_PS3,
+            ps4: (parsed.rates && Number(parsed.rates.ps4) >= 1000) ? Number(parsed.rates.ps4) : DEFAULT_RATE_PS4
+          };
+
+          let units = createDefaultUnits();
+          if (Array.isArray(parsed.units) && parsed.units.length === UNIT_COUNT) {
+            units = units.map(function (def, idx) {
+              const u = parsed.units[idx] || {};
+              const validCat = (u.category === "ps3" || u.category === "ps4") ? u.category : def.category;
+              const validStatus = (u.status === "idle" || u.status === "running" || u.status === "paused" || u.status === "done") ? u.status : "idle";
+              const validMode = (u.mode === "paket" || u.mode === "open") ? u.mode : "paket";
+              return {
+                id: idx + 1,
+                label: (typeof u.label === "string" && u.label.trim()) ? u.label.trim() : def.label,
+                category: validCat,
+                mode: validMode,
+                status: validStatus,
+                selectedSec: Number(u.selectedSec) > 0 ? Number(u.selectedSec) : 3600,
+                totalPackageSec: Number(u.totalPackageSec) > 0 ? Number(u.totalPackageSec) : 3600,
+                remainingSec: Math.max(0, Number(u.remainingSec) || 0),
+                elapsedSec: Math.max(0, Number(u.elapsedSec) || 0),
+                lastUpdated: Number(u.lastUpdated) || Date.now(),
+                alarmed: Boolean(u.alarmed)
+              };
+            });
+          }
+
+          const transactions = Array.isArray(parsed.transactions) ? parsed.transactions.filter(function (t) {
+            return t && typeof t === "object";
+          }) : [];
+
+          return { rates: rates, units: units, transactions: transactions };
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      let state = loadState();
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Abaikan jika storage penuh / diblokir
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add("hidden");
+        }, 2400);
+      }
+
+      function formatTime(sec) {
+        const safe = Math.max(0, Math.floor(Number(sec) || 0));
+        const h = String(Math.floor(safe / 3600)).padStart(2, "0");
+        const m = String(Math.floor((safe % 3600) / 60)).padStart(2, "0");
+        const s = String(safe % 60).padStart(2, "0");
+        return h + ":" + m + ":" + s;
+      }
+
+      function formatClockHHMM(ts) {
+        const d = new Date(ts || Date.now());
+        return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+      }
+
+      function formatRupiah(num) {
+        return "Rp " + Math.round(Number(num) || 0).toLocaleString("id-ID");
+      }
+
+      function getCategoryLabel(cat) {
+        return cat === "ps4" ? "PS4 / Steam Deck" : "PS3";
+      }
+
+      function getCategoryRate(cat) {
+        return cat === "ps4" ? state.rates.ps4 : state.rates.ps3;
+      }
+
+      function calcOpenCost(sec, category) {
+        const rate = getCategoryRate(category);
+        const blocks15 = Math.max(1, Math.ceil((Number(sec) || 0) / 900));
+        return blocks15 * (rate / 4);
+      }
+
+      function calcPackageCost(sec, category) {
+        const rate = getCategoryRate(category);
+        return Math.round(((Number(sec) || 0) / 3600) * rate);
+      }
+
+      function getUnitCost(u) {
+        if (u.status === "idle") return 0;
+        return u.mode === "open"
+          ? calcOpenCost(u.elapsedSec, u.category)
+          : calcPackageCost(u.totalPackageSec || u.selectedSec, u.category);
+      }
+
+      // ===== WEB AUDIO API =====
+      function updateAudioStatusUI() {
+        const badge = document.getElementById("audioStatusBadge");
+        const dot = document.getElementById("audioStatusDot");
+        const text = document.getElementById("audioStatusText");
+        if (!badge || !dot || !text) return;
+
+        const isActive = audioCtx && audioCtx.state === "running";
+        if (isActive) {
+          badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-elime/15 border border-elime/50 text-[10px] font-hud uppercase text-elime";
+          dot.className = "w-1.5 h-1.5 rounded-full bg-elime shadow-[0_0_6px_#B7FF00]";
+          text.textContent = "Audio Aktif";
+        } else {
+          badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#0B101B] border border-hudBorder text-[10px] font-hud uppercase text-[#8E9BB5]";
+          dot.className = "w-1.5 h-1.5 rounded-full bg-[#64748B]";
+          text.textContent = "Audio Belum Aktif";
+        }
+      }
+
+      function unlockAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume().then(updateAudioStatusUI).catch(function () {});
+          }
+          updateAudioStatusUI();
+        } catch (err) {
+          // Abaikan error Web Audio
+        }
+      }
+
+      function playBeep(freq, duration) {
+        const f = Number(freq) || 880;
+        const d = Number(duration) || 0.22;
+        unlockAudio();
+        if (!audioCtx) return;
+        try {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.24, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + d);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + d);
+        } catch (err) {
+          // Abaikan
+        }
+      }
+
+      function startAlarmLoop() {
+        if (alarmInterval) return;
+        playBeep(920, 0.22);
+        setTimeout(function () { playBeep(1180, 0.22); }, 260);
+        alarmInterval = setInterval(function () {
+          playBeep(920, 0.22);
+          setTimeout(function () { playBeep(1180, 0.22); }, 260);
+        }, 1400);
+        updateAlarmBanner();
+      }
+
+      function stopAlarmLoop() {
+        if (alarmInterval) {
+          clearInterval(alarmInterval);
+          alarmInterval = null;
+        }
+        state.units.forEach(function (u) {
+          if (u.status === "done") u.alarmed = true;
+        });
+        save();
+        updateAlarmBanner();
+        updateUnitsUI();
+      }
+
+      function updateAlarmBanner() {
+        const doneUnalarmed = state.units.filter(function (u) {
+          return u.status === "done" && !u.alarmed;
+        });
+        const banner = document.getElementById("alarmBanner");
+        const bannerText = document.getElementById("alarmBannerText");
+        const stopBtn = document.getElementById("stopAlarmBtn");
+
+        if (doneUnalarmed.length > 0) {
+          banner.classList.remove("hidden");
+          banner.classList.add("flex");
+          bannerText.textContent = "Waktu habis pada: " + doneUnalarmed.map(function (u) { return u.label; }).join(", ");
+          stopBtn.classList.add("blink-danger");
+        } else {
+          banner.classList.add("hidden");
+          banner.classList.remove("flex");
+          stopBtn.classList.remove("blink-danger");
+        }
+      }
+
+      // ===== RENDER GRID & UI =====
+      function buildGridOnce() {
+        const grid = document.getElementById("grid");
+        if (!grid) return;
+
+        grid.innerHTML = state.units.map(function (u) {
+          const durButtons = DURATIONS.map(function (d) {
+            return '<button type="button" id="dur-' + u.id + '-' + d.sec + '" data-action="select-dur" data-id="' + u.id + '" data-sec="' + d.sec + '" class="dur-btn rounded py-1.5 text-[11px] font-bold cursor-pointer">' + d.label + '</button>';
+          }).join("");
+
+          return (
+            '<section id="unit-' + u.id + '" class="hud-card p-4 flex flex-col gap-3">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-2 flex-wrap">' +
+                  '<span id="dot-' + u.id + '" class="w-2.5 h-2.5 rounded-full bg-[#4A5568]"></span>' +
+                  '<h3 id="name-' + u.id + '" class="font-hud font-bold text-base sm:text-lg tracking-wide text-white uppercase">' + u.label + '</h3>' +
+                  '<span id="catBadge-' + u.id + '" class="font-hud text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">PS3</span>' +
+                '</div>' +
+                '<span id="badge-' + u.id + '" class="font-hud text-[10px] font-bold px-2.5 py-0.5 rounded bg-surface border border-hudBorder text-[#8E9BB5] uppercase">IDLE</span>' +
+              '</div>' +
+
+              '<div class="flex items-center justify-between text-[11px] text-[#8E9BB5] -mt-1.5">' +
+                '<span id="rateInfo-' + u.id + '">Rp 5.000 / jam</span>' +
+                '<span id="mode-' + u.id + '" class="font-hud uppercase font-semibold">Mode: PAKET</span>' +
+              '</div>' +
+
+              '<div class="bg-[#0B101B] border border-hudBorder rounded-md px-3 py-2.5 flex items-end justify-between gap-2">' +
+                '<div id="timer-' + u.id + '" class="timer-display text-2xl sm:text-3xl font-extrabold text-elime leading-none">00:00:00</div>' +
+                '<div class="text-right">' +
+                  '<div class="text-[10px] font-hud uppercase text-[#8E9BB5]">Est. Biaya</div>' +
+                  '<div id="cost-' + u.id + '" class="font-hud font-bold text-sm sm:text-base text-white">Rp 0</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="grid grid-cols-5 gap-1.5">' + durButtons + '</div>' +
+
+              '<div id="quickAdd-' + u.id + '" class="hidden grid grid-cols-3 gap-1.5">' +
+                '<button type="button" data-action="add-time" data-id="' + u.id + '" data-sec="900" class="hud-btn py-1 rounded text-[10px] font-bold bg-fox/15 hover:bg-fox/30 text-foxAlt border border-fox/40 cursor-pointer">+15m</button>' +
+                '<button type="button" data-action="add-time" data-id="' + u.id + '" data-sec="1800" class="hud-btn py-1 rounded text-[10px] font-bold bg-fox/15 hover:bg-fox/30 text-foxAlt border border-fox/40 cursor-pointer">+30m</button>' +
+                '<button type="button" data-action="add-time" data-id="' + u.id + '" data-sec="3600" class="hud-btn py-1 rounded text-[10px] font-bold bg-fox/15 hover:bg-fox/30 text-foxAlt border border-fox/40 cursor-pointer">+1j</button>' +
+              '</div>' +
+
+              '<div id="idleActions-' + u.id + '" class="grid grid-cols-2 gap-2">' +
+                '<button type="button" data-action="start-paket" data-id="' + u.id + '" class="hud-btn py-2 rounded-md text-xs font-bold bg-elime hover:bg-lime-300 text-obsidian cursor-pointer">Mulai Paket</button>' +
+                '<button type="button" data-action="start-open" data-id="' + u.id + '" class="hud-btn py-2 rounded-md text-xs font-bold bg-eblue hover:bg-blue-600 text-white cursor-pointer">Open Billing</button>' +
+              '</div>' +
+
+              '<div id="activeActions-' + u.id + '" class="hidden grid grid-cols-3 gap-1.5">' +
+                '<button id="pauseBtn-' + u.id + '" type="button" data-action="toggle-pause" data-id="' + u.id + '" class="hud-btn py-2 rounded-md text-[11px] font-bold bg-surface hover:bg-fox/25 border border-fox/40 text-foxAlt cursor-pointer">Pause</button>' +
+                '<button type="button" data-action="checkout" data-id="' + u.id + '" class="hud-btn py-2 rounded-md text-[11px] font-bold bg-elime hover:bg-lime-300 text-obsidian cursor-pointer">Checkout</button>' +
+                '<button type="button" data-action="reset" data-id="' + u.id + '" class="hud-btn py-2 rounded-md text-[11px] font-bold bg-surface hover:bg-danger/25 border border-danger/30 text-[#CBD5E1] cursor-pointer">Reset</button>' +
+              '</div>' +
+            '</section>'
+          );
+        }).join("");
+      }
+
+      function updateUnitsUI() {
+        const headerRateText = document.getElementById("headerRateText");
+        if (headerRateText) {
+          headerRateText.textContent = "PS3 " + formatRupiah(state.rates.ps3) + "/jam • PS4/Steam Deck " + formatRupiah(state.rates.ps4) + "/jam";
+        }
+
+        state.units.forEach(function (u) {
+          const card = document.getElementById("unit-" + u.id);
+          if (!card) return;
+
+          const isIdle = u.status === "idle";
+          const isDone = u.status === "done";
+          const isActive = u.status === "running" || u.status === "paused";
+          const isWarning = u.status === "running" && u.mode === "paket" && u.remainingSec > 0 && u.remainingSec < 300;
+
+          let visible = true;
+          if (statusFilter === "active" && !isActive) visible = false;
+          if (statusFilter === "idle" && !isIdle) visible = false;
+          if (statusFilter === "done" && !isDone) visible = false;
+          if (categoryFilter !== "all" && u.category !== categoryFilter) visible = false;
+          card.classList.toggle("hidden", !visible);
+
+          card.classList.remove("status-running", "status-warning", "status-paused", "status-done");
+          const dot = document.getElementById("dot-" + u.id);
+          const badge = document.getElementById("badge-" + u.id);
+          const timer = document.getElementById("timer-" + u.id);
+
+          if (isDone) {
+            card.classList.add("status-done");
+            dot.className = "w-2.5 h-2.5 rounded-full bg-elime animate-ping";
+            badge.className = "font-hud text-[10px] font-bold px-2.5 py-0.5 rounded bg-elime text-obsidian uppercase";
+            badge.textContent = "SELESAI";
+            timer.className = "timer-display text-2xl sm:text-3xl font-extrabold text-elime leading-none";
+          } else if (isWarning) {
+            card.classList.add("status-warning");
+            dot.className = "w-2.5 h-2.5 rounded-full bg-fox animate-pulse";
+            badge.className = "font-hud text-[10px] font-bold px-2.5 py-0.5 rounded bg-fox/20 text-fox border border-fox/60 uppercase";
+            badge.textContent = "< 5 MENIT";
+            timer.className = "timer-display text-2xl sm:text-3xl font-extrabold text-fox leading-none";
+          } else if (u.status === "paused") {
+            card.classList.add("status-paused");
+            dot.className = "w-2.5 h-2.5 rounded-full bg-foxAlt";
+            badge.className = "font-hud text-[10px] font-bold px-2.5 py-0.5 rounded bg-foxAlt/20 text-foxAlt border border-foxAlt/40 uppercase";
+            badge.textContent = "PAUSED";
+            timer.className = "timer-display text-2xl sm:text-3xl font-extrabold text-foxAlt leading-none";
+          } else if (u.status === "running") {
+            card.classList.add("status-running");
+            dot.className = "w-2.5 h-2.5 rounded-full bg-eblueGlow shadow-[0_0_8px_#00A3FF]";
+            badge.className = "font-hud text-[10px] font-bold px-2.5 py-0.5 rounded bg-eblue/20 text-eblueGlow border border-eblue/50 uppercase";
+            badge.textContent = "RUNNING";
+            timer.className = "timer-display text-2xl sm:text-3xl font-extrabold text-elime leading-none";
+          } else {
+            dot.className = "w-2.5 h-2.5 rounded-full bg-[#4A5568]";
+            badge.className = "font-hud text-[10px] font-bold px-2.5 py-0.5 rounded bg-surface border border-hudBorder text-[#8E9BB5] uppercase";
+            badge.textContent = "IDLE";
+            timer.className = "timer-display text-2xl sm:text-3xl font-extrabold text-[#94A3B8] leading-none";
+          }
+
+          document.getElementById("name-" + u.id).textContent = u.label;
+          const catBadge = document.getElementById("catBadge-" + u.id);
+          catBadge.textContent = getCategoryLabel(u.category);
+          catBadge.className = u.category === "ps4"
+            ? "font-hud text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider bg-fox/20 text-foxAlt border border-fox/50"
+            : "font-hud text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider bg-eblue/20 text-eblueGlow border border-eblue/50";
+
+          const catRate = getCategoryRate(u.category);
+          document.getElementById("rateInfo-" + u.id).textContent = formatRupiah(catRate) + " / jam (" + formatRupiah(catRate / 4) + "/15m)";
+          document.getElementById("mode-" + u.id).textContent = "Mode: " + u.mode.toUpperCase();
+
+          const displaySec = u.mode === "open" ? u.elapsedSec : (isIdle ? u.selectedSec : u.remainingSec);
+          timer.textContent = formatTime(displaySec);
+
+          const costEl = document.getElementById("cost-" + u.id);
+          if (isIdle) {
+            costEl.textContent = formatRupiah(calcPackageCost(u.selectedSec, u.category));
+            costEl.className = "font-hud font-bold text-sm sm:text-base text-[#8E9BB5]";
+          } else {
+            costEl.textContent = formatRupiah(getUnitCost(u));
+            costEl.className = "font-hud font-bold text-sm sm:text-base text-elime";
+          }
+
+          document.getElementById("idleActions-" + u.id).classList.toggle("hidden", !isIdle);
+          document.getElementById("activeActions-" + u.id).classList.toggle("hidden", isIdle);
+          document.getElementById("quickAdd-" + u.id).classList.toggle("hidden", !(u.mode === "paket" && !isIdle));
+
+          const pauseBtn = document.getElementById("pauseBtn-" + u.id);
+          if (pauseBtn) {
+            pauseBtn.textContent = u.status === "paused" ? "Lanjut" : "Pause";
+            pauseBtn.disabled = isDone;
+            pauseBtn.classList.toggle("opacity-40", isDone);
+          }
+
+          DURATIONS.forEach(function (d) {
+            const btn = document.getElementById("dur-" + u.id + "-" + d.sec);
+            if (btn) btn.classList.toggle("selected", d.sec === u.selectedSec);
+          });
+        });
+
+        updateSummary();
+      }
+
+      function updateSummary() {
+        const runningCount = state.units.filter(function (u) { return u.status === "running"; }).length;
+        const pausedCount = state.units.filter(function (u) { return u.status === "paused"; }).length;
+        const doneCount = state.units.filter(function (u) { return u.status === "done"; }).length;
+        const runningRev = state.units.reduce(function (sum, u) { return sum + getUnitCost(u); }, 0);
+        const todayRev = state.transactions.reduce(function (sum, t) { return sum + (Number(t.amount) || 0); }, 0);
+
+        document.getElementById("statActive").textContent = (runningCount + pausedCount) + "/" + UNIT_COUNT;
+        document.getElementById("statPaused").textContent = pausedCount > 0 ? "(" + pausedCount + " pause)" : "";
+        document.getElementById("statRunningRev").textContent = formatRupiah(runningRev);
+        document.getElementById("statTodayRev").textContent = formatRupiah(todayRev);
+        document.getElementById("statDone").textContent = String(doneCount);
+      }
+
+      function updateLiveClock() {
+        const now = new Date();
+        document.getElementById("liveClock").textContent =
+          String(now.getHours()).padStart(2, "0") + ":" +
+          String(now.getMinutes()).padStart(2, "0") + ":" +
+          String(now.getSeconds()).padStart(2, "0");
+        document.getElementById("liveDate").textContent = now.toLocaleDateString("id-ID", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        });
+      }
+
+      function tick() {
+        const now = Date.now();
+        let triggered = false;
+
+        state.units.forEach(function (u) {
+          const dt = Math.max(0, (now - u.lastUpdated) / 1000);
+          u.lastUpdated = now;
+          if (u.status === "running") {
+            if (u.mode === "paket") {
+              u.remainingSec -= dt;
+              if (u.remainingSec <= 0) {
+                u.remainingSec = 0;
+                u.status = "done";
+                u.alarmed = false;
+                triggered = true;
+              }
+            } else {
+              u.elapsedSec += dt;
+            }
+          }
+        });
+
+        if (triggered) startAlarmLoop();
+        save();
+        updateUnitsUI();
+        updateAlarmBanner();
+        updateLiveClock();
+      }
+
+      // ===== MODALS =====
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove("hidden");
+        el.classList.add("flex");
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add("hidden");
+        el.classList.remove("flex");
+      }
+
+      function openCheckout(id) {
+        const u = state.units.find(function (x) { return x.id === id; });
+        if (!u || u.status === "idle") return;
+        pendingCheckoutUnitId = id;
+        const durationSec = u.mode === "open" ? u.elapsedSec : (u.totalPackageSec || u.selectedSec);
+        const total = getUnitCost(u);
+
+        document.getElementById("coUnitName").textContent = u.label;
+        const catEl = document.getElementById("coCategory");
+        catEl.textContent = getCategoryLabel(u.category);
+        catEl.className = u.category === "ps4"
+          ? "font-hud text-[11px] font-bold px-2 py-0.5 rounded uppercase bg-fox/20 text-foxAlt border border-fox/40"
+          : "font-hud text-[11px] font-bold px-2 py-0.5 rounded uppercase bg-eblue/20 text-eblueGlow border border-eblue/40";
+        document.getElementById("coMode").textContent = u.mode.toUpperCase();
+        document.getElementById("coDuration").textContent = formatTime(durationSec);
+        document.getElementById("coTotal").textContent = formatRupiah(total);
+
+        openModal("checkoutModal");
+      }
+
+      function openSettings() {
+        document.getElementById("setRatePs3Input").value = state.rates.ps3;
+        document.getElementById("setRatePs4Input").value = state.rates.ps4;
+        const list = document.getElementById("setUnitList");
+        list.innerHTML = state.units.map(function (u) {
+          return (
+            '<div class="grid grid-cols-12 gap-2 items-center bg-[#0B101B] p-2 rounded border border-hudBorder">' +
+              '<div class="col-span-2 text-[11px] font-hud text-[#8E9BB5]">#' + u.id + '</div>' +
+              '<div class="col-span-5">' +
+                '<input id="setLabel-' + u.id + '" type="text" value="' + u.label.replace(/"/g, "&quot;") + '" class="w-full px-2 py-1.5 rounded bg-surface border border-hudBorder focus:border-eblue text-xs text-white outline-none" />' +
+              '</div>' +
+              '<div class="col-span-5">' +
+                '<select id="setCat-' + u.id + '" class="w-full px-2 py-1.5 rounded bg-surface border border-hudBorder focus:border-fox text-xs text-white outline-none cursor-pointer">' +
+                  '<option value="ps3"' + (u.category === "ps3" ? " selected" : "") + '>PS3</option>' +
+                  '<option value="ps4"' + (u.category === "ps4" ? " selected" : "") + '>PS4 / Steam Deck</option>' +
+                '</select>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+        openModal("settingsModal");
+      }
+
+      function openHistory() {
+        const tbody = document.getElementById("historyTableBody");
+        const total = state.transactions.reduce(function (sum, t) { return sum + (Number(t.amount) || 0); }, 0);
+        document.getElementById("historySummary").textContent = state.transactions.length + " transaksi • Total " + formatRupiah(total);
+
+        if (state.transactions.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="px-3 py-6 text-center text-[#8E9BB5]">Belum ada transaksi tersimpan.</td></tr>';
+        } else {
+          tbody.innerHTML = state.transactions.map(function (t) {
+            const catClass = t.category === "ps4" ? "bg-fox/20 text-foxAlt" : "bg-eblue/20 text-eblueGlow";
+            return (
+              '<tr class="hover:bg-surface/60">' +
+                '<td class="px-3 py-2 text-[#8E9BB5]">' + formatClockHHMM(t.timestamp) + '</td>' +
+                '<td class="px-3 py-2 font-hud font-bold text-white">' + (t.unitLabel || "-") + '</td>' +
+                '<td class="px-3 py-2"><span class="font-hud text-[10px] font-bold px-1.5 py-0.5 rounded uppercase ' + catClass + '">' + getCategoryLabel(t.category) + '</span></td>' +
+                '<td class="px-3 py-2 uppercase text-eblueGlow font-semibold">' + (t.mode || "paket") + '</td>' +
+                '<td class="px-3 py-2 timer-display text-[#CBD5E1]">' + formatTime(t.durationSec) + '</td>' +
+                '<td class="px-3 py-2 text-right font-hud font-bold text-elime">' + formatRupiah(t.amount) + '</td>' +
+              '</tr>'
+            );
+          }).join("");
+        }
+        openModal("historyModal");
+      }
+
+      // ===== EVENT BINDINGS (Event Delegation, aman & teruji) =====
+      function bindEvents() {
+        document.getElementById("unlockAudioBtn").addEventListener("click", function () {
+          unlockAudio();
+          playBeep(660, 0.14);
+          updateAudioStatusUI();
+          showToast("Audio Web API berhasil diaktifkan!");
+        });
+
+        document.getElementById("testAlarmBtn").addEventListener("click", function () {
+          playBeep(920, 0.22);
+          setTimeout(function () { playBeep(1180, 0.22); }, 260);
+        });
+
+        document.getElementById("stopAlarmBtn").addEventListener("click", stopAlarmLoop);
+        document.getElementById("bannerStopAlarmBtn").addEventListener("click", stopAlarmLoop);
+        document.getElementById("openSettingsBtn").addEventListener("click", openSettings);
+        document.getElementById("openHistoryBtn").addEventListener("click", openHistory);
+
+        // Tutup modal lewat tombol data-close-modal
+        document.querySelectorAll("[data-close-modal]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            closeModal(btn.getAttribute("data-close-modal"));
+          });
+        });
+
+        // Filter Status
+        document.querySelectorAll("[data-status-filter]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            statusFilter = btn.getAttribute("data-status-filter");
+            document.querySelectorAll("[data-status-filter]").forEach(function (b) {
+              const active = b.getAttribute("data-status-filter") === statusFilter;
+              b.className = active
+                ? "status-tab hud-btn px-3 py-1.5 rounded-md text-xs font-bold bg-eblue text-white border border-eblue cursor-pointer"
+                : "status-tab hud-btn px-3 py-1.5 rounded-md text-xs font-bold bg-surface text-[#8E9BB5] border border-hudBorder hover:border-eblue cursor-pointer";
+            });
+            updateUnitsUI();
+          });
+        });
+
+        // Filter Kategori
+        document.querySelectorAll("[data-cat-filter]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            categoryFilter = btn.getAttribute("data-cat-filter");
+            document.querySelectorAll("[data-cat-filter]").forEach(function (b) {
+              const active = b.getAttribute("data-cat-filter") === categoryFilter;
+              b.className = active
+                ? "cat-tab hud-btn px-3 py-1.5 rounded-md text-xs font-bold bg-eblue text-white border border-eblue cursor-pointer"
+                : "cat-tab hud-btn px-3 py-1.5 rounded-md text-xs font-bold bg-surface text-[#8E9BB5] border border-hudBorder hover:border-eblue cursor-pointer";
+            });
+            updateUnitsUI();
+          });
+        });
+
+        // Event Delegation pada Grid Unit
+        document.getElementById("grid").addEventListener("click", function (e) {
+          const btn = e.target.closest("button[data-action]");
+          if (!btn) return;
+          const action = btn.getAttribute("data-action");
+          const id = Number(btn.getAttribute("data-id"));
+          const u = state.units.find(function (x) { return x.id === id; });
+          if (!u) return;
+
+          if (action === "select-dur") {
+            const sec = Number(btn.getAttribute("data-sec"));
+            u.selectedSec = sec;
+            if (u.status === "idle") u.totalPackageSec = sec;
+            save();
+            updateUnitsUI();
+          } else if (action === "start-paket") {
+            unlockAudio();
+            playBeep(740, 0.1);
+            u.mode = "paket";
+            u.status = "running";
+            u.alarmed = false;
+            u.totalPackageSec = u.selectedSec || 3600;
+            u.remainingSec = u.totalPackageSec;
+            u.elapsedSec = 0;
+            u.lastUpdated = Date.now();
+            save();
+            updateUnitsUI();
+            updateAlarmBanner();
+          } else if (action === "start-open") {
+            unlockAudio();
+            playBeep(740, 0.1);
+            u.mode = "open";
+            u.status = "running";
+            u.alarmed = false;
+            u.elapsedSec = 0;
+            u.remainingSec = 0;
+            u.lastUpdated = Date.now();
+            save();
+            updateUnitsUI();
+            updateAlarmBanner();
+          } else if (action === "toggle-pause") {
+            if (u.status === "running") {
+              u.status = "paused";
+              playBeep(520, 0.1);
+            } else if (u.status === "paused") {
+              u.status = "running";
+              u.lastUpdated = Date.now();
+              playBeep(740, 0.1);
+            }
+            save();
+            updateUnitsUI();
+          } else if (action === "add-time") {
+            const extra = Number(btn.getAttribute("data-sec")) || 900;
+            u.totalPackageSec = (u.totalPackageSec || 0) + extra;
+            u.remainingSec = Math.max(0, u.remainingSec) + extra;
+            if (u.status === "done") {
+              u.status = "running";
+              u.alarmed = false;
+            }
+            u.lastUpdated = Date.now();
+            playBeep(960, 0.08);
+            save();
+            updateUnitsUI();
+            updateAlarmBanner();
+            showToast(u.label + " ditambah +" + Math.round(extra / 60) + " menit");
+          } else if (action === "checkout") {
+            openCheckout(id);
+          } else if (action === "reset") {
+            u.status = "idle";
+            u.remainingSec = 0;
+            u.elapsedSec = 0;
+            u.alarmed = false;
+            save();
+            updateUnitsUI();
+            updateAlarmBanner();
+          }
+        });
+
+        // Konfirmasi Checkout
+        document.getElementById("confirmCheckoutBtn").addEventListener("click", function () {
+          const u = state.units.find(function (x) { return x.id === pendingCheckoutUnitId; });
+          if (!u) return;
+          const durationSec = u.mode === "open" ? u.elapsedSec : (u.totalPackageSec || u.selectedSec);
+          const amount = Math.round(getUnitCost(u));
+
+          state.transactions.unshift({
+            id: Date.now(),
+            timestamp: Date.now(),
+            unitLabel: u.label,
+            category: u.category,
+            mode: u.mode,
+            durationSec: Math.round(durationSec),
+            amount: amount
+          });
+
+          u.status = "idle";
+          u.remainingSec = 0;
+          u.elapsedSec = 0;
+          u.alarmed = false;
+          pendingCheckoutUnitId = null;
+
+          save();
+          closeModal("checkoutModal");
+          updateUnitsUI();
+          updateAlarmBanner();
+          showToast("Transaksi " + u.label + " (" + formatRupiah(amount) + ") tersimpan!");
+        });
+
+        // Simpan Pengaturan
+        document.getElementById("saveSettingsBtn").addEventListener("click", function () {
+          const ps3 = Number(document.getElementById("setRatePs3Input").value);
+          const ps4 = Number(document.getElementById("setRatePs4Input").value);
+          if (ps3 >= 1000) state.rates.ps3 = ps3;
+          if (ps4 >= 1000) state.rates.ps4 = ps4;
+
+          state.units.forEach(function (u) {
+            const labelEl = document.getElementById("setLabel-" + u.id);
+            const catEl = document.getElementById("setCat-" + u.id);
+            if (labelEl && labelEl.value.trim()) u.label = labelEl.value.trim();
+            if (catEl && (catEl.value === "ps3" || catEl.value === "ps4")) u.category = catEl.value;
+          });
+
+          save();
+          closeModal("settingsModal");
+          updateUnitsUI();
+          showToast("Pengaturan berhasil disimpan!");
+        });
+
+        // Salin Ringkasan Riwayat
+        document.getElementById("copyHistoryBtn").addEventListener("click", function () {
+          const total = state.transactions.reduce(function (sum, t) { return sum + (Number(t.amount) || 0); }, 0);
+          const lines = [
+            "=== RINGKASAN ELVANO STATION BILLING ===",
+            "Total Transaksi: " + state.transactions.length,
+            "Total Pendapatan: " + formatRupiah(total),
+            "----------------------------------------"
+          ];
+          state.transactions.forEach(function (t) {
+            lines.push(
+              formatClockHHMM(t.timestamp) + " | " +
+              (t.unitLabel || "-") + " [" + getCategoryLabel(t.category) + "] | " +
+              (t.mode || "paket").toUpperCase() + " | " +
+              formatTime(t.durationSec) + " | " +
+              formatRupiah(t.amount)
+            );
+          });
+
+          const ta = document.createElement("textarea");
+          ta.value = lines.join("\n");
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            showToast("Ringkasan riwayat berhasil disalin!");
+          } catch (err) {
+            showToast("Gagal menyalin teks.");
+          }
+          document.body.removeChild(ta);
+        });
+
+        // Hapus Riwayat
+        document.getElementById("clearHistoryBtn").addEventListener("click", function () {
+          state.transactions = [];
+          save();
+          openHistory();
+          updateSummary();
+          showToast("Riwayat transaksi dihapus.");
+        });
+      }
+
+      // ===== INISIALISASI AMAN =====
+      function init() {
+        buildGridOnce();
+        bindEvents();
+        updateLiveClock();
+        updateAudioStatusUI();
+        updateUnitsUI();
+        updateAlarmBanner();
+        setInterval(tick, 1000);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
