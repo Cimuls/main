@@ -956,7 +956,7 @@
         const SEED_BOOKINGS = [];
 
         const SEED_TOURNAMENTS = [
-            { id: 't1', game: 'PES PS3 Patch 2027', title: 'Grand Opening Tournament Elvano Station', date: '31 Jan 2027', prize: 'Rp 500.000', fee: 'Jaminan Rp 20.000', quota: 64, used: 0, status: 'Pendaftaran' }
+            { id: 't1', game: 'PES PS3 Patch 2027', title: 'Grand Opening Tournament Elvano Station', date: '31 Jan 2027', prize: 'Rp 200.000', fee: 'Jaminan Rp 20.000 (dikembalikan saat hadir)', quota: 32, used: 0, status: 'Pendaftaran' }
         ];
 
         const SEED_MEMBERS = [];
@@ -971,6 +971,26 @@
         };
         const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
         const rp = (n) => 'Rp ' + Number(n).toLocaleString('id-ID');
+
+        // Sinkronkan metadata event utama tanpa menghapus jumlah peserta yang sudah tercatat.
+        function syncCanonicalTournament() {
+            const stored = load('elvano_tournaments', SEED_TOURNAMENTS);
+            const current = stored.find(t => t.id === 't1' || t.title === 'Grand Opening Tournament Elvano Station');
+            if (!current) return;
+            Object.assign(current, {
+                id: 't1',
+                game: 'PES PS3 Patch 2027',
+                title: 'Grand Opening Tournament Elvano Station',
+                date: '31 Jan 2027',
+                prize: 'Rp 200.000',
+                fee: 'Jaminan Rp 20.000 (dikembalikan saat hadir)',
+                quota: 32,
+                used: Math.min(32, Number(current.used) || 0),
+                status: current.status || 'Pendaftaran'
+            });
+            save('elvano_tournaments', stored);
+        }
+        syncCanonicalTournament();
 
         let selCat = 'PS3';
         let selUnit = null;
@@ -1065,19 +1085,23 @@
             updateBookingSummary();
         }
 
+        function isPackageEligible(category) {
+            return category === 'PS4' || category === 'Steam Deck';
+        }
+
         function getBookingTotal(category, duration) {
-            const eligibleForPackage = category === 'PS4' || category === 'Steam Deck';
-            if (eligibleForPackage && duration >= 3) {
-                return 20000 + ((duration - 3) * 6000);
+            const hours = Math.max(1, Number(duration) || 1);
+            if (isPackageEligible(category) && hours >= 3) {
+                return 20000 + ((hours - 3) * 6000);
             }
-            return RATES[category] * duration;
+            return (RATES[category] || 0) * hours;
         }
 
         function updateBookingSummary() {
-            const dur = parseInt(document.getElementById('booking-duration').value || 1);
-            const controllers = parseInt(document.getElementById('booking-controllers')?.value || 2);
+            const dur = parseInt(document.getElementById('booking-duration').value || 1, 10);
+            const controllers = parseInt(document.getElementById('booking-controllers')?.value || 2, 10);
             const controllerFee = controllers >= 3 ? 1000 * dur : 0;
-            const packageActive = (selCat === 'PS4' || selCat === 'Steam Deck') && dur >= 3;
+            const packageActive = isPackageEligible(selCat) && dur >= 3;
             const total = getBookingTotal(selCat, dur) + controllerFee;
 
             document.getElementById('sum-category').textContent = selCat;
@@ -1086,7 +1110,12 @@
             document.getElementById('sum-duration').textContent = dur + ' Jam';
             document.getElementById('sum-controller-fee').textContent = rp(controllerFee);
             document.getElementById('sum-total').textContent = rp(total);
-            document.getElementById('sum-package-note').classList.toggle('hidden', !packageActive);
+
+            const packageNote = document.getElementById('sum-package-note');
+            packageNote.classList.toggle('hidden', !packageActive);
+            packageNote.textContent = packageActive
+                ? 'Paket Hemat aktif untuk ' + selCat + ' — 3 jam pertama Rp 20.000, jam berikutnya Rp 6.000/jam.'
+                : '';
         }
 
         function submitBooking() {
