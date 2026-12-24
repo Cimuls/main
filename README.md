@@ -1,88 +1,75 @@
 # ELVANO STATION
 
-Repository utama untuk website resmi **Elvano Station** dan proyek pendukung **Elvano Station Billing Android**.
+Repository resmi untuk website Elvano Station, aplikasi Android Billing, dan backend Supabase.
 
-- **Website:** https://cimuls.github.io/main/
-- **Repository:** https://github.com/Cimuls/main
-- **Branch produksi:** `main`
-- **Bahasa utama:** HTML, CSS, JavaScript, SQL, dan konfigurasi Android Gradle.
+- Website: https://cimuls.github.io/main/
+- Repository: https://github.com/Cimuls/main
+- Branch produksi: `main`
+- Slogan: **Play, Connect, Repeat.**
 
-## Isi repository
-
-Repository ini menampung dua bagian yang berbeda:
-
-1. **Website publik Elvano Station** — halaman utama, booking, member, turnamen, aset visual, dan integrasi Supabase.
-2. **Aplikasi Android Billing** — proyek Android WebView yang membungkus halaman billing lokal dan dibangun melalui GitHub Actions.
-
-## Struktur folder
+## Peta struktur
 
 ```text
 .
-├── index.html                 # Beranda website (entry point GitHub Pages)
-├── style.css                  # Gaya halaman pendukung
-├── script.js                  # JavaScript halaman pendukung
-├── config.js                  # Konfigurasi frontend Supabase & WhatsApp
-├── supabase-client.js         # Inisialisasi Supabase browser
-├── booking.html / booking.js  # Halaman dan logika booking
-├── member.html / member.js    # Halaman dan logika member
+├── index.html                 # Beranda GitHub Pages
+├── booking.html               # Halaman booking
+├── member.html                # Member Rewards
 ├── tournament.html            # Informasi turnamen
-├── admin.html / admin.js      # Dashboard admin
-├── assets/                    # Logo, maskot, poster, dan gambar website
-├── supabase/
-│   ├── schema.sql             # Struktur database
-│   └── migrations/            # Perubahan database bertahap
-├── app/                       # Modul Android Billing
+├── admin.html                 # Dashboard admin
+├── assets/
+│   ├── css/site.css           # CSS halaman pendukung
+│   ├── js/
+│   │   ├── config.js          # Konfigurasi frontend
+│   │   ├── supabase-client.js # Inisialisasi Supabase
+│   │   └── pages/             # JavaScript tiap halaman
+│   └── images/                # Logo, maskot, poster
+├── app/                       # Proyek Android Billing
+│   ├── build.gradle
 │   └── src/main/
 │       ├── AndroidManifest.xml
-│       ├── assets/index.html  # HTML billing yang dimuat aplikasi Android
+│       ├── assets/index.html  # UI billing di APK
 │       └── java/              # Kode native Android
-├── .github/workflows/         # Otomatisasi build APK
-├── docs/                      # Dokumentasi teknis repository
-├── build.gradle               # Konfigurasi Gradle tingkat proyek
-├── settings.gradle            # Daftar modul Gradle
-└── gradle.properties          # Properti Gradle
+├── supabase/
+│   ├── schema.sql
+│   └── migrations/
+├── docs/                      # Dokumentasi teknis
+├── archive/legacy/            # Script lama yang tidak aktif
+├── .github/workflows/         # Build APK otomatis
+├── build.gradle               # Gradle root
+├── settings.gradle
+└── gradle.properties
 ```
 
-## Website
+## Website dan GitHub Pages
 
-GitHub Pages menggunakan folder root sebagai sumber publik. Karena itu, `index.html`, halaman HTML pendukung, file CSS/JavaScript yang dipanggil halaman, serta folder `assets/` saat ini sengaja dipertahankan pada lokasi yang kompatibel.
+GitHub Pages tetap menggunakan root repository sebagai sumber publik. File HTML halaman utama dan halaman tambahan sengaja tetap di root agar URL yang sudah dibagikan tidak berubah.
 
-| Halaman | File |
-|---|---|
-| Beranda | `index.html` |
-| Booking | `booking.html` + `booking.js` |
-| Member Rewards | `member.html` + `member.js` |
-| Turnamen | `tournament.html` |
-| Admin | `admin.html` + `admin.js` |
+CSS, JavaScript, dan gambar pendukung dikelompokkan di dalam `assets/`. Path halaman telah diarahkan ke lokasi baru.
 
 ## Android Billing
 
-Aplikasi Android berada di folder `app/`. File `app/src/main/assets/index.html` adalah halaman billing yang dibundel ke dalam APK; file ini **bukan** beranda website.
+Proyek Android berada di `app/`. File `app/src/main/assets/index.html` adalah halaman billing khusus Android WebView, bukan halaman website publik.
 
-Build otomatis tersedia melalui tab **Actions** → **Build ELVANO STATION Billing APK**. Hasil build diunggah sebagai artifact bernama `ELVANO-STATION-BILLING-APK`.
+Build APK: buka **Actions** → **Build ELVANO STATION Billing APK**. Artifact bernama `ELVANO-STATION-BILLING-APK`.
 
-## Supabase
+Gradle root tetap di root karena Android Gradle Plugin dan workflow mengharapkan konfigurasi tersebut di sana.
 
-- `config.js` menyimpan URL project dan publishable/anon key untuk penggunaan browser.
-- `supabase/schema.sql` adalah skema database dasar.
-- `supabase/migrations/` berisi perubahan skema secara berurutan.
+## Supabase dan keamanan
 
-Jangan pernah memasukkan `service_role` key, password, token pribadi, atau rahasia server ke file frontend maupun repository publik. Publishable/anon key memang digunakan di browser, tetapi akses data tetap wajib dilindungi dengan Row Level Security (RLS).
+- `assets/js/config.js` hanya berisi URL project dan publishable/anon key.
+- `supabase/schema.sql` berisi skema awal.
+- `supabase/migrations/` berisi perubahan database berurutan.
 
-## Aturan kontribusi dan pemeliharaan
+Jangan pernah commit `service_role` key, password, access token, atau kredensial privat. Audit Row Level Security (RLS) untuk seluruh tabel yang diakses dari browser.
 
-1. Jangan menghapus atau memindahkan file yang dipanggil oleh HTML, workflow, atau konfigurasi sebelum semua referensinya diperbarui dan diuji.
-2. Gunakan nama file huruf kecil dengan tanda hubung, misalnya `logo-header.png`.
-3. Simpan gambar dan identitas visual di `assets/`.
-4. Simpan dokumentasi teknis di `docs/`.
-5. Simpan perubahan database baru sebagai migration baru; hindari mengubah migration lama yang sudah diterapkan.
-6. Jangan commit hasil build, cache, file lokal editor, atau kredensial.
-7. Setelah perubahan website, periksa https://cimuls.github.io/main/. Setelah perubahan Android, jalankan workflow build APK.
+## Aturan pemeliharaan
 
-## Catatan penting
+1. Jangan mengubah nama/lokasi file tanpa memperbarui seluruh referensi.
+2. Jangan mencampur UI billing Android dengan website publik.
+3. Tambahkan perubahan skema sebagai migration baru.
+4. Jangan commit APK, AAB, cache Gradle, atau file lokal.
+5. Setelah mengubah website, periksa URL GitHub Pages.
+6. Setelah mengubah Android, jalankan workflow build APK.
+7. Gunakan nama file huruf kecil dan tanda hubung.
 
-Ada dua file bernama `index.html` dengan tujuan berbeda:
-- `/index.html` — website publik Elvano Station.
-- `/app/src/main/assets/index.html` — antarmuka billing di dalam aplikasi Android.
-
-Keduanya harus dipelihara secara terpisah.
+Lihat [panduan struktur repository](docs/REPOSITORY-STRUCTURE.md).

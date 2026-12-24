@@ -1,60 +1,56 @@
-# Peta Repository Elvano Station
+# Panduan Struktur Repository
 
-Dokumen ini menjelaskan lokasi file dan batas antarbagian agar pemeliharaan tidak salah sasaran.
+## Prinsip utama
+
+Repository memiliki tiga sistem: website publik, aplikasi Android Billing, dan backend Supabase. Masing-masing dipisahkan berdasarkan tanggung jawabnya.
 
 ## 1. Website publik
 
-Entry point: `/index.html`
+GitHub Pages menggunakan root repository. Untuk mempertahankan URL yang sudah digunakan, file HTML berikut tetap di root:
 
-Halaman tambahan di root:
-- `booking.html` dan `booking.js`
-- `member.html` dan `member.js`
-- `tournament.html`
-- `admin.html` dan `admin.js`
+| Halaman | File |
+|---|---|
+| Beranda | `index.html` |
+| Booking | `booking.html` |
+| Member Rewards | `member.html` |
+| Turnamen | `tournament.html` |
+| Admin | `admin.html` |
 
-Dependensi bersama:
-- `style.css`
-- `config.js`
-- `supabase-client.js`
-- `assets/`
-
-**Catatan:** beberapa halaman memakai path relatif dari root. Memindahkan file ke subfolder dapat memutus CSS, JavaScript, gambar, navigasi, atau URL publik. Pertahankan lokasi sampai seluruh referensi diuji.
+Aset pendukung:
+- `assets/css/` — stylesheet.
+- `assets/js/` — konfigurasi frontend dan inisialisasi library.
+- `assets/js/pages/` — JavaScript khusus tiap halaman.
+- `assets/images/` — logo, maskot, dan poster.
 
 ## 2. Android Billing
 
-Folder: `/app/`
+Semua kode Android berada di `app/`:
+- `app/build.gradle` — konfigurasi modul.
+- `app/src/main/AndroidManifest.xml` — deklarasi aplikasi.
+- `app/src/main/assets/index.html` — UI billing lokal di APK.
+- `app/src/main/java/id/elvano/station/billing/MainActivity.java` — Android WebView.
 
-- `app/build.gradle`: konfigurasi modul Android.
-- `app/src/main/AndroidManifest.xml`: deklarasi aplikasi.
-- `app/src/main/assets/index.html`: halaman billing yang dikemas ke APK.
-- `app/src/main/java/id/elvano/station/billing/MainActivity.java`: Activity native.
+Konfigurasi Gradle tingkat proyek tetap di root: `build.gradle`, `settings.gradle`, dan `gradle.properties`.
 
-Konfigurasi Gradle tingkat proyek tetap di root:
-- `build.gradle`
-- `settings.gradle`
-- `gradle.properties`
+Workflow build ada di `.github/workflows/build-apk.yml`.
 
-Workflow build: `.github/workflows/build-apk.yml`.
+## 3. Supabase
 
-## 3. Database
+- `supabase/schema.sql` — skema awal database.
+- `supabase/migrations/` — migration bertanggal dan berurutan.
 
-Folder: `/supabase/`
+Jangan mengedit migration lama yang sudah diterapkan. Buat migration baru untuk perubahan berikutnya.
 
-- `schema.sql`: skema dasar.
-- `migrations/`: perubahan skema berurutan berdasarkan timestamp.
+## 4. Dokumentasi dan arsip
 
-Tambahkan migration baru untuk perubahan berikutnya. Jangan menimpa migration lama yang mungkin sudah berjalan di database.
+- `docs/` — dokumentasi aktif.
+- `archive/legacy/` — kode lama yang dipertahankan untuk referensi, tetapi tidak dipanggil website.
 
-## 4. Aset visual
+## 5. Aturan aman
 
-Folder: `/assets/`
-
-Berisi logo, maskot, dan poster. Beberapa nama file logo saat ini merupakan alias dengan isi gambar yang sama dan mungkin masih dipakai oleh halaman berbeda. Jangan menghapus alias sebelum pencarian referensi selesai.
-
-## 5. Prinsip aman saat merapikan
-
-- Root tetap menjadi sumber GitHub Pages.
-- Jangan menyamakan website dengan HTML billing Android.
-- Jangan memindahkan file tanpa memperbarui semua path yang merujuknya.
-- Jangan menyimpan APK hasil build, cache Gradle, atau kredensial ke Git.
-- Uji website dan workflow APK setelah perubahan struktur.
+- Jangan memindahkan HTML dari root tanpa memperbarui sumber GitHub Pages dan seluruh URL.
+- Jangan mencampur UI billing Android dengan website publik.
+- Perbarui path relatif setiap kali aset dipindahkan.
+- Jangan menghapus aset sebelum semua referensi diperiksa.
+- Jangan commit rahasia, hasil build, cache, atau file lokal.
+- Uji GitHub Pages dan workflow APK setelah restrukturisasi.
