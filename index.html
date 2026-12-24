@@ -185,26 +185,26 @@
                     <button data-nav="home" onclick="switchView('home')" class="nav-btn px-3.5 py-2 font-heading font-bold uppercase tracking-wider text-sm transition-all border-b-2">
                         <i class="fa-solid fa-house mr-1.5"></i>Beranda
                     </button>
-                    <button data-nav="booking" onclick="switchView('booking')" class="nav-btn px-3.5 py-2 font-heading font-bold uppercase tracking-wider text-sm transition-all border-b-2">
+                    <a data-nav="booking" href="booking.html" class="nav-btn px-3.5 py-2 font-heading font-bold uppercase tracking-wider text-sm transition-all border-b-2 border-transparent text-gray-300 inline-flex items-center">
                         <i class="fa-solid fa-gamepad mr-1.5"></i>Booking
-                    </button>
+                    </a>
                     <button data-nav="home-rental" onclick="switchView('home-rental')" class="nav-btn px-3.5 py-2 font-heading font-bold uppercase tracking-wider text-sm transition-all border-b-2">
                         <i class="fa-solid fa-house-laptop mr-1.5"></i>Home Rental
                     </button>
                     <a data-nav="tournament" href="tournament.html" class="nav-btn px-3.5 py-2 font-heading font-bold uppercase tracking-wider text-sm transition-all border-b-2 border-transparent text-gray-300 inline-flex items-center">
                         <i class="fa-solid fa-trophy mr-1.5"></i>Turnamen
                     </a>
-                    <button data-nav="member" onclick="switchView('member')" class="nav-btn px-3.5 py-2 font-heading font-bold uppercase tracking-wider text-sm transition-all border-b-2">
-                        <i class="fa-solid fa-id-card mr-1.5"></i>Member
-                    </button>
+                    <a data-nav="member" href="member.html" class="nav-btn px-3.5 py-2 font-heading font-bold uppercase tracking-wider text-sm transition-all border-b-2 border-transparent text-gray-300 inline-flex items-center">
+                        <i class="fa-solid fa-id-card mr-1.5"></i>Loyalty Card
+                    </a>
                 </nav>
 
                 <!-- CTA & Mobile Toggle -->
                 <div class="flex items-center gap-3">
-                    <button onclick="switchView('booking')" class="hidden sm:inline-flex items-center gap-2 bg-eblue hover:bg-eblue-accent text-white font-display font-bold text-xs uppercase tracking-wider px-4 py-2.5 clip-btn glow-blue transition-all">
+                    <a href="booking.html" class="hidden sm:inline-flex items-center gap-2 bg-eblue hover:bg-eblue-accent text-white font-display font-bold text-xs uppercase tracking-wider px-4 py-2.5 clip-btn glow-blue transition-all">
                         <span class="w-2 h-2 rounded-full bg-lime live-dot"></span>
                         BOOKING SEKARANG
-                    </button>
+                    </a>
                     <button aria-label="Buka menu navigasi" aria-controls="mobile-menu" onclick="toggleMobileMenu()" class="md:hidden p-2.5 text-gray-300 hover:text-white border border-borderline bg-surface rounded">
                         <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
                     </button>
@@ -218,18 +218,18 @@
                 <button onclick="switchView('home'); toggleMobileMenu()" class="w-full text-left px-4 py-3 font-heading font-bold uppercase tracking-wider text-sm flex items-center gap-3 hover:bg-obsidian/60">
                     <i class="fa-solid fa-house w-5 text-eblue-accent"></i> Beranda
                 </button>
-                <button onclick="switchView('booking'); toggleMobileMenu()" class="w-full text-left px-4 py-3 font-heading font-bold uppercase tracking-wider text-sm flex items-center gap-3 hover:bg-obsidian/60">
+                <a href="booking.html" class="w-full text-left px-4 py-3 font-heading font-bold uppercase tracking-wider text-sm flex items-center gap-3 hover:bg-obsidian/60">
                     <i class="fa-solid fa-gamepad w-5 text-lime"></i> Booking
-                </button>
+                </a>
                 <button onclick="switchView('home-rental'); toggleMobileMenu()" class="w-full text-left px-4 py-3 font-heading font-bold uppercase tracking-wider text-sm flex items-center gap-3 hover:bg-obsidian/60">
                     <i class="fa-solid fa-house-laptop w-5 text-eblue-accent"></i> Home Rental
                 </button>
                 <a href="tournament.html" onclick="toggleMobileMenu()" class="w-full text-left px-4 py-3 font-heading font-bold uppercase tracking-wider text-sm flex items-center gap-3 hover:bg-obsidian/60">
                     <i class="fa-solid fa-trophy w-5 text-fox"></i> Turnamen
                 </a>
-                <button onclick="switchView('member'); toggleMobileMenu()" class="w-full text-left px-4 py-3 font-heading font-bold uppercase tracking-wider text-sm flex items-center gap-3 hover:bg-obsidian/60">
-                    <i class="fa-solid fa-id-card w-5 text-eblue-accent"></i> Member
-                </button>
+                <a href="member.html" class="w-full text-left px-4 py-3 font-heading font-bold uppercase tracking-wider text-sm flex items-center gap-3 hover:bg-obsidian/60">
+                    <i class="fa-solid fa-id-card w-5 text-eblue-accent"></i> Loyalty Card
+                </a>
             </div>
         </div>
     </header>
@@ -257,7 +257,7 @@
                             Tempat mabar dan gaming lokal dengan pilihan <span class="text-white font-semibold"><span class="text-white font-semibold">PS3</span>, <span class="text-white font-semibold">PS4</span>, dan <span class="text-white font-semibold">Steam Deck</span>. Main bareng teman, pilih game favorit, dan nikmati suasana Elvano Station.
                         </p>
                         <div class="flex flex-wrap gap-4 pt-2">
-                            <button onclick="switchView('booking')" class="bg-lime hover:bg-lime-accent text-obsidian font-display font-black text-sm uppercase tracking-wider px-7 py-3.5 clip-btn glow-lime transition-all flex items-center gap-2">
+                            <button onclick="window.location.href='booking.html'" class="bg-lime hover:bg-lime-accent text-obsidian font-display font-black text-sm uppercase tracking-wider px-7 py-3.5 clip-btn glow-lime transition-all flex items-center gap-2">
                                 <i class="fa-solid fa-bolt"></i> Booking Slot
                             </button>
                             <a href="tournament.html" class="bg-obsidian/90 hover:bg-borderline border border-eblue text-white font-display font-bold text-sm uppercase tracking-wider px-7 py-3.5 clip-btn transition-all flex items-center gap-2">
@@ -369,7 +369,7 @@
                                 <li><i class="fa-solid fa-check text-lime mr-2"></i>Pilihan game sesuai unit</li>
                             </ul>
                         </div>
-                        <button onclick="switchView('booking')" class="w-full bg-surface hover:bg-eblue border border-eblue text-white font-display font-bold text-xs uppercase py-3 clip-btn transition-all">Pilih Reguler</button>
+                        <button onclick="window.location.href='booking.html'" class="w-full bg-surface hover:bg-eblue border border-eblue text-white font-display font-bold text-xs uppercase py-3 clip-btn transition-all">Pilih Reguler</button>
                     </div>
                     <!-- VIP -->
                     <div class="hud-box p-6 clip-angled border-lime/80 glow-lime flex flex-col justify-between space-y-5 relative">
@@ -385,7 +385,7 @@
                                 <li><i class="fa-solid fa-check text-lime mr-2"></i>Tersedia program loyalitas Elvano</li>
                             </ul>
                         </div>
-                        <button onclick="switchView('booking')" class="w-full bg-lime hover:bg-lime-accent text-obsidian font-display font-black text-xs uppercase py-3 clip-btn transition-all">Tanya Admin</button>
+                        <button onclick="window.location.href='booking.html'" class="w-full bg-lime hover:bg-lime-accent text-obsidian font-display font-black text-xs uppercase py-3 clip-btn transition-all">Tanya Admin</button>
                     </div>
                     <!-- ELVANO MEMBER REWARDS -->
                     <div class="hud-box p-6 clip-angled-sm flex flex-col justify-between space-y-5">
@@ -400,7 +400,7 @@
                                 <li><i class="fa-solid fa-check text-fox mr-2"></i>Bebas memilih dari pilihan hadiah yang tersedia</li>
                             </ul>
                         </div>
-                        <button onclick="switchView('booking')" class="w-full bg-surface hover:bg-fox border border-fox text-white hover:text-obsidian font-display font-bold text-xs uppercase py-3 clip-btn transition-all">Lihat Member</button>
+                        <button onclick="window.location.href='booking.html'" class="w-full bg-surface hover:bg-fox border border-fox text-white hover:text-obsidian font-display font-bold text-xs uppercase py-3 clip-btn transition-all">Lihat Member</button>
                     </div>
                 </div>
                 <div class="hud-box clip-angled-sm p-5 border border-lime/70 bg-lime/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1390,7 +1390,12 @@
             updateDurationOptions();
             selectCategory('PS3');
             updateHomeStats();
-            switchView('home');
+            if (window.location.hash === '#home-rental') switchView('home-rental');
+            else switchView('home');
+            window.addEventListener('hashchange', () => {
+                if (window.location.hash === '#home-rental') switchView('home-rental');
+                else if (!window.location.hash) switchView('home');
+            });
         };
     </script>
 </body>

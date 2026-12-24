@@ -336,3 +336,6 @@ a:focus-visible, button:focus-visible {
   .takehome-prices strong { font-size: 22px; }
   .center-action .button { width: 100%; }
 }
+
+/* Shared navigation for standalone Elvano pages */
+.site-page-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,2vw,24px);flex-wrap:wrap;font-family:'Rajdhani',sans-serif;font-weight:700}.site-page-nav a{display:inline-flex;align-items:center;min-height:40px;padding:7px 2px;color:var(--muted);font-size:16px;white-space:nowrap;border-bottom:2px solid transparent}.site-page-nav a:hover,.site-page-nav a:focus-visible{color:var(--lime);border-bottom-color:var(--lime)}@media(max-width:760px){.site-header{gap:12px;align-items:flex-start;flex-wrap:wrap}.site-page-nav{width:100%;justify-content:flex-start;gap:5px 18px;padding-top:10px;border-top:1px solid var(--line)}.site-page-nav a{font-size:15px;min-height:34px}}@media(max-width:420px){.site-page-nav{gap:4px 13px}.site-page-nav a{font-size:14px}}
