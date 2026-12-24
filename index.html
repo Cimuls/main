@@ -764,117 +764,7 @@
             </div>
         </section>
 
-        <section id="view-admin" class="view-section hidden space-y-6">
-            <!-- Admin PIN Gate -->
-            <div id="admin-pin-gate" class="hud-box clip-angled p-8 max-w-md mx-auto text-center space-y-5">
-                <div class="w-14 h-14 mx-auto bg-fox/15 border border-fox flex items-center justify-center text-fox">
-                    <i class="fa-solid fa-shield-halved text-2xl"></i>
-                </div>
-                <div>
-                    <h2 class="font-display font-black text-2xl uppercase text-white">Admin Access</h2>
-                    <p class="text-xs text-gray-400 mt-1">Panel kontrol lokal untuk pengelolaan demo pada browser ini.</p>
-                    <p class="text-[11px] text-fox mt-2"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Belum memakai autentikasi server. Jangan simpan data pelanggan sensitif di panel ini.</p>
-                </div>
-                <input type="password" id="admin-pin-input" maxlength="6" placeholder="••••" class="w-full text-center tracking-[0.5em] font-mono text-xl bg-obsidian border border-borderline focus:border-fox text-white px-4 py-3 outline-none">
-                <button onclick="unlockAdmin()" class="w-full bg-fox hover:bg-fox-accent text-obsidian font-display font-black uppercase py-3 clip-btn">Buka Dashboard</button>
-            </div>
 
-            <!-- Admin Dashboard Content -->
-            <div id="admin-dashboard" class="hidden space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-borderline pb-4 gap-3">
-                    <div>
-                        <span class="text-xs font-heading font-bold uppercase tracking-widest text-fox">Control Center</span>
-                        <h2 class="font-display font-black text-3xl uppercase text-white">Dashboard Admin</h2>
-                    </div>
-                    <div class="flex gap-2">
-                        <button onclick="resetAllDemoData()" class="text-xs bg-surface border border-borderline hover:border-fox text-gray-300 px-3 py-2 font-heading font-bold uppercase">
-                            <i class="fa-solid fa-rotate-right mr-1"></i>Reset Data Demo
-                        </button>
-                        <button onclick="lockAdmin()" class="text-xs bg-obsidian border border-borderline text-fox px-3 py-2 font-heading font-bold uppercase">
-                            <i class="fa-solid fa-lock mr-1"></i>Kunci
-                        </button>
-                    </div>
-                </div>
-
-                <!-- KPI Cards -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="hud-box p-4 clip-angled-sm border-l-4 border-l-eblue">
-                        <div class="text-[11px] uppercase font-heading font-bold text-gray-400">Total Booking</div>
-                        <div class="font-display font-black text-2xl text-white" id="kpi-bookings">0</div>
-                    </div>
-                    <div class="hud-box p-4 clip-angled-sm border-l-4 border-l-lime">
-                        <div class="text-[11px] uppercase font-heading font-bold text-gray-400">Pendapatan Estimasi</div>
-                        <div class="font-display font-black text-2xl text-lime" id="kpi-revenue">Rp 0</div>
-                    </div>
-                    <div class="hud-box p-4 clip-angled-sm border-l-4 border-l-fox">
-                        <div class="text-[11px] uppercase font-heading font-bold text-gray-400">Peserta Turnamen</div>
-                        <div class="font-display font-black text-2xl text-fox" id="kpi-participants">0</div>
-                    </div>
-                    <div class="hud-box p-4 clip-angled-sm border-l-4 border-l-eblue-accent">
-                        <div class="text-[11px] uppercase font-heading font-bold text-gray-400">Total Member</div>
-                        <div class="font-display font-black text-2xl text-eblue-accent" id="kpi-members">0</div>
-                    </div>
-                </div>
-
-                <!-- Admin Tabs -->
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="switchAdminTab('bookings')" id="adm-tab-bookings" class="px-4 py-2 text-xs font-heading font-bold uppercase border border-lime bg-lime/15 text-lime">Kelola Booking</button>
-                    <button onclick="switchAdminTab('tournaments')" id="adm-tab-tournaments" class="px-4 py-2 text-xs font-heading font-bold uppercase border border-borderline bg-surface text-gray-300">Kelola Turnamen</button>
-                    <button onclick="switchAdminTab('members')" id="adm-tab-members" class="px-4 py-2 text-xs font-heading font-bold uppercase border border-borderline bg-surface text-gray-300">Kelola Member</button>
-                </div>
-
-                <!-- Tab 1: Kelola Booking -->
-                <div id="adm-panel-bookings" class="hud-box p-5 clip-angled-sm overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[700px]">
-                        <thead>
-                            <tr class="border-b border-borderline text-[11px] uppercase font-heading font-bold text-gray-400">
-                                <th class="py-3 px-2">Kode</th>
-                                <th class="py-3 px-2">Pemain / WA</th>
-                                <th class="py-3 px-2">Unit</th>
-                                <th class="py-3 px-2">Jadwal</th>
-                                <th class="py-3 px-2">Total</th>
-                                <th class="py-3 px-2">Status</th>
-                                <th class="py-3 px-2 text-right">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="admin-booking-rows" class="divide-y divide-borderline/60 text-sm"></tbody>
-                    </table>
-                </div>
-
-                <!-- Tab 2: Kelola Turnamen -->
-                <div id="adm-panel-tournaments" class="hidden space-y-5">
-                    <div class="hud-box p-5 clip-angled-sm space-y-3">
-                        <h3 class="font-display font-bold uppercase text-sm text-fox">+ Tambah Turnamen Baru</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                            <input type="text" id="new-tour-game" placeholder="Game (ex: Valorant)" class="bg-obsidian border border-borderline px-3 py-2 text-sm text-white outline-none">
-                            <input type="text" id="new-tour-title" placeholder="Judul Turnamen" class="bg-obsidian border border-borderline px-3 py-2 text-sm text-white outline-none">
-                            <input type="text" id="new-tour-prize" placeholder="Prize Pool (ex: Rp 3.000.000)" class="bg-obsidian border border-borderline px-3 py-2 text-sm text-white outline-none">
-                            <button onclick="adminAddTournament()" class="bg-fox text-obsidian font-display font-black uppercase text-xs px-4 py-2 clip-btn">Tambah</button>
-                        </div>
-                    </div>
-                    <div class="hud-box p-5 clip-angled-sm overflow-x-auto">
-                        <h3 class="font-display font-bold uppercase text-sm text-white mb-3">Peserta Turnamen Terdaftar</h3>
-                        <div id="admin-tour-participants" class="space-y-2 text-sm"></div>
-                    </div>
-                </div>
-
-                <!-- Tab 3: Kelola Member -->
-                <div id="adm-panel-members" class="hidden hud-box p-5 clip-angled-sm overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[600px]">
-                        <thead>
-                            <tr class="border-b border-borderline text-[11px] uppercase font-heading font-bold text-gray-400">
-                                <th class="py-3 px-2">ID Member</th>
-                                <th class="py-3 px-2">Nama / WA</th>
-                                <th class="py-3 px-2">Tier</th>
-                                <th class="py-3 px-2">Poin</th>
-                                <th class="py-3 px-2 text-right">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="admin-member-rows" class="divide-y divide-borderline/60 text-sm"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
 
     </main>
 
@@ -938,7 +828,6 @@
                 <span class="text-gray-400"><i class="fa-brands fa-instagram mr-1 text-fox"></i>@elvano_station</span>
                 <a href="https://wa.me/6281220262827" target="_blank" rel="noopener" class="text-gray-400 hover:text-lime"><i class="fa-brands fa-whatsapp mr-1 text-lime"></i>0812-2026-2827</a>
                 <span class="text-gray-400"><i class="fa-regular fa-clock mr-1 text-eblue-accent"></i>07.30–23.00 WIB</span>
-                <button onclick="switchView('admin')" class="text-gray-500 hover:text-fox"><i class="fa-solid fa-lock mr-1"></i>Admin</button>
             </div>
         </div>
     </footer>
