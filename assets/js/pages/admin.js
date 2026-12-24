@@ -12,7 +12,7 @@ async function load(){
  const [bookingResult,memberResult,customerResult]=await Promise.all([
   supabaseClient.from('bookings').select('*').order('created_at',{ascending:false}).limit(100),
   supabaseClient.from('members').select('*',{count:'exact',head:true}),
-  supabaseClient.from('customers').select('*').order('updated_at',{ascending:false}).limit(200)
+  supabaseClient.from('customers').select('*',{count:'exact'}).order('updated_at',{ascending:false}).limit(200)
  ]);
  if(bookingResult.error){by('adminMessage').textContent=bookingResult.error.message;return;}
  if(customerResult.error){by('adminMessage').textContent='Data pelanggan belum siap. Jalankan supabase/booking_unification.sql terlebih dahulu. Detail: '+customerResult.error.message;return;}
@@ -20,7 +20,7 @@ async function load(){
  by('totalBookings').textContent=bookings.length;
  by('pendingBookings').textContent=bookings.filter(x=>x.status==='pending').length;
  by('totalMembers').textContent=memberResult.count??0;
- by('totalCustomers').textContent=customers.length;
+ by('totalCustomers').textContent=customerResult.count??customers.length;
  by('bookingRows').replaceChildren();
  for(const b of bookings){
   const tr=document.createElement('tr');
