@@ -403,6 +403,17 @@
                         <button onclick="switchView('booking')" class="w-full bg-surface hover:bg-fox border border-fox text-white hover:text-obsidian font-display font-bold text-xs uppercase py-3 clip-btn transition-all">Lihat Member</button>
                     </div>
                 </div>
+                <div class="hud-box clip-angled-sm p-5 border border-lime/70 bg-lime/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-heading font-black uppercase tracking-widest text-lime">Paket Hemat Elvano</span>
+                        <h3 class="font-display font-black text-xl sm:text-2xl uppercase text-white mt-1">PS4 & Steam Deck • 3 Jam Lebih</h3>
+                        <p class="text-sm text-gray-300 mt-1">Main 3 jam atau lebih dengan harga flat, tanpa hitungan tarif per jam.</p>
+                    </div>
+                    <div class="shrink-0 text-left sm:text-right">
+                        <div class="font-display font-black text-3xl text-lime">Rp 20.000</div>
+                        <div class="text-[10px] font-heading font-bold uppercase tracking-widest text-gray-400">Harga total / flat</div>
+                    </div>
+                </div>
             </div>
 
 
@@ -645,6 +656,7 @@
                             <div class="flex justify-between"><span class="text-gray-400">Tarif / Jam</span><span class="font-mono text-white" id="sum-rate">Rp 5.000</span></div>
                             <div class="flex justify-between"><span class="text-gray-400">Durasi</span><span class="font-bold text-white" id="sum-duration">2 Jam</span></div>
                             
+                            <div id="sum-package-note" class="hidden text-xs text-lime bg-lime/10 border border-lime/40 p-2">Paket Hemat aktif — harga flat Rp 20.000 untuk PS4 / Steam Deck mulai 3 jam.</div>
                             <div class="flex justify-between border-t border-borderline pt-3">
                                 <span class="font-heading font-bold uppercase text-gray-200">Total Bayar</span>
                                 <span class="font-display font-black text-2xl text-lime text-glow-lime" id="sum-total">Rp 10.000</span>
@@ -1031,15 +1043,23 @@
             updateBookingSummary();
         }
 
+        function getBookingTotal(category, duration) {
+            const eligibleForPackage = category === 'PS4' || category === 'Steam Deck';
+            if (eligibleForPackage && duration >= 3) return 20000;
+            return RATES[category] * duration;
+        }
+
         function updateBookingSummary() {
             const dur = parseInt(document.getElementById('booking-duration').value || 1);
-            const base = RATES[selCat] * dur;
+            const packageActive = (selCat === 'PS4' || selCat === 'Steam Deck') && dur >= 3;
+            const total = getBookingTotal(selCat, dur);
 
             document.getElementById('sum-category').textContent = selCat;
             document.getElementById('sum-station').textContent = selUnit || '-';
             document.getElementById('sum-rate').textContent = rp(RATES[selCat]);
             document.getElementById('sum-duration').textContent = dur + ' Jam';
-            document.getElementById('sum-total').textContent = rp(base);
+            document.getElementById('sum-total').textContent = rp(total);
+            document.getElementById('sum-package-note').classList.toggle('hidden', !packageActive);
         }
 
         function submitBooking() {
@@ -1058,7 +1078,7 @@
             if (!selUnit) return toast('Pilih Slot', 'Pilih nomor unit yang tersedia.', true);
             if (!name || !phone) return toast('Data Kurang', 'Nama dan No. WhatsApp wajib diisi.', true);
 
-            const total = RATES[selCat] * dur;
+            const total = getBookingTotal(selCat, dur);
 
             const booking = {
                 id: 'ELV-' + Math.floor(1000 + Math.random() * 9000),
