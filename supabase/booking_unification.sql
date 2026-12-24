@@ -18,21 +18,21 @@ alter table public.bookings
 
 -- Satukan booking lama berdasarkan nomor telepon yang dinormalisasi.
 insert into public.customers(name, phone, phone_normalized, booking_count, created_at, updated_at)
-select distinct on (regexp_replace(phone, '\\D', '', 'g'))
- customer_name, phone, regexp_replace(phone, '\\D', '', 'g'),
- count(*) over (partition by regexp_replace(phone, '\\D', '', 'g')),
- min(created_at) over (partition by regexp_replace(phone, '\\D', '', 'g')),
- max(created_at) over (partition by regexp_replace(phone, '\\D', '', 'g'))
+select distinct on (regexp_replace(phone, '[^0-9]', '', 'g'))
+ customer_name, phone, regexp_replace(phone, '[^0-9]', '', 'g'),
+ count(*) over (partition by regexp_replace(phone, '[^0-9]', '', 'g')),
+ min(created_at) over (partition by regexp_replace(phone, '[^0-9]', '', 'g')),
+ max(created_at) over (partition by regexp_replace(phone, '[^0-9]', '', 'g'))
 from public.bookings
-where regexp_replace(phone, '\\D', '', 'g') <> ''
-order by regexp_replace(phone, '\\D', '', 'g'), created_at desc
+where regexp_replace(phone, '[^0-9]', '', 'g') <> ''
+order by regexp_replace(phone, '[^0-9]', '', 'g'), created_at desc
 on conflict (phone_normalized) do update
  set booking_count=excluded.booking_count, updated_at=excluded.updated_at;
 
 update public.bookings b
 set customer_id=c.id
 from public.customers c
-where c.phone_normalized=regexp_replace(b.phone, '\\D', '', 'g')
+where c.phone_normalized=regexp_replace(b.phone, '[^0-9]', '', 'g')
  and b.customer_id is null;
 
 create or replace function public.sync_booking_customer()
@@ -43,7 +43,7 @@ set search_path=public
 as $$
 declare normalized_phone text;
 begin
- normalized_phone := regexp_replace(coalesce(new.phone,''), '\\D', '', 'g');
+ normalized_phone := regexp_replace(coalesce(new.phone,''), '[^0-9]', '', 'g');
  if normalized_phone = '' then
    raise exception 'Nomor WhatsApp tidak valid';
  end if;
