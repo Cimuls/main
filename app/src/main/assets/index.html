@@ -16,14 +16,14 @@
         extend: {
           colors: {
             obsidian: '#080B12',
-            surface: '#101624',
+            surface: '#182236',
             eblue: '#0866FF',
-            eblueGlow: '#00A3FF',
+            eblueGlow: '#0866FF',
             elime: '#B7FF00',
             fox: '#FF7518',
-            foxAlt: '#FFAA55',
+            foxAlt: '#FF7518',
             danger: '#FF3B5C',
-            hudBorder: '#1E2942'
+            hudBorder: '#2A3852'
           },
           fontFamily: {
             hud: ['"Chakra Petch"', 'sans-serif'],
@@ -37,13 +37,13 @@
   <style>
     :root {
       --bg: #080B12;
-      --surface: #101624;
+      --surface: #182236;
       --blue: #0866FF;
-      --blue-glow: #00A3FF;
+      --blue-glow: #0866FF;
       --lime: #B7FF00;
       --fox: #FF7518;
       --danger: #FF3B5C;
-      --border: #1E2942;
+      --border: #2A3852;
       --text: #F4F7FF;
       --muted: #8E9BB5;
     }
@@ -161,6 +161,111 @@
       border-color: #B7FF00;
       box-shadow: 0 0 10px rgba(183, 255, 0, 0.18);
     }
+  
+    
+    /* ELVANO STATION DESIGN SYSTEM 2.0
+       Visual-only overrides: billing state, calculations, storage and event logic remain untouched. */
+    :root {
+      --bg: #080B12;
+      --surface: #182236;
+      --blue: #0866FF;
+      --blue-glow: #0866FF;
+      --lime: #B7FF00;
+      --fox: #FF7518;
+      --danger: #FF3B5C;
+      --border: #2A3852;
+      --text: #F7F9FC;
+      --muted: #A6B1C5;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: none;
+      color: var(--text);
+    }
+
+    .hud-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      clip-path: none;
+      box-shadow: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .hud-card::before, .hud-card::after { display: none; }
+
+    .hud-card.status-running {
+      border-color: rgba(8, 102, 255, 0.8);
+      box-shadow: none;
+    }
+    .hud-card.status-running::before, .hud-card.status-running::after { display: none; }
+
+    .hud-card.status-warning {
+      border-color: var(--fox);
+      box-shadow: none;
+    }
+    .hud-card.status-warning::before, .hud-card.status-warning::after { display: none; }
+
+    .hud-card.status-paused {
+      border-color: rgba(255, 117, 24, 0.65);
+      box-shadow: none;
+    }
+    .hud-card.status-done {
+      border-color: rgba(183, 255, 0, 0.75);
+      animation: none;
+      box-shadow: none;
+    }
+    .hud-card.status-done::before, .hud-card.status-done::after { display: none; }
+
+    .dur-btn {
+      min-height: 38px;
+      border-color: var(--border);
+      background: #101827;
+      color: var(--muted);
+      border-radius: 8px;
+    }
+    .dur-btn.selected {
+      background: rgba(183, 255, 0, 0.12);
+      color: var(--lime);
+      border-color: var(--lime);
+      box-shadow: none;
+    }
+
+    .hud-btn {
+      min-height: 40px;
+      border-radius: 9px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .hud-btn:active { transform: scale(0.985); }
+
+    .blink-danger {
+      animation: none;
+      background: var(--danger);
+      box-shadow: none;
+    }
+
+    #alarmBanner {
+      box-shadow: none !important;
+      border-color: var(--fox);
+    }
+    #liveClock { color: var(--lime); }
+    #liveDate { color: var(--muted); }
+
+    input, select, textarea {
+      min-height: 40px;
+      border-radius: 8px;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 640px) {
+      .hud-card { border-radius: 12px; }
+      .timer-display { letter-spacing: 0.015em; }
+      #grid { gap: 12px; }
+    }
+
   </style>
 </head>
 <body class="min-h-screen text-[#F4F7FF] antialiased">
