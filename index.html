@@ -191,9 +191,9 @@
                     <button data-nav="home-rental" onclick="switchView('home-rental')" class="nav-btn px-3.5 py-2 font-heading font-bold uppercase tracking-wider text-sm transition-all border-b-2">
                         <i class="fa-solid fa-house-laptop mr-1.5"></i>Home Rental
                     </button>
-                    <button data-nav="tournament" onclick="switchView('tournament')" class="nav-btn px-3.5 py-2 font-heading font-bold uppercase tracking-wider text-sm transition-all border-b-2">
+                    <a data-nav="tournament" href="tournament.html" class="nav-btn px-3.5 py-2 font-heading font-bold uppercase tracking-wider text-sm transition-all border-b-2 border-transparent text-gray-300 inline-flex items-center">
                         <i class="fa-solid fa-trophy mr-1.5"></i>Turnamen
-                    </button>
+                    </a>
                     <button data-nav="member" onclick="switchView('member')" class="nav-btn px-3.5 py-2 font-heading font-bold uppercase tracking-wider text-sm transition-all border-b-2">
                         <i class="fa-solid fa-id-card mr-1.5"></i>Member
                     </button>
@@ -224,9 +224,9 @@
                 <button onclick="switchView('home-rental'); toggleMobileMenu()" class="w-full text-left px-4 py-3 font-heading font-bold uppercase tracking-wider text-sm flex items-center gap-3 hover:bg-obsidian/60">
                     <i class="fa-solid fa-house-laptop w-5 text-eblue-accent"></i> Home Rental
                 </button>
-                <button onclick="switchView('tournament'); toggleMobileMenu()" class="w-full text-left px-4 py-3 font-heading font-bold uppercase tracking-wider text-sm flex items-center gap-3 hover:bg-obsidian/60">
+                <a href="tournament.html" onclick="toggleMobileMenu()" class="w-full text-left px-4 py-3 font-heading font-bold uppercase tracking-wider text-sm flex items-center gap-3 hover:bg-obsidian/60">
                     <i class="fa-solid fa-trophy w-5 text-fox"></i> Turnamen
-                </button>
+                </a>
                 <button onclick="switchView('member'); toggleMobileMenu()" class="w-full text-left px-4 py-3 font-heading font-bold uppercase tracking-wider text-sm flex items-center gap-3 hover:bg-obsidian/60">
                     <i class="fa-solid fa-id-card w-5 text-eblue-accent"></i> Member
                 </button>
@@ -260,9 +260,9 @@
                             <button onclick="switchView('booking')" class="bg-lime hover:bg-lime-accent text-obsidian font-display font-black text-sm uppercase tracking-wider px-7 py-3.5 clip-btn glow-lime transition-all flex items-center gap-2">
                                 <i class="fa-solid fa-bolt"></i> Booking Slot
                             </button>
-                            <button onclick="switchView('tournament')" class="bg-obsidian/90 hover:bg-borderline border border-eblue text-white font-display font-bold text-sm uppercase tracking-wider px-7 py-3.5 clip-btn transition-all flex items-center gap-2">
+                            <a href="tournament.html" class="bg-obsidian/90 hover:bg-borderline border border-eblue text-white font-display font-bold text-sm uppercase tracking-wider px-7 py-3.5 clip-btn transition-all flex items-center gap-2">
                                 <i class="fa-solid fa-trophy text-fox"></i> Lihat Turnamen
-                            </button>
+                            </a>
                             <button onclick="switchView('home-rental')" class="bg-obsidian/90 hover:bg-borderline border border-fox/70 text-white font-display font-bold text-sm uppercase tracking-wider px-7 py-3.5 clip-btn transition-all flex items-center gap-2">
                                 <i class="fa-solid fa-house-laptop text-fox"></i> Sewa Bawa Pulang
                             </button>
