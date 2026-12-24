@@ -16,23 +16,40 @@ create table if not exists public.customers (
 alter table public.bookings
  add column if not exists customer_id uuid references public.customers(id) on delete set null;
 
+create or replace function public.normalize_phone(raw_phone text)
+returns text
+language plpgsql
+immutable
+as $
+declare digits text;
+begin
+ digits := regexp_replace(coalesce(raw_phone,''), '[^0-9]', '', 'g');
+ if left(digits,1)='0' then
+   return '62'||substr(digits,2);
+ elsif left(digits,1)='8' then
+   return '62'||digits;
+ end if;
+ return digits;
+end;
+$;
+
 -- Satukan booking lama berdasarkan nomor telepon yang dinormalisasi.
 insert into public.customers(name, phone, phone_normalized, booking_count, created_at, updated_at)
-select distinct on (regexp_replace(phone, '[^0-9]', '', 'g'))
- customer_name, phone, regexp_replace(phone, '[^0-9]', '', 'g'),
- count(*) over (partition by regexp_replace(phone, '[^0-9]', '', 'g')),
- min(created_at) over (partition by regexp_replace(phone, '[^0-9]', '', 'g')),
- max(created_at) over (partition by regexp_replace(phone, '[^0-9]', '', 'g'))
+select distinct on (public.normalize_phone(phone))
+ customer_name, phone, public.normalize_phone(phone),
+ count(*) over (partition by public.normalize_phone(phone)),
+ min(created_at) over (partition by public.normalize_phone(phone)),
+ max(created_at) over (partition by public.normalize_phone(phone))
 from public.bookings
-where regexp_replace(phone, '[^0-9]', '', 'g') <> ''
-order by regexp_replace(phone, '[^0-9]', '', 'g'), created_at desc
+where public.normalize_phone(phone) <> ''
+order by public.normalize_phone(phone), created_at desc
 on conflict (phone_normalized) do update
  set booking_count=excluded.booking_count, updated_at=excluded.updated_at;
 
 update public.bookings b
 set customer_id=c.id
 from public.customers c
-where c.phone_normalized=regexp_replace(b.phone, '[^0-9]', '', 'g')
+where c.phone_normalized=public.normalize_phone(b.phone)
  and b.customer_id is null;
 
 create or replace function public.sync_booking_customer()
@@ -43,7 +60,7 @@ set search_path=public
 as $$
 declare normalized_phone text;
 begin
- normalized_phone := regexp_replace(coalesce(new.phone,''), '[^0-9]', '', 'g');
+ normalized_phone := public.normalize_phone(new.phone);
  if normalized_phone = '' then
    raise exception 'Nomor WhatsApp tidak valid';
  end if;
