@@ -23,7 +23,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: Arial, system-ui, -apple-system, sans-serif;
+      font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
     }
     .hud-card {
@@ -34,19 +34,19 @@
       border-radius: 14px;
       transition: border-color .2s ease, background-color .2s ease;
     }
-    .hud-card.status-running { border-color: rgba(8,102,255,.45); border-left-color: var(--blue); }
-    .hud-card.status-warning { border-color: rgba(255,117,24,.55); border-left-color: var(--fox); }
-    .hud-card.status-paused { border-color: rgba(255,170,85,.45); border-left-color: #FFAA55; }
+     .hud-card.status-running { border-color: rgba(8,102,255,.25); border-left-color: var(--blue); }
+     .hud-card.status-warning { border-color: rgba(255,117,24,.30); border-left-color: var(--fox); }
+     .hud-card.status-paused { border-color: rgba(255,170,85,.25); border-left-color: #FFAA55; }
     .hud-card.status-done { border-color: rgba(183,255,0,.7); border-left-color: var(--lime); }
     .timer-display {
-      font-family: Consolas, Monaco, monospace;
+      font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
       font-variant-numeric: tabular-nums;
       letter-spacing: .03em;
     }
     .hud-btn {
       min-height: 40px;
       border-radius: 9px;
-      font-family: Arial, system-ui, sans-serif;
+      font-family: Inter, "Segoe UI", Roboto, system-ui, sans-serif;
       text-transform: uppercase;
       letter-spacing: .04em;
       transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
@@ -113,7 +113,7 @@
           <span class="w-3.5 h-3.5 rounded-full bg-elime shadow-[0_0_14px_#B7FF00]"></span>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="font-hud font-bold text-lg sm:text-2xl tracking-wider text-white uppercase">
+              <h1 class="font-hud font-bold text-base sm:text-xl tracking-wide text-white uppercase">
                 ELVANO STATION <span class="text-eblueGlow">— BILLING</span>
               </h1>
               <span class="px-2 py-0.5 text-[10px] font-hud font-bold uppercase rounded bg-fox/20 text-foxAlt border border-fox/40">
@@ -323,6 +323,7 @@
         <button type="button" data-close-modal="historyModal" class="text-[#8E9BB5] hover:text-white text-xl font-bold px-2 cursor-pointer">&times;</button>
       </div>
 
+      <div class="flex items-center gap-2"><button type="button" data-history-filter="today" class="hud-btn px-3 py-1.5 text-[10px] font-bold">Hari Ini</button><button type="button" data-history-filter="all" class="hud-btn px-3 py-1.5 text-[10px] font-bold">Semua</button></div>
       <div class="max-h-[50vh] overflow-y-auto rounded-lg border border-hudBorder bg-[#0B101B]">
         <table class="w-full text-left text-xs">
           <thead class="bg-surface text-[#8E9BB5] font-hud uppercase sticky top-0">
@@ -332,6 +333,7 @@
               <th class="px-3 py-2">Kategori</th>
               <th class="px-3 py-2">Mode</th>
               <th class="px-3 py-2">Durasi</th>
+              <th class="px-3 py-2">Bayar</th>
               <th class="px-3 py-2 text-right">Total</th>
             </tr>
           </thead>
@@ -740,8 +742,8 @@
           const catBadge = document.getElementById("catBadge-" + u.id);
           catBadge.textContent = getCategoryLabel(u.category);
           catBadge.className = u.category === "ps4"
-            ? "font-hud text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider bg-fox/20 text-foxAlt border border-fox/50"
-            : "font-hud text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider bg-eblue/20 text-eblueGlow border border-eblue/50";
+            ? "font-hud text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider bg-fox/10 text-[#D9A078] border border-fox/25"
+            : "font-hud text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider bg-eblue/10 text-[#9BBEFF] border border-eblue/25";
 
           const catRate = getCategoryRate(u.category);
           document.getElementById("rateInfo-" + u.id).textContent = formatRupiah(catRate) + " / jam (" + formatRupiah(catRate / 4) + "/15m)";
