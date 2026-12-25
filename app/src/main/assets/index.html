@@ -38,6 +38,8 @@
      .hud-card.status-warning { border-color: rgba(255,117,24,.30); border-left-color: var(--fox); }
      .hud-card.status-paused { border-color: rgba(255,170,85,.25); border-left-color: #FFAA55; }
     .hud-card.status-done { border-color: rgba(183,255,0,.7); border-left-color: var(--lime); }
+    .font-hud { font-family: Inter, "Segoe UI", Roboto, system-ui, sans-serif !important; }
+    .font-digital { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace !important; }
     .timer-display {
       font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
       font-variant-numeric: tabular-nums;
@@ -107,7 +109,7 @@
     </div>
 
     <!-- HEADER HUD -->
-    <header class="hud-card px-4 sm:px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <header class="hud-card px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
         <div class="flex items-center gap-2.5">
           <span class="w-3.5 h-3.5 rounded-full bg-elime shadow-[0_0_14px_#B7FF00]"></span>
@@ -116,12 +118,12 @@
               <h1 class="font-hud font-bold text-base sm:text-xl tracking-wide text-white uppercase">
                 ELVANO STATION <span class="text-eblueGlow">— BILLING</span>
               </h1>
-              <span class="px-2 py-0.5 text-[10px] font-hud font-bold uppercase rounded bg-fox/20 text-foxAlt border border-fox/40">
+              <span class="hidden sm:inline px-2 py-0.5 text-[10px] font-hud font-bold uppercase rounded bg-surface text-[#A6B1C5] border border-hudBorder">
                 @elvano_station
               </span>
             </div>
             <div class="flex flex-wrap items-center gap-2 mt-0.5 text-[11px] sm:text-xs text-[#8E9BB5]">
-              <span id="headerRateText" class="text-elime font-semibold">PS3 Rp 5.000/jam • PS4/Steam Deck Rp 7.000/jam</span>
+              <span id="headerRateText" class="text-[#A6B1C5] font-medium">PS3 Rp 5.000/jam • PS4/Steam Deck Rp 7.000/jam</span>
               <span>•</span>
               <span class="hidden sm:inline">• Billing lokal / Offline</span>
             </div>
@@ -152,8 +154,8 @@
       <div class="hud-card px-4 py-3">
         <p class="font-hud text-[11px] uppercase tracking-wider text-[#8E9BB5]">Unit Aktif</p>
         <div class="flex items-baseline gap-2 mt-1">
-          <span id="statActive" class="timer-display text-xl sm:text-2xl font-bold text-eblueGlow">0/6</span>
-          <span id="statPaused" class="text-[11px] text-foxAlt font-medium"></span>
+          <span id="statActive" class="timer-display text-xl sm:text-2xl font-bold text-white">0/6</span>
+          <span id="statPaused" class="text-[11px] text-[#A6B1C5] font-medium"></span>
         </div>
       </div>
 
@@ -167,14 +169,14 @@
       <div class="hud-card px-4 py-3">
         <p class="font-hud text-[11px] uppercase tracking-wider text-[#8E9BB5]">Pendapatan Hari Ini</p>
         <div class="mt-1">
-          <span id="statTodayRev" class="timer-display text-lg sm:text-xl font-bold text-elime">Rp 0</span>
+          <span id="statTodayRev" class="timer-display text-lg sm:text-xl font-bold text-white">Rp 0</span>
         </div>
       </div>
 
       <div class="hud-card px-4 py-3">
         <p class="font-hud text-[11px] uppercase tracking-wider text-[#8E9BB5]">Unit Selesai / Alarm</p>
         <div class="flex items-baseline gap-2 mt-1">
-          <span id="statDone" class="timer-display text-xl sm:text-2xl font-bold text-fox">0</span>
+          <span id="statDone" class="timer-display text-xl sm:text-2xl font-bold text-white">0</span>
           <span class="text-[11px] text-[#8E9BB5]">unit</span>
         </div>
       </div>
@@ -386,6 +388,7 @@
       let toastTimer = null;
       let selectedPayMethod = "Tunai";
       let currentCheckoutTotal = 0;
+      let historyFilter = "today";
 
       function createDefaultUnits() {
         return Array.from({ length: UNIT_COUNT }, function (_, i) {
