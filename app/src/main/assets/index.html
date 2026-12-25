@@ -274,6 +274,22 @@
     </div>
   </div>
 
+  <!-- MODAL PILIHAN DURASI PAKET -->
+  <div id="durationPickerModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="hud-card w-full max-w-sm p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-hudBorder pb-3">
+        <div>
+          <h2 class="font-hud font-bold text-base text-white uppercase tracking-wider">Pilih Durasi</h2>
+          <p id="durationPickerUnitName" class="text-xs text-[#8E9BB5]">Unit</p>
+        </div>
+        <button type="button" data-close-modal="durationPickerModal" class="text-[#8E9BB5] hover:text-white text-xl font-bold px-2 cursor-pointer">&times;</button>
+      </div>
+      <div id="durationOptionsList" class="grid grid-cols-2 gap-2"></div>
+      <p class="text-[10px] text-[#8E9BB5]">Harga mengikuti kategori konsol dan tarif yang tersimpan.</p>
+      <button type="button" data-close-modal="durationPickerModal" class="hud-btn w-full py-2 rounded-md text-xs font-bold bg-surface border border-hudBorder text-white cursor-pointer">Tutup</button>
+    </div>
+  </div>
+
   <!-- MODAL PENGATURAN -->
   <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="hud-card w-full max-w-lg p-5 space-y-4">
@@ -301,7 +317,7 @@
       </div>
 
       <div class="flex gap-2 mb-2">
-        <button id="testAlarmBtn" type="button" class="hud-btn flex-1 py-2 rounded-md text-xs font-bold bg-surface hover:bg-fox/25 border border-fox/50 text-foxAlt cursor-pointer">Tes Alarm / Simulasi</button>
+        <button id="testAlarmBtn" type="button" class="hud-btn flex-1 py-2 rounded-md text-xs font-bold bg-surface hover:bg-fox/25 border border-fox/50 text-foxAlt cursor-pointer">Tes Alarm + Suara</button>
       </div>
       <div class="flex gap-2.5 pt-2 border-t border-hudBorder">
         <button type="button" data-close-modal="settingsModal" class="hud-btn flex-1 py-2.5 rounded-md text-xs font-bold bg-surface border border-hudBorder text-white cursor-pointer">
@@ -389,6 +405,7 @@
       let selectedPayMethod = "Tunai";
       let currentCheckoutTotal = 0;
       let historyFilter = "today";
+      let durationPickerUnitId = null;
 
       function createDefaultUnits() {
         return Array.from({ length: UNIT_COUNT }, function (_, i) {
@@ -604,14 +621,34 @@
         }
       }
 
+      function speakBrowserAlarm() {
+        if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
+        try {
+          const labels = state.units.filter(function (u) { return u.status === "done" && !u.alarmed; }).map(function (u) { return u.label; });
+          if (!labels.length) return;
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance("Perhatian, " + labels.join(" dan ") + " sudah habis.");
+          utterance.lang = "id-ID";
+          window.speechSynthesis.speak(utterance);
+        } catch (err) { /* Beep remains available if speech is unavailable. */ }
+      }
+
       function startAlarmLoop() {
         if (alarmInterval) return;
-        playBeep(920, 0.22);
-        setTimeout(function () { playBeep(1180, 0.22); }, 260);
-        alarmInterval = setInterval(function () {
-          playBeep(920, 0.22);
-          setTimeout(function () { playBeep(1180, 0.22); }, 260);
-        }, 1400);
+        const activeDone = state.units.filter(function (u) { return u.status === "done" && !u.alarmed; });
+        if (window.ElvanoAlarm && typeof window.ElvanoAlarm.startAlarm === "function") {
+          activeDone.forEach(function (u) {
+            try { window.ElvanoAlarm.startAlarm(u.id, u.label); } catch (err) { /* Native alarm receiver remains scheduled. */ }
+          });
+        } else {
+          function browserAlarmCycle() {
+            playBeep(920, 0.18);
+            setTimeout(function () { playBeep(1180, 0.18); }, 260);
+            speakBrowserAlarm();
+          }
+          browserAlarmCycle();
+          alarmInterval = setInterval(browserAlarmCycle, 4200);
+        }
         updateAlarmBanner();
       }
 
@@ -619,6 +656,12 @@
         if (alarmInterval) {
           clearInterval(alarmInterval);
           alarmInterval = null;
+        }
+        if (window.speechSynthesis && typeof window.speechSynthesis.cancel === "function") {
+          try { window.speechSynthesis.cancel(); } catch (err) { /* ignore */ }
+        }
+        if (window.ElvanoAlarm && typeof window.ElvanoAlarm.stopAllAlarms === "function") {
+          try { window.ElvanoAlarm.stopAllAlarms(); } catch (err) { /* ignore */ }
         }
         state.units.forEach(function (u) {
           if (u.status === "done") {
@@ -661,10 +704,6 @@
         if (!grid) return;
 
         grid.innerHTML = state.units.map(function (u) {
-          const durButtons = DURATIONS.map(function (d) {
-            return '<button type="button" id="dur-' + u.id + '-' + d.sec + '" data-action="select-dur" data-id="' + u.id + '" data-sec="' + d.sec + '" class="dur-btn rounded py-1.5 text-[11px] font-bold cursor-pointer">' + d.label + '</button>';
-          }).join("");
-
           return (
             '<section id="unit-' + u.id + '" class="hud-card p-4 flex flex-col gap-3">' +
               '<div class="flex items-center justify-between gap-2">' +
@@ -692,7 +731,7 @@
                 '<div id="progressBar-' + u.id + '" class="h-full bg-eblueGlow transition-all duration-500" style="width: 100%"></div>' +
               '</div>' +
 
-              '<div class="duration-options grid grid-cols-4 gap-1.5">' + durButtons + '</div>' +
+              '<button type="button" data-action="open-duration" data-id="' + u.id + '" class="duration-picker hud-btn w-full flex items-center justify-between px-3 py-2 rounded-md text-xs font-bold bg-[#0B101B] border border-hudBorder text-white cursor-pointer"><span>Durasi: 1j</span><span class="text-[#8E9BB5]">▾</span></button>' +
               '<div class="open-billing-hint hidden text-[10px] text-[#8E9BB5] bg-[#0B101B] border border-hudBorder rounded-md px-3 py-2">Sesi Open Billing — tagihan dihitung per 15 menit.</div>' +
 
               '<div id="quickAdd-' + u.id + '" class="hidden grid grid-cols-3 gap-1.5">' +
@@ -786,9 +825,13 @@
           document.getElementById("rateInfo-" + u.id).textContent = formatRupiah(catRate) + " / jam (" + formatRupiah(catRate / 4) + "/15m)";
           document.getElementById("mode-" + u.id).textContent = "Mode: " + u.mode.toUpperCase();
           if (timerLabel) timerLabel.textContent = isIdle ? "Durasi Paket" : (u.mode === "open" ? "Berjalan" : (isDone ? "Waktu Habis" : "Sisa Waktu"));
-          const durRow = card.querySelector(".duration-options");
+          const durationPicker = card.querySelector(".duration-picker");
           const openHint = card.querySelector(".open-billing-hint");
-          if (durRow) durRow.classList.toggle("hidden", u.mode === "open" && !isIdle);
+          if (durationPicker) {
+            durationPicker.classList.toggle("hidden", !isIdle);
+            const selectedDuration = DURATIONS.find(function (d) { return d.sec === Number(u.selectedSec); }) || DURATIONS[1];
+            durationPicker.innerHTML = '<span>Durasi: ' + selectedDuration.label + ' • ' + formatRupiah(calcPackageCost(selectedDuration.sec, u.category)) + '</span><span class="text-[#8E9BB5]">▾</span>';
+          }
           if (openHint) openHint.classList.toggle("hidden", !(u.mode === "open" && !isIdle));
 
           const displaySec = u.mode === "open" ? u.elapsedSec : (isIdle ? u.selectedSec : u.remainingSec);
@@ -922,13 +965,13 @@
       }
 
       function bindModalDismissal() {
-        ["checkoutModal", "settingsModal", "historyModal"].forEach(function (id) {
+        ["checkoutModal", "settingsModal", "historyModal", "durationPickerModal"].forEach(function (id) {
           const modal = document.getElementById(id);
           if (modal) modal.addEventListener("click", function (event) { if (event.target === modal) closeModal(id); });
         });
         document.addEventListener("keydown", function (event) {
           if (event.key !== "Escape") return;
-          const opened = ["checkoutModal", "settingsModal", "historyModal"].find(function (id) { const el = document.getElementById(id); return el && !el.classList.contains("hidden"); });
+          const opened = ["checkoutModal", "settingsModal", "historyModal", "durationPickerModal"].find(function (id) { const el = document.getElementById(id); return el && !el.classList.contains("hidden"); });
           if (opened) closeModal(opened);
         });
       }
@@ -968,6 +1011,21 @@
             ? "pay-method-btn hud-btn py-2 text-xs font-bold bg-eblue text-white border border-eblue cursor-pointer"
             : "pay-method-btn hud-btn py-2 text-xs font-bold bg-surface text-[#8E9BB5] border border-hudBorder cursor-pointer";
         });
+      }
+
+      function openDurationPicker(unit) {
+        if (!unit || unit.status !== "idle") return;
+        durationPickerUnitId = unit.id;
+        document.getElementById("durationPickerUnitName").textContent = unit.label + " • " + getCategoryLabel(unit.category);
+        document.getElementById("durationOptionsList").innerHTML = DURATIONS.map(function (d) {
+          const selected = Number(unit.selectedSec) === d.sec;
+          return '<button type="button" data-duration-choice="' + d.sec + '" class="hud-btn p-3 rounded-lg text-left border ' +
+            (selected ? 'border-elime bg-elime/10 text-elime' : 'border-hudBorder bg-[#0B101B] text-white') + '">' +
+            '<span class="block font-hud font-bold text-sm">' + d.label + '</span>' +
+            '<span class="block mt-1 text-xs ' + (selected ? 'text-elime' : 'text-[#A6B1C5]') + '">' +
+            formatRupiah(calcPackageCost(d.sec, unit.category)) + '</span></button>';
+        }).join("");
+        openModal("durationPickerModal");
       }
 
       function openSettings() {
@@ -1020,10 +1078,22 @@
         });
 
         document.getElementById("testAlarmBtn").addEventListener("click", function () {
-          unlockAudio();
-          playBeep(920, 0.22);
-          setTimeout(function () { playBeep(1180, 0.22); }, 260);
-          showToast("Simulasi alarm dijalankan.");
+          if (window.ElvanoAlarm && typeof window.ElvanoAlarm.testAlarmSound === "function") {
+            try { window.ElvanoAlarm.testAlarmSound(); } catch (err) { /* browser fallback below */ }
+          } else {
+            unlockAudio();
+            playBeep(920, 0.18);
+            setTimeout(function () { playBeep(1180, 0.18); }, 260);
+            if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined") {
+              try {
+                const utterance = new SpeechSynthesisUtterance("Perhatian, Unit 1 sudah habis.");
+                utterance.lang = "id-ID";
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+              } catch (err) { /* Beep fallback remains active. */ }
+            }
+          }
+          showToast("Tes Alarm + Suara dijalankan.");
         });
 
         document.querySelectorAll(".pay-method-btn").forEach(function (btn) {
@@ -1112,7 +1182,9 @@
           const u = state.units.find(function (x) { return x.id === id; });
           if (!u) return;
 
-          if (action === "select-dur") {
+          if (action === "open-duration") {
+            openDurationPicker(u);
+          } else if (action === "select-dur") {
             const sec = Number(btn.getAttribute("data-sec"));
             u.selectedSec = sec;
             if (u.status === "idle") u.totalPackageSec = sec;
@@ -1206,6 +1278,20 @@
             updateAlarmBanner();
             showToast(u.label + " berhasil direset.");
           }
+        });
+
+        document.getElementById("durationPickerModal").addEventListener("click", function (event) {
+          const choice = event.target.closest("[data-duration-choice]");
+          if (!choice) return;
+          const unit = state.units.find(function (x) { return x.id === durationPickerUnitId; });
+          const seconds = Number(choice.getAttribute("data-duration-choice"));
+          if (!unit || !DURATIONS.some(function (d) { return d.sec === seconds; })) return;
+          unit.selectedSec = seconds;
+          unit.totalPackageSec = seconds;
+          save();
+          closeModal("durationPickerModal");
+          updateUnitsUI();
+          showToast(unit.label + " • " + formatTime(seconds) + " • " + formatRupiah(calcPackageCost(seconds, unit.category)));
         });
 
         // Konfirmasi Checkout
