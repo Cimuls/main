@@ -1,0 +1,37 @@
+name: Build offline billing CSS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/src/main/assets/index.html"
+      - "app/src/main/assets/billing.input.css"
+      - "tailwind.config.js"
+      - ".github/workflows/build-offline-billing-css.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build local Tailwind stylesheet
+        run: |
+          npx --yes tailwindcss@3.4.17 \
+            --config tailwind.config.js \
+            --input app/src/main/assets/billing.input.css \
+            --output app/src/main/assets/billing.css \
+            --minify
+      - name: Commit generated CSS
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Build offline billing stylesheet"
+          file_pattern: app/src/main/assets/billing.css
