@@ -790,7 +790,7 @@
             if (!btn) return;
             const isDisabled = u.mode === "open" && !isIdle;
             btn.disabled = isDisabled;
-            btn.classList.toggle("opacity-35", isDisabled);
+            btn.classList.toggle("opacity-40", isDisabled);
             btn.classList.toggle("cursor-not-allowed", isDisabled);
             btn.classList.toggle("selected", !isDisabled && d.sec === u.selectedSec);
           });
