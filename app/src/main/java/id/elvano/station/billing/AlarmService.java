@@ -68,23 +68,28 @@ public class AlarmService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
-        tone = new ToneGenerator(AudioManager.STREAM_ALARM, 90);
+        try { tone = new ToneGenerator(AudioManager.STREAM_ALARM, 90); }
+        catch (Exception ignored) { tone = null; }
         createChannel();
         tts = new TextToSpeech(getApplicationContext(), status -> {
             if (status == TextToSpeech.SUCCESS && tts != null) {
-                int result = tts.setLanguage(new Locale("id", "ID"));
-                ttsReady = result != TextToSpeech.LANG_MISSING_DATA &&
-                        result != TextToSpeech.LANG_NOT_SUPPORTED;
-                tts.setSpeechRate(0.92f);
-                if (testMode && !testSpoken && ttsReady) {
-                    testSpoken = true;
-                    speak("Perhatian, Unit 1 sudah habis.");
+                try {
+                    int result = tts.setLanguage(new Locale("id", "ID"));
+                    ttsReady = result != TextToSpeech.LANG_MISSING_DATA &&
+                            result != TextToSpeech.LANG_NOT_SUPPORTED;
+                    if (ttsReady) tts.setSpeechRate(0.92f);
+                    tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                        @Override public void onStart(String id) { }
+                        @Override public void onDone(String id) { }
+                        @Override public void onError(String id) { }
+                    });
+                    if (testMode && !testSpoken && ttsReady) {
+                        testSpoken = true;
+                        speak("Perhatian, Unit 1 sudah habis.");
+                    }
+                } catch (Exception ignored) {
+                    ttsReady = false;
                 }
-                tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
-                    @Override public void onStart(String id) { }
-                    @Override public void onDone(String id) { }
-                    @Override public void onError(String id) { }
-                });
             }
         });
     }
