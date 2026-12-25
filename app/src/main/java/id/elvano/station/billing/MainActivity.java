@@ -78,7 +78,10 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void cancel(int unitId) {
-            runOnUiThread(() -> AlarmNotifications.cancel(MainActivity.this, unitId));
+            runOnUiThread(() -> {
+                AlarmNotifications.cancel(MainActivity.this, unitId);
+                AlarmService.remove(MainActivity.this, unitId);
+            });
         }
 
         @JavascriptInterface
