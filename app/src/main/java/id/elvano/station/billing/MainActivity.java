@@ -86,10 +86,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void stopNotification(int unitId) {
-            runOnUiThread(() -> {
-                AlarmNotifications.dismiss(MainActivity.this, unitId);
-                AlarmService.remove(MainActivity.this, unitId);
-            });
+            runOnUiThread(() -> AlarmNotifications.dismiss(MainActivity.this, unitId));
         }
 
         @JavascriptInterface
