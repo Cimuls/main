@@ -48,7 +48,7 @@ public class AlarmService extends Service {
     public static void remove(Context context, int unitId) {
         Intent i = new Intent(context, AlarmService.class).setAction(ACTION_REMOVE)
                 .putExtra("unit_id", unitId);
-        start(context, i);
+        context.startService(i);
     }
 
     public static void test(Context context) {
@@ -78,7 +78,7 @@ public class AlarmService extends Service {
                 tts.setSpeechRate(0.92f);
                 if (testMode && !testSpoken && ttsReady) {
                     testSpoken = true;
-                    if (ttsReady && !testSpoken) { testSpoken = true; speak("Perhatian, Unit 1 sudah habis."); }
+                    speak("Perhatian, Unit 1 sudah habis.");
                 }
                 tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
                     @Override public void onStart(String id) { }
@@ -122,7 +122,10 @@ public class AlarmService extends Service {
         if (testMode) {
             handler.removeCallbacksAndMessages(null);
             playDoubleBeep();
-            speak("Perhatian, Unit 1 sudah habis.");
+            if (ttsReady && !testSpoken) {
+                testSpoken = true;
+                speak("Perhatian, Unit 1 sudah habis.");
+            }
             handler.postDelayed(this::stopAlarmNow, 6500L);
         } else {
             scheduleAnnouncement(300L);
@@ -196,7 +199,6 @@ public class AlarmService extends Service {
     }
 
     private Notification buildNotification() {
-        Intent stopIntent = new Intent(this, AlarmService.class).setAction(ACTION_STOP);
         PendingIntent stopPending = PendingIntent.getBroadcast(this, 6199,
                 new Intent(this, AlarmControlReceiver.class).setAction(ACTION_STOP),
                 PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0));
