@@ -11,137 +11,6 @@
       --bg: #080B12;
       --surface: #182236;
       --blue: #0866FF;
-      --blue-glow: #0866FF;
-      --lime: #B7FF00;
-      --fox: #FF7518;
-      --danger: #FF3B5C;
-      --border: #2A3852;
-      --text: #F4F7FF;
-      --muted: #8E9BB5;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(8, 102, 255, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 10%, rgba(255, 117, 24, 0.12), transparent 32%),
-        radial-gradient(circle at 50% 95%, rgba(183, 255, 0, 0.06), transparent 40%),
-        url("data:image/svg+xml,%3Csvg width='60' height='52' viewBox='0 0 60 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 0h30l15 26-15 26H15L0 26z' fill='none' stroke='%230866FF' stroke-opacity='0.07' stroke-width='1'/%3E%3C/svg%3E");
-      background-attachment: fixed;
-    }
-
-    /* Chamfered HUD Card */
-    .hud-card {
-      position: relative;
-      background: linear-gradient(155deg, rgba(16, 22, 36, 0.96) 0%, rgba(11, 16, 27, 0.98) 100%);
-      border: 1px solid var(--border);
-      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
-      transition: border-color 0.2s ease, box-shadow 0.25s ease;
-    }
-    .hud-card::before,
-    .hud-card::after {
-      content: "";
-      position: absolute;
-      width: 12px;
-      height: 12px;
-      pointer-events: none;
-    }
-    .hud-card::before {
-      top: 0;
-      left: 0;
-      border-top: 2px solid rgba(142, 155, 181, 0.35);
-      border-left: 2px solid rgba(142, 155, 181, 0.35);
-    }
-    .hud-card::after {
-      bottom: 0;
-      right: 0;
-      border-bottom: 2px solid rgba(142, 155, 181, 0.35);
-      border-right: 2px solid rgba(142, 155, 181, 0.35);
-    }
-
-    /* Status Card Glows */
-    .hud-card.status-running {
-      border-color: rgba(8, 102, 255, 0.7);
-      box-shadow: 0 0 22px rgba(8, 102, 255, 0.2);
-    }
-    .hud-card.status-running::before,
-    .hud-card.status-running::after { border-color: var(--blue-glow); }
-
-    .hud-card.status-warning {
-      border-color: rgba(255, 117, 24, 0.85);
-      box-shadow: 0 0 22px rgba(255, 117, 24, 0.28);
-    }
-    .hud-card.status-warning::before,
-    .hud-card.status-warning::after { border-color: var(--fox); }
-
-    .hud-card.status-paused {
-      border-color: rgba(255, 170, 85, 0.6);
-      box-shadow: 0 0 14px rgba(255, 170, 85, 0.14);
-    }
-
-    .hud-card.status-done {
-      border-color: var(--lime);
-      animation: pulseDone 1.05s infinite alternate;
-    }
-    .hud-card.status-done::before,
-    .hud-card.status-done::after { border-color: var(--lime); }
-
-    @keyframes pulseDone {
-      0% { box-shadow: 0 0 12px rgba(183, 255, 0, 0.25); }
-      100% { box-shadow: 0 0 30px rgba(183, 255, 0, 0.6); }
-    }
-
-    .blink-danger {
-      animation: blinkDanger 0.7s infinite alternate;
-    }
-    @keyframes blinkDanger {
-      0% { background-color: #FF3B5C; box-shadow: 0 0 10px rgba(255, 59, 92, 0.55); }
-      100% { background-color: #FF7518; box-shadow: 0 0 22px rgba(255, 117, 24, 0.9); }
-    }
-
-    .timer-display {
-      font-family: 'Orbitron', monospace;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.04em;
-    }
-
-    .hud-btn {
-      font-family: 'Chakra Petch', sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      transition: all 0.15s ease;
-    }
-    .hud-btn:active { transform: scale(0.97); }
-
-    .dur-btn {
-      font-family: 'Chakra Petch', sans-serif;
-      background: #0B101B;
-      color: var(--muted);
-      border: 1px solid #1E2942;
-      transition: all 0.15s ease;
-    }
-    .dur-btn:hover { border-color: #0866FF; color: #F4F7FF; }
-    .dur-btn.selected {
-      background: rgba(183, 255, 0, 0.15);
-      color: #B7FF00;
-      border-color: #B7FF00;
-      box-shadow: 0 0 10px rgba(183, 255, 0, 0.18);
-    }
-  
-    
-    /* ELVANO STATION DESIGN SYSTEM 2.0
-       Visual-only overrides: billing state, calculations, storage and event logic remain untouched. */
-    :root {
-      --bg: #080B12;
-      --surface: #182236;
-      --blue: #0866FF;
-      --blue-glow: #0866FF;
       --lime: #B7FF00;
       --fox: #FF7518;
       --danger: #FF3B5C;
@@ -149,95 +18,69 @@
       --text: #F7F9FC;
       --muted: #A6B1C5;
     }
-
+    * { box-sizing: border-box; }
     body {
-      background-color: var(--bg);
-      background-image: none;
+      margin: 0;
+      background: var(--bg);
       color: var(--text);
+      font-family: Arial, system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
     }
-
     .hud-card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
+      border-left: 4px solid var(--border);
       border-radius: 14px;
-      clip-path: none;
-      box-shadow: none;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
+      transition: border-color .2s ease, background-color .2s ease;
     }
-    .hud-card::before, .hud-card::after { display: none; }
-
-    .hud-card.status-running {
-      border-color: rgba(8, 102, 255, 0.8);
-      box-shadow: none;
+    .hud-card.status-running { border-color: rgba(8,102,255,.45); border-left-color: var(--blue); }
+    .hud-card.status-warning { border-color: rgba(255,117,24,.55); border-left-color: var(--fox); }
+    .hud-card.status-paused { border-color: rgba(255,170,85,.45); border-left-color: #FFAA55; }
+    .hud-card.status-done { border-color: rgba(183,255,0,.7); border-left-color: var(--lime); }
+    .timer-display {
+      font-family: Consolas, Monaco, monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .03em;
     }
-    .hud-card.status-running::before, .hud-card.status-running::after { display: none; }
-
-    .hud-card.status-warning {
-      border-color: var(--fox);
-      box-shadow: none;
-    }
-    .hud-card.status-warning::before, .hud-card.status-warning::after { display: none; }
-
-    .hud-card.status-paused {
-      border-color: rgba(255, 117, 24, 0.65);
-      box-shadow: none;
-    }
-    .hud-card.status-done {
-      border-color: rgba(183, 255, 0, 0.75);
-      animation: none;
-      box-shadow: none;
-    }
-    .hud-card.status-done::before, .hud-card.status-done::after { display: none; }
-
-    .dur-btn {
-      min-height: 38px;
-      border-color: var(--border);
-      background: #101827;
-      color: var(--muted);
-      border-radius: 8px;
-    }
-    .dur-btn.selected {
-      background: rgba(183, 255, 0, 0.12);
-      color: var(--lime);
-      border-color: var(--lime);
-      box-shadow: none;
-    }
-
     .hud-btn {
       min-height: 40px;
       border-radius: 9px;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      font-family: Arial, system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
     }
-    .hud-btn:active { transform: scale(0.985); }
-
-    .blink-danger {
-      animation: none;
-      background: var(--danger);
-      box-shadow: none;
+    .hud-btn:active { transform: scale(.98); }
+    .dur-btn {
+      min-height: 38px;
+      border-radius: 8px;
+      background: #101827;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-family: Arial, system-ui, sans-serif;
+      transition: all .15s ease;
     }
-
-    #alarmBanner {
-      box-shadow: none !important;
-      border-color: var(--fox);
+    .dur-btn:hover { border-color: var(--blue); color: var(--text); }
+    .dur-btn.selected { background: rgba(183,255,0,.14); color: var(--lime); border-color: var(--lime); }
+    .blink-danger { animation: blinkDanger .7s infinite alternate; }
+    @keyframes blinkDanger {
+      0% { background-color: #FF3B5C; }
+      100% { background-color: #FF7518; }
     }
+    #alarmBanner { box-shadow: none !important; border-color: var(--fox); }
     #liveClock { color: var(--lime); }
     #liveDate { color: var(--muted); }
-
-    input, select, textarea {
-      min-height: 40px;
-      border-radius: 8px;
-    }
+    input, select, textarea { min-height: 40px; border-radius: 8px; }
     button:focus-visible, input:focus-visible, select:focus-visible {
       outline: 2px solid var(--blue);
       outline-offset: 2px;
     }
-
     @media (max-width: 640px) {
       .hud-card { border-radius: 12px; }
-      .timer-display { letter-spacing: 0.015em; }
+      .timer-display { letter-spacing: .015em; }
       #grid { gap: 12px; }
     }
-
   </style>
 </head>
 <body class="min-h-screen text-[#F4F7FF] antialiased">
@@ -291,12 +134,9 @@
           <div id="liveDate" class="text-[10px] text-[#8E9BB5] leading-tight">Memuat...</div>
         </div>
         <button id="unlockAudioBtn" type="button" class="hud-btn px-3 py-2 rounded-md text-xs font-bold bg-surface hover:bg-eblue/25 border border-eblue/50 text-white cursor-pointer">
-          Aktifkan Audio
+          🔊 Audio
         </button>
-        <button id="testAlarmBtn" type="button" class="hud-btn px-3 py-2 rounded-md text-xs font-bold bg-surface hover:bg-fox/25 border border-fox/50 text-foxAlt cursor-pointer">
-          Tes Bunyi
-        </button>
-        <button id="stopAlarmBtn" type="button" class="hud-btn px-3 py-2 rounded-md text-xs font-bold bg-danger hover:bg-danger/85 text-white cursor-pointer">
+        <button id="stopAlarmBtn" type="button" class="hidden hud-btn px-3 py-2 rounded-md text-xs font-bold bg-danger hover:bg-danger/85 text-white cursor-pointer">
           Matikan Sound
         </button>
         <button id="openSettingsBtn" type="button" class="hud-btn px-3 py-2 rounded-md text-xs font-bold bg-eblue hover:bg-blue-600 text-white cursor-pointer">
@@ -397,6 +237,23 @@
         </div>
       </div>
 
+      <div class="space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="payCashBtn" data-pay="Tunai" class="pay-method-btn hud-btn py-2 text-xs font-bold bg-eblue text-white border border-eblue cursor-pointer">Tunai</button>
+          <button type="button" id="payQrisBtn" data-pay="QRIS" class="pay-method-btn hud-btn py-2 text-xs font-bold bg-surface text-[#8E9BB5] border border-hudBorder cursor-pointer">QRIS</button>
+        </div>
+        <div id="cashCalcWrap" class="grid grid-cols-2 gap-2 items-end">
+          <div>
+            <label for="coCashInput" class="block font-hud text-[10px] uppercase text-[#8E9BB5] mb-1">Uang Diterima (Rp)</label>
+            <input id="coCashInput" type="number" min="0" step="1000" placeholder="Contoh: 10000" class="w-full px-3 py-2 bg-[#0B101B] border border-hudBorder focus:border-eblue text-white font-digital text-sm outline-none" />
+          </div>
+          <div class="bg-[#0B101B] border border-hudBorder rounded-lg px-3 py-2 text-right">
+            <div class="font-hud text-[10px] uppercase text-[#8E9BB5]">Kembalian</div>
+            <div id="coChangeText" class="timer-display text-sm font-bold text-elime">Rp 0</div>
+          </div>
+        </div>
+      </div>
+
       <div class="flex gap-2.5">
         <button type="button" data-close-modal="checkoutModal" class="hud-btn flex-1 py-2.5 rounded-md text-xs font-bold bg-surface border border-hudBorder text-white cursor-pointer">
           Batal
@@ -434,6 +291,9 @@
         </div>
       </div>
 
+      <div class="flex gap-2 mb-2">
+        <button id="testAlarmBtn" type="button" class="hud-btn flex-1 py-2 rounded-md text-xs font-bold bg-surface hover:bg-fox/25 border border-fox/50 text-foxAlt cursor-pointer">Tes Alarm / Simulasi</button>
+      </div>
       <div class="flex gap-2.5 pt-2 border-t border-hudBorder">
         <button type="button" data-close-modal="settingsModal" class="hud-btn flex-1 py-2.5 rounded-md text-xs font-bold bg-surface border border-hudBorder text-white cursor-pointer">
           Batal
@@ -477,6 +337,9 @@
           <button id="copyHistoryBtn" type="button" class="hud-btn px-3.5 py-2 rounded-md text-xs font-bold bg-eblue hover:bg-blue-600 text-white cursor-pointer">
             Salin Ringkasan
           </button>
+          <button id="exportCsvBtn" type="button" class="hud-btn px-3.5 py-2 rounded-md text-xs font-bold bg-surface hover:bg-elime/20 text-elime border border-elime/40 cursor-pointer">
+            Export CSV
+          </button>
           <button id="clearHistoryBtn" type="button" class="hud-btn px-3.5 py-2 rounded-md text-xs font-bold bg-danger/20 hover:bg-danger text-danger hover:text-white border border-danger/40 cursor-pointer">
             Hapus Riwayat
           </button>
@@ -500,7 +363,6 @@
       const DEFAULT_RATE_PS3 = 5000;
       const DEFAULT_RATE_PS4 = 7000;
       const DURATIONS = [
-        { label: "30d", sec: 30 },
         { label: "30m", sec: 1800 },
         { label: "1j", sec: 3600 },
         { label: "2j", sec: 7200 },
@@ -513,6 +375,8 @@
       let categoryFilter = "all";
       let pendingCheckoutUnitId = null;
       let toastTimer = null;
+      let selectedPayMethod = "Tunai";
+      let currentCheckoutTotal = 0;
 
       function createDefaultUnits() {
         return Array.from({ length: UNIT_COUNT }, function (_, i) {
@@ -744,10 +608,12 @@
           banner.classList.remove("hidden");
           banner.classList.add("flex");
           bannerText.textContent = "Waktu habis pada: " + doneUnalarmed.map(function (u) { return u.label; }).join(", ");
+          stopBtn.classList.remove("hidden");
           stopBtn.classList.add("blink-danger");
         } else {
           banner.classList.add("hidden");
           banner.classList.remove("flex");
+          stopBtn.classList.add("hidden");
           stopBtn.classList.remove("blink-danger");
         }
       }
@@ -785,8 +651,11 @@
                   '<div id="cost-' + u.id + '" class="font-hud font-bold text-sm sm:text-base text-white">Rp 0</div>' +
                 '</div>' +
               '</div>' +
+              '<div id="progressWrap-' + u.id + '" class="hidden w-full h-1.5 bg-[#0B101B] rounded-full overflow-hidden border border-hudBorder/50">' +
+                '<div id="progressBar-' + u.id + '" class="h-full bg-eblueGlow transition-all duration-500" style="width: 100%"></div>' +
+              '</div>' +
 
-              '<div class="grid grid-cols-5 gap-1.5">' + durButtons + '</div>' +
+              '<div class="grid grid-cols-4 gap-1.5">' + durButtons + '</div>' +
 
               '<div id="quickAdd-' + u.id + '" class="hidden grid grid-cols-3 gap-1.5">' +
                 '<button type="button" data-action="add-time" data-id="' + u.id + '" data-sec="900" class="hud-btn py-1 rounded text-[10px] font-bold bg-fox/15 hover:bg-fox/30 text-foxAlt border border-fox/40 cursor-pointer">+15m</button>' +
@@ -882,6 +751,21 @@
           timer.textContent = formatTime(displaySec);
 
           const costEl = document.getElementById("cost-" + u.id);
+          const progWrap = document.getElementById("progressWrap-" + u.id);
+          const progBar = document.getElementById("progressBar-" + u.id);
+          if (progWrap && progBar) {
+            const showProg = u.mode === "paket" && !isIdle;
+            progWrap.classList.toggle("hidden", !showProg);
+            if (showProg) {
+              const totalSec = u.totalPackageSec || u.selectedSec || 3600;
+              const pct = Math.max(0, Math.min(100, (u.remainingSec / totalSec) * 100));
+              progBar.style.width = pct.toFixed(1) + "%";
+              if (isDone) progBar.className = "h-full bg-elime transition-all duration-500";
+              else if (isWarning) progBar.className = "h-full bg-fox transition-all duration-500";
+              else if (u.status === "paused") progBar.className = "h-full bg-foxAlt/70 transition-all duration-500";
+              else progBar.className = "h-full bg-eblueGlow transition-all duration-500";
+            }
+          }
           if (isIdle) {
             costEl.textContent = formatRupiah(calcPackageCost(u.selectedSec, u.category));
             costEl.className = "font-hud font-bold text-sm sm:text-base text-[#8E9BB5]";
@@ -903,7 +787,12 @@
 
           DURATIONS.forEach(function (d) {
             const btn = document.getElementById("dur-" + u.id + "-" + d.sec);
-            if (btn) btn.classList.toggle("selected", d.sec === u.selectedSec);
+            if (!btn) return;
+            const isDisabled = u.mode === "open" && !isIdle;
+            btn.disabled = isDisabled;
+            btn.classList.toggle("opacity-35", isDisabled);
+            btn.classList.toggle("cursor-not-allowed", isDisabled);
+            btn.classList.toggle("selected", !isDisabled && d.sec === u.selectedSec);
           });
         });
 
@@ -999,7 +888,23 @@
         document.getElementById("coDuration").textContent = formatTime(durationSec);
         document.getElementById("coTotal").textContent = formatRupiah(total);
 
+        resetCheckoutCalc(total);
         openModal("checkoutModal");
+      }
+
+      function resetCheckoutCalc(total) {
+        currentCheckoutTotal = Math.round(total);
+        selectedPayMethod = "Tunai";
+        const cashInput = document.getElementById("coCashInput");
+        if (cashInput) cashInput.value = "";
+        document.getElementById("coChangeText").textContent = "Rp 0";
+        document.getElementById("cashCalcWrap").classList.remove("hidden");
+        document.querySelectorAll(".pay-method-btn").forEach(function (b) {
+          const isCash = b.getAttribute("data-pay") === "Tunai";
+          b.className = isCash
+            ? "pay-method-btn hud-btn py-2 text-xs font-bold bg-eblue text-white border border-eblue cursor-pointer"
+            : "pay-method-btn hud-btn py-2 text-xs font-bold bg-surface text-[#8E9BB5] border border-hudBorder cursor-pointer";
+        });
       }
 
       function openSettings() {
@@ -1060,8 +965,38 @@
         });
 
         document.getElementById("testAlarmBtn").addEventListener("click", function () {
+          unlockAudio();
           playBeep(920, 0.22);
           setTimeout(function () { playBeep(1180, 0.22); }, 260);
+          showToast("Simulasi alarm dijalankan.");
+        });
+
+        document.querySelectorAll(".pay-method-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            selectedPayMethod = btn.getAttribute("data-pay");
+            document.querySelectorAll(".pay-method-btn").forEach(function (b) {
+              const active = b.getAttribute("data-pay") === selectedPayMethod;
+              b.className = active
+                ? "pay-method-btn hud-btn py-2 text-xs font-bold bg-eblue text-white border border-eblue cursor-pointer"
+                : "pay-method-btn hud-btn py-2 text-xs font-bold bg-surface text-[#8E9BB5] border border-hudBorder cursor-pointer";
+            });
+            document.getElementById("cashCalcWrap").classList.toggle("hidden", selectedPayMethod === "QRIS");
+          });
+        });
+
+        document.getElementById("coCashInput").addEventListener("input", function (e) {
+          const paid = Number(e.target.value) || 0;
+          const changeEl = document.getElementById("coChangeText");
+          if (paid <= 0) {
+            changeEl.textContent = "Rp 0";
+            changeEl.className = "timer-display text-sm font-bold text-[#8E9BB5]";
+          } else if (paid < currentCheckoutTotal) {
+            changeEl.textContent = "Kurang " + formatRupiah(currentCheckoutTotal - paid);
+            changeEl.className = "timer-display text-xs font-bold text-danger";
+          } else {
+            changeEl.textContent = formatRupiah(paid - currentCheckoutTotal);
+            changeEl.className = "timer-display text-sm font-bold text-elime";
+          }
         });
 
         document.getElementById("stopAlarmBtn").addEventListener("click", stopAlarmLoop);
@@ -1172,6 +1107,23 @@
           } else if (action === "checkout") {
             openCheckout(id);
           } else if (action === "reset") {
+            if (btn.getAttribute("data-confirm") !== "true") {
+              btn.setAttribute("data-confirm", "true");
+              btn.textContent = "Yakin?";
+              btn.classList.add("bg-danger", "text-white", "border-danger");
+              setTimeout(function () {
+                if (btn.getAttribute("data-confirm") === "true") {
+                  btn.removeAttribute("data-confirm");
+                  btn.textContent = "Reset";
+                  btn.classList.remove("bg-danger", "text-white", "border-danger");
+                }
+              }, 3000);
+              return;
+            }
+
+            btn.removeAttribute("data-confirm");
+            btn.textContent = "Reset";
+            btn.classList.remove("bg-danger", "text-white", "border-danger");
             u.status = "idle";
             u.remainingSec = 0;
             u.elapsedSec = 0;
@@ -1179,6 +1131,7 @@
             save();
             updateUnitsUI();
             updateAlarmBanner();
+            showToast(u.label + " berhasil direset.");
           }
         });
 
@@ -1188,6 +1141,11 @@
           if (!u) return;
           const durationSec = u.mode === "open" ? u.elapsedSec : (u.totalPackageSec || u.selectedSec);
           const amount = Math.round(getUnitCost(u));
+          const cashReceived = selectedPayMethod === "Tunai" ? (Number(document.getElementById("coCashInput").value) || 0) : amount;
+          if (selectedPayMethod === "Tunai" && cashReceived < amount) {
+            showToast("Uang diterima masih kurang " + formatRupiah(amount - cashReceived));
+            return;
+          }
 
           state.transactions.unshift({
             id: Date.now(),
@@ -1196,7 +1154,10 @@
             category: u.category,
             mode: u.mode,
             durationSec: Math.round(durationSec),
-            amount: amount
+            amount: amount,
+            paymentMethod: selectedPayMethod,
+            cashReceived: cashReceived,
+            change: selectedPayMethod === "Tunai" ? cashReceived - amount : 0
           });
 
           u.status = "idle";
@@ -1264,13 +1225,61 @@
           document.body.removeChild(ta);
         });
 
-        // Hapus Riwayat
+        // Hapus Riwayat dengan konfirmasi eksplisit
         document.getElementById("clearHistoryBtn").addEventListener("click", function () {
+          if (state.transactions.length === 0) {
+            showToast("Riwayat masih kosong.");
+            return;
+          }
+          const yakin = window.confirm(
+            "Hapus semua (" + state.transactions.length + ") riwayat transaksi? Tindakan ini tidak bisa dibatalkan."
+          );
+          if (!yakin) return;
+
           state.transactions = [];
           save();
           openHistory();
           updateSummary();
-          showToast("Riwayat transaksi dihapus.");
+          showToast("Seluruh riwayat transaksi telah dihapus.");
+        });
+
+        // Export seluruh riwayat ke CSV
+        document.getElementById("exportCsvBtn").addEventListener("click", function () {
+          if (state.transactions.length === 0) {
+            showToast("Tidak ada transaksi untuk diekspor.");
+            return;
+          }
+          function csvCell(value) {
+            return '"' + String(value == null ? "" : value).replace(/"/g, '""') + '"';
+          }
+          const rows = [["Jam", "Unit", "Kategori", "Mode", "Durasi", "Total (Rp)", "Metode Bayar", "Uang Diterima (Rp)", "Kembalian (Rp)"]];
+          state.transactions.forEach(function (t) {
+            rows.push([
+              formatClockHHMM(t.timestamp),
+              t.unitLabel || "-",
+              getCategoryLabel(t.category),
+              (t.mode || "paket").toUpperCase(),
+              formatTime(t.durationSec),
+              Math.round(Number(t.amount) || 0),
+              t.paymentMethod || "-",
+              Math.round(Number(t.cashReceived) || 0),
+              Math.round(Number(t.change) || 0)
+            ]);
+          });
+          const csvContent = "\uFEFF" + rows.map(function (row) {
+            return row.map(csvCell).join(",");
+          }).join("\r\n");
+          const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          const dateStr = new Date().toISOString().slice(0, 10);
+          link.href = url;
+          link.download = "elvano-billing-" + dateStr + ".csv";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showToast("File CSV berhasil diunduh!");
         });
       }
 
