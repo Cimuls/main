@@ -1165,6 +1165,9 @@
             if (u.status === "done") {
               u.status = "running";
               u.alarmed = false;
+              if (window.ElvanoAlarm && typeof window.ElvanoAlarm.stopNotification === "function") {
+                try { window.ElvanoAlarm.stopNotification(u.id); } catch (err) { /* ignore */ }
+              }
             }
             u.lastUpdated = Date.now();
             playBeep(960, 0.08);
