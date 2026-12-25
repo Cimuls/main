@@ -1252,9 +1252,12 @@
           function csvCell(value) {
             return '"' + String(value == null ? "" : value).replace(/"/g, '""') + '"';
           }
-          const rows = [["Jam", "Unit", "Kategori", "Mode", "Durasi", "Total (Rp)", "Metode Bayar", "Uang Diterima (Rp)", "Kembalian (Rp)"]];
+          const rows = [["Tanggal", "Jam", "Unit", "Kategori", "Mode", "Durasi", "Total (Rp)", "Metode Bayar", "Uang Diterima (Rp)", "Kembalian (Rp)"]];
           state.transactions.forEach(function (t) {
+            const txDate = new Date(Number(t.timestamp) || 0);
+            const dateLabel = [txDate.getFullYear(), String(txDate.getMonth() + 1).padStart(2, "0"), String(txDate.getDate()).padStart(2, "0")].join("-");
             rows.push([
+              dateLabel,
               formatClockHHMM(t.timestamp),
               t.unitLabel || "-",
               getCategoryLabel(t.category),
