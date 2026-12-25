@@ -666,9 +666,6 @@
         state.units.forEach(function (u) {
           if (u.status === "done") {
             u.alarmed = true;
-            if (window.ElvanoAlarm && typeof window.ElvanoAlarm.stopNotification === "function") {
-              try { window.ElvanoAlarm.stopNotification(u.id); } catch (err) { /* ignore */ }
-            }
           }
         });
         save();
@@ -1346,6 +1343,10 @@
             const catEl = document.getElementById("setCat-" + u.id);
             if (labelEl && labelEl.value.trim()) u.label = labelEl.value.trim();
             if (catEl && (catEl.value === "ps3" || catEl.value === "ps4")) u.category = catEl.value;
+            if (u.status === "running" && u.mode === "paket") scheduleNativeAlarm(u, u.remainingSec);
+            if (u.status === "done" && !u.alarmed && window.ElvanoAlarm && typeof window.ElvanoAlarm.startAlarm === "function") {
+              try { window.ElvanoAlarm.startAlarm(u.id, u.label); } catch (err) { /* ignore */ }
+            }
           });
 
           save();
