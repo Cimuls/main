@@ -26,6 +26,7 @@ public class AlarmService extends Service {
     public static final String ACTION_TEST = "id.elvano.station.billing.ALARM_TEST";
     public static final String ACTION_STOP = "id.elvano.station.billing.ALARM_STOP";
     private static final int NOTIFICATION_ID = 4199;
+    private static final String CHANNEL_ID = "elvano_billing_alarm_voice";
     private static final long REPEAT_MS = 4200L;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -34,6 +35,7 @@ public class AlarmService extends Service {
     private TextToSpeech tts;
     private boolean ttsReady = false;
     private boolean testMode = false;
+    private boolean testSpoken = false;
     private Runnable repeatTask;
     private Runnable debounceTask;
 
@@ -55,8 +57,7 @@ public class AlarmService extends Service {
     }
 
     public static void stop(Context context) {
-        Intent i = new Intent(context, AlarmService.class).setAction(ACTION_STOP);
-        start(context, i);
+        context.stopService(new Intent(context, AlarmService.class));
     }
 
     private static void start(Context context, Intent intent) {
@@ -75,6 +76,10 @@ public class AlarmService extends Service {
                 ttsReady = result != TextToSpeech.LANG_MISSING_DATA &&
                         result != TextToSpeech.LANG_NOT_SUPPORTED;
                 tts.setSpeechRate(0.92f);
+                if (testMode && !testSpoken && ttsReady) {
+                    testSpoken = true;
+                    if (ttsReady && !testSpoken) { testSpoken = true; speak("Perhatian, Unit 1 sudah habis."); }
+                }
                 tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
                     @Override public void onStart(String id) { }
                     @Override public void onDone(String id) { }
@@ -109,6 +114,7 @@ public class AlarmService extends Service {
             activeUnits.clear();
             activeUnits.put(0, "Unit 1");
             testMode = true;
+            testSpoken = false;
         }
 
         startForeground(NOTIFICATION_ID, buildNotification());
@@ -177,10 +183,11 @@ public class AlarmService extends Service {
     private void createChannel() {
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationManager nm = getSystemService(NotificationManager.class);
-            if (nm != null && nm.getNotificationChannel(AlarmNotifications.CHANNEL_ID) == null) {
+            if (nm != null && nm.getNotificationChannel(CHANNEL_ID) == null) {
                 NotificationChannel channel = new NotificationChannel(
-                        AlarmNotifications.CHANNEL_ID, "Alarm Billing Elvano", NotificationManager.IMPORTANCE_HIGH);
+                        CHANNEL_ID, "Alarm Suara Billing Elvano", NotificationManager.IMPORTANCE_HIGH);
                 channel.setDescription("Alarm suara ketika waktu bermain unit PS habis");
+                channel.setSound(null, null);
                 channel.enableVibration(true);
                 channel.setVibrationPattern(new long[]{0, 300, 150, 300});
                 nm.createNotificationChannel(channel);
@@ -190,11 +197,12 @@ public class AlarmService extends Service {
 
     private Notification buildNotification() {
         Intent stopIntent = new Intent(this, AlarmService.class).setAction(ACTION_STOP);
-        PendingIntent stopPending = PendingIntent.getService(this, 6199, stopIntent,
+        PendingIntent stopPending = PendingIntent.getBroadcast(this, 6199,
+                new Intent(this, AlarmControlReceiver.class).setAction(ACTION_STOP),
                 PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0));
         String names = activeUnits.isEmpty() ? "Tes suara alarm" : joinNames();
         Notification.Builder b = Build.VERSION.SDK_INT >= 26
-                ? new Notification.Builder(this, AlarmNotifications.CHANNEL_ID)
+                ? new Notification.Builder(this, CHANNEL_ID)
                 : new Notification.Builder(this).setPriority(Notification.PRIORITY_HIGH);
         return b.setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
                 .setContentTitle(testMode ? "Tes Alarm + Suara" : "Waktu bermain habis!")
@@ -229,6 +237,7 @@ public class AlarmService extends Service {
         handler.removeCallbacksAndMessages(null);
         activeUnits.clear();
         testMode = false;
+        testSpoken = false;
         if (tts != null) {
             try { tts.stop(); } catch (Exception ignored) { }
         }
