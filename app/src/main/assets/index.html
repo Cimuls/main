@@ -945,27 +945,19 @@
 
       function openHistory() {
         const tbody = document.getElementById("historyTableBody");
-        const total = state.transactions.reduce(function (sum, t) { return sum + (Number(t.amount) || 0); }, 0);
-        document.getElementById("historySummary").textContent = state.transactions.length + " transaksi • Total " + formatRupiah(total);
-
-        if (state.transactions.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" class="px-3 py-6 text-center text-[#8E9BB5]">Belum ada transaksi tersimpan.</td></tr>';
-        } else {
-          tbody.innerHTML = state.transactions.map(function (t) {
-            const catClass = t.category === "ps4" ? "bg-fox/20 text-foxAlt" : "bg-eblue/20 text-eblueGlow";
-            return (
-              '<tr class="hover:bg-surface/60">' +
-                '<td class="px-3 py-2 text-[#8E9BB5]">' + formatClockHHMM(t.timestamp) + '</td>' +
-                '<td class="px-3 py-2 font-hud font-bold text-white">' + (t.unitLabel || "-") + '</td>' +
-                '<td class="px-3 py-2"><span class="font-hud text-[10px] font-bold px-1.5 py-0.5 rounded uppercase ' + catClass + '">' + getCategoryLabel(t.category) + '</span></td>' +
-                '<td class="px-3 py-2 uppercase text-eblueGlow font-semibold">' + (t.mode || "paket") + '</td>' +
-                '<td class="px-3 py-2 timer-display text-[#CBD5E1]">' + formatTime(t.durationSec) + '</td>' +
-                '<td class="px-3 py-2 text-right font-hud font-bold text-elime">' + formatRupiah(t.amount) + '</td>' +
-              '</tr>'
-            );
-          }).join("");
-        }
-        openModal("historyModal");
+        const todayKey = new Date().toDateString();
+        const filtered = historyFilter === "today" ? state.transactions.filter(function (t) { return new Date(Number(t.timestamp) || 0).toDateString() === todayKey; }) : state.transactions.slice();
+        const total = filtered.reduce(function (sum, t) { return sum + (Number(t.amount) || 0); }, 0);
+        document.getElementById("historySummary").textContent = filtered.length + " transaksi • Total " + formatRupiah(total);
+        document.querySelectorAll("[data-history-filter]").forEach(function (btn) {
+          const active = btn.getAttribute("data-history-filter") === historyFilter;
+          btn.className = active ? "hud-btn px-3 py-1.5 text-[10px] font-bold bg-eblue/15 border border-eblue/40 text-white" : "hud-btn px-3 py-1.5 text-[10px] font-bold bg-surface border border-hudBorder text-[#8E9BB5]";
+        });
+        if (!filtered.length) tbody.innerHTML = '<tr><td colspan="7" class="px-3 py-6 text-center text-[#8E9BB5]">' + (historyFilter === "today" ? "Belum ada transaksi hari ini." : "Belum ada transaksi tersimpan.") + '</td></tr>';
+        else tbody.innerHTML = filtered.map(function (t) {
+          const catClass = t.category === "ps4" ? "bg-fox/10 text-[#D9A078] border border-fox/25" : "bg-eblue/10 text-[#9BBEFF] border border-eblue/25";
+          return '<tr class="hover:bg-surface/60"><td class="px-3 py-2 text-[#8E9BB5]">' + formatClockHHMM(t.timestamp) + '</td><td class="px-3 py-2 font-hud font-bold text-white">' + (t.unitLabel || "-") + '</td><td class="px-3 py-2"><span class="font-hud text-[10px] font-bold px-1.5 py-0.5 rounded uppercase ' + catClass + '">' + getCategoryLabel(t.category) + '</span></td><td class="px-3 py-2 uppercase text-[#A6B1C5] font-semibold">' + (t.mode || "paket") + '</td><td class="px-3 py-2 timer-display text-[#CBD5E1]">' + formatTime(t.durationSec) + '</td><td class="px-3 py-2 text-center text-[#A6B1C5]">' + (t.paymentMethod || "—") + '</td><td class="px-3 py-2 text-right font-hud font-bold text-white">' + formatRupiah(t.amount) + '</td></tr>';
+        }).join("");
       }
 
       // ===== EVENT BINDINGS (Event Delegation, aman & teruji) =====
