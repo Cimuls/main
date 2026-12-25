@@ -245,13 +245,22 @@
         <div id="cashCalcWrap" class="grid grid-cols-2 gap-2 items-end">
           <div>
             <label for="coCashInput" class="block font-hud text-[10px] uppercase text-[#8E9BB5] mb-1">Uang Diterima (Rp)</label>
-            <input id="coCashInput" type="number" min="0" step="1000" placeholder="Contoh: 10000" class="w-full px-3 py-2 bg-[#0B101B] border border-hudBorder focus:border-eblue text-white font-digital text-sm outline-none" />
+            <input id="coCashInput" type="number" min="0" step="1000" inputmode="numeric" placeholder="Contoh: 10000" class="w-full px-3 py-2 bg-[#0B101B] border border-hudBorder focus:border-eblue text-white font-digital text-sm outline-none" />
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-1 mt-2"><button type="button" data-cash="exact" class="cash-chip hud-btn py-1.5 text-[10px] bg-surface border border-hudBorder text-white">Uang Pas</button><button type="button" data-cash="10000" class="cash-chip hud-btn py-1.5 text-[10px] bg-surface border border-hudBorder text-white">10rb</button><button type="button" data-cash="20000" class="cash-chip hud-btn py-1.5 text-[10px] bg-surface border border-hudBorder text-white">20rb</button><button type="button" data-cash="50000" class="cash-chip hud-btn py-1.5 text-[10px] bg-surface border border-hudBorder text-white">50rb</button><button type="button" data-cash="100000" class="cash-chip hud-btn py-1.5 text-[10px] bg-surface border border-hudBorder text-white">100rb</button></div>
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-1 mt-2">
+              <button type="button" data-cash="exact" class="cash-chip hud-btn py-1.5 text-[10px] bg-surface border border-hudBorder text-white">Uang Pas</button>
+              <button type="button" data-cash="10000" class="cash-chip hud-btn py-1.5 text-[10px] bg-surface border border-hudBorder text-white">10rb</button>
+              <button type="button" data-cash="20000" class="cash-chip hud-btn py-1.5 text-[10px] bg-surface border border-hudBorder text-white">20rb</button>
+              <button type="button" data-cash="50000" class="cash-chip hud-btn py-1.5 text-[10px] bg-surface border border-hudBorder text-white">50rb</button>
+              <button type="button" data-cash="100000" class="cash-chip hud-btn py-1.5 text-[10px] bg-surface border border-hudBorder text-white">100rb</button>
+            </div>
           </div>
           <div class="bg-[#0B101B] border border-hudBorder rounded-lg px-3 py-2 text-right">
             <div class="font-hud text-[10px] uppercase text-[#8E9BB5]">Kembalian</div>
             <div id="coChangeText" class="timer-display text-sm font-bold text-elime">Rp 0</div>
           </div>
         </div>
+        <div class="pt-1"><label for="coCustomerNote" class="block font-hud text-[10px] uppercase text-[#8E9BB5] mb-1">Nama Penyewa / Catatan (opsional)</label><input id="coCustomerNote" type="text" maxlength="120" placeholder="Nama pelanggan atau pesanan F&B" class="w-full px-3 py-2 bg-[#0B101B] border border-hudBorder text-white text-sm outline-none" /></div>
       </div>
 
       <div class="flex gap-2.5">
@@ -804,7 +813,10 @@
         const pausedCount = state.units.filter(function (u) { return u.status === "paused"; }).length;
         const doneCount = state.units.filter(function (u) { return u.status === "done"; }).length;
         const runningRev = state.units.reduce(function (sum, u) { return sum + getUnitCost(u); }, 0);
-        const todayRev = state.transactions.reduce(function (sum, t) { return sum + (Number(t.amount) || 0); }, 0);
+        const todayKey = new Date().toDateString();
+        const todayRev = state.transactions.reduce(function (sum, t) {
+          return new Date(Number(t.timestamp) || 0).toDateString() === todayKey ? sum + (Number(t.amount) || 0) : sum;
+        }, 0);
 
         document.getElementById("statActive").textContent = (runningCount + pausedCount) + "/" + UNIT_COUNT;
         document.getElementById("statPaused").textContent = pausedCount > 0 ? "(" + pausedCount + " pause)" : "";
@@ -897,6 +909,8 @@
         selectedPayMethod = "Tunai";
         const cashInput = document.getElementById("coCashInput");
         if (cashInput) cashInput.value = "";
+        const noteInput = document.getElementById("coCustomerNote");
+        if (noteInput) noteInput.value = "";
         document.getElementById("coChangeText").textContent = "Rp 0";
         document.getElementById("cashCalcWrap").classList.remove("hidden");
         document.querySelectorAll(".pay-method-btn").forEach(function (b) {
@@ -984,6 +998,14 @@
           });
         });
 
+        document.querySelectorAll(".cash-chip").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const value = btn.getAttribute("data-cash") === "exact" ? currentCheckoutTotal : Number(btn.getAttribute("data-cash")) || 0;
+            const input = document.getElementById("coCashInput");
+            input.value = String(value);
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+          });
+        });
         document.getElementById("coCashInput").addEventListener("input", function (e) {
           const paid = Number(e.target.value) || 0;
           const changeEl = document.getElementById("coChangeText");
@@ -1157,7 +1179,8 @@
             amount: amount,
             paymentMethod: selectedPayMethod,
             cashReceived: cashReceived,
-            change: selectedPayMethod === "Tunai" ? cashReceived - amount : 0
+            change: selectedPayMethod === "Tunai" ? cashReceived - amount : 0,
+            customerNote: (document.getElementById("coCustomerNote").value || "").trim()
           });
 
           u.status = "idle";
