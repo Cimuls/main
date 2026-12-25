@@ -529,6 +529,35 @@
           : calcPackageCost(u.totalPackageSec || u.selectedSec, u.category);
       }
 
+
+      // ===== ANDROID NATIVE ALARM =====
+      function scheduleNativeAlarm(u, remainingSec) {
+        if (!u || !window.ElvanoAlarm || typeof window.ElvanoAlarm.schedule !== "function") return;
+        if (u.mode !== "paket" || u.status !== "running") {
+          cancelNativeAlarm(u);
+          return;
+        }
+        const delay = Math.max(1000, Math.round((Number(remainingSec) || 0) * 1000));
+        try { window.ElvanoAlarm.schedule(u.id, u.label, delay); } catch (err) { /* native bridge unavailable */ }
+      }
+
+      function cancelNativeAlarm(u) {
+        if (!u || !window.ElvanoAlarm || typeof window.ElvanoAlarm.cancel !== "function") return;
+        try { window.ElvanoAlarm.cancel(u.id); } catch (err) { /* native bridge unavailable */ }
+      }
+
+      function syncNativeAlarms() {
+        state.units.forEach(function (u) {
+          if (u.status === "running" && u.mode === "paket") {
+            const elapsed = Math.max(0, (Date.now() - (Number(u.lastUpdated) || Date.now())) / 1000);
+            scheduleNativeAlarm(u, Math.max(0, (Number(u.remainingSec) || 0) - elapsed));
+          } else if (u.status === "idle" || u.status === "paused") {
+            cancelNativeAlarm(u);
+          }
+        });
+      }
+      window.syncNativeAlarms = syncNativeAlarms;
+
       // ===== WEB AUDIO API =====
       function updateAudioStatusUI() {
         const dot = document.getElementById("audioStatusDot");
@@ -592,7 +621,12 @@
           alarmInterval = null;
         }
         state.units.forEach(function (u) {
-          if (u.status === "done") u.alarmed = true;
+          if (u.status === "done") {
+            u.alarmed = true;
+            if (window.ElvanoAlarm && typeof window.ElvanoAlarm.stopNotification === "function") {
+              try { window.ElvanoAlarm.stopNotification(u.id); } catch (err) { /* ignore */ }
+            }
+          }
         });
         save();
         updateAlarmBanner();
@@ -1094,6 +1128,7 @@
             u.remainingSec = u.totalPackageSec;
             u.elapsedSec = 0;
             u.lastUpdated = Date.now();
+            scheduleNativeAlarm(u, u.remainingSec);
             save();
             updateUnitsUI();
             updateAlarmBanner();
@@ -1106,6 +1141,7 @@
             u.elapsedSec = 0;
             u.remainingSec = 0;
             u.lastUpdated = Date.now();
+            cancelNativeAlarm(u);
             save();
             updateUnitsUI();
             updateAlarmBanner();
@@ -1118,6 +1154,8 @@
               u.lastUpdated = Date.now();
               playBeep(740, 0.1);
             }
+            if (u.status === "running" && u.mode === "paket") scheduleNativeAlarm(u, u.remainingSec);
+            else cancelNativeAlarm(u);
             save();
             updateUnitsUI();
           } else if (action === "add-time") {
@@ -1130,6 +1168,7 @@
             }
             u.lastUpdated = Date.now();
             playBeep(960, 0.08);
+            if (u.status === "running" && u.mode === "paket") scheduleNativeAlarm(u, u.remainingSec);
             save();
             updateUnitsUI();
             updateAlarmBanner();
@@ -1158,6 +1197,7 @@
             u.remainingSec = 0;
             u.elapsedSec = 0;
             u.alarmed = false;
+            cancelNativeAlarm(u);
             save();
             updateUnitsUI();
             updateAlarmBanner();
@@ -1195,6 +1235,7 @@
           u.remainingSec = 0;
           u.elapsedSec = 0;
           u.alarmed = false;
+          cancelNativeAlarm(u);
           pendingCheckoutUnitId = null;
 
           save();
@@ -1327,6 +1368,7 @@
         updateAudioStatusUI();
         updateUnitsUI();
         updateAlarmBanner();
+        syncNativeAlarms();
         setInterval(tick, 1000);
       }
 
