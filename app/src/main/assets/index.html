@@ -1283,7 +1283,7 @@
           function csvCell(value) {
             return '"' + String(value == null ? "" : value).replace(/"/g, '""') + '"';
           }
-          const rows = [["Tanggal", "Jam", "Unit", "Kategori", "Mode", "Durasi", "Total (Rp)", "Metode Bayar", "Uang Diterima (Rp)", "Kembalian (Rp)"]];
+          const rows = [["Tanggal", "Jam", "Unit", "Kategori", "Mode", "Durasi", "Total (Rp)", "Metode Bayar", "Uang Diterima (Rp)", "Kembalian (Rp)", "Catatan Pelanggan"]];
           state.transactions.forEach(function (t) {
             const txDate = new Date(Number(t.timestamp) || 0);
             const dateLabel = [txDate.getFullYear(), String(txDate.getMonth() + 1).padStart(2, "0"), String(txDate.getDate()).padStart(2, "0")].join("-");
@@ -1297,7 +1297,8 @@
               Math.round(Number(t.amount) || 0),
               t.paymentMethod || "-",
               Math.round(Number(t.cashReceived) || 0),
-              Math.round(Number(t.change) || 0)
+              Math.round(Number(t.change) || 0),
+              t.customerNote || ""
             ]);
           });
           const csvContent = "\uFEFF" + rows.map(function (row) {
