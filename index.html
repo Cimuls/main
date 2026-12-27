@@ -489,251 +489,139 @@
         <section id="view-home-rental" class="view-section hidden space-y-7">
             <div class="hud-box clip-angled p-6 md:p-10 relative overflow-hidden diagonal-lines">
                 <div class="absolute -right-16 -top-20 w-64 h-64 bg-eblue/20 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="relative z-10 max-w-3xl">
+                <div class="relative z-10 max-w-4xl">
                     <span class="inline-flex items-center gap-2 px-3 py-1 bg-obsidian/80 border border-lime/50 text-[11px] font-heading font-bold uppercase tracking-widest text-lime">
                         <span class="w-2 h-2 rounded-full bg-lime live-dot"></span> HOME RENTAL • SEWA BAWA PULANG
                     </span>
                     <h2 class="font-display font-black text-3xl sm:text-4xl md:text-5xl uppercase leading-tight mt-4">Gaming seru,<br><span class="text-lime text-glow-lime">langsung di rumah!</span></h2>
-                    <p class="text-gray-300 mt-4 leading-relaxed max-w-2xl">Bawa keseruan PlayStation ke rumah. Pilih konsol saja atau paket lengkap dengan TV 32 inci. Cocok untuk mabar bersama teman dan keluarga.</p>
+                    <p class="text-gray-300 mt-4 leading-relaxed max-w-2xl">Mau mabar di Elvano Station atau boyong PlayStation ke rumah? Pilih durasi mulai 3 jam sampai 7 hari. Paket Home Rental sudah termasuk 2 stik dan kabel.</p>
                     <div class="flex flex-wrap gap-3 mt-6">
-                        <a href="https://wa.me/6281220262827?text=Halo%20Elvano%20Station%2C%20saya%20ingin%20tanya%20ketersediaan%20paket%20Home%20Rental." target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-lime hover:bg-lime-accent text-obsidian font-display font-black text-sm uppercase px-6 py-3 clip-btn glow-lime">
+                        <a href="https://wa.me/6281220262827?text=Halo%20Elvano%20Station%2C%20saya%20ingin%20pesan%20paket%20Home%20Rental." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-lime hover:bg-lime-accent text-obsidian font-display font-black text-sm uppercase px-6 py-3 clip-btn glow-lime">
                             <i class="fa-brands fa-whatsapp"></i> Tanya & Pesan via WhatsApp
                         </a>
                         <span class="inline-flex items-center gap-2 border border-borderline bg-obsidian/70 px-4 py-3 text-xs text-gray-300">
-                            <i class="fa-regular fa-clock text-eblue-accent"></i> Pilihan 12 & 24 jam
+                            <i class="fa-solid fa-clock text-eblue-accent"></i> Buka 07.30–23.00 WIB
                         </span>
                     </div>
                 </div>
             </div>
 
+            <div class="hud-box clip-angled-sm p-5 md:p-7">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+                    <div>
+                        <span class="text-xs font-heading font-bold uppercase tracking-widest text-eblue-accent">Play at Elvano Station</span>
+                        <h3 class="font-display font-black text-2xl sm:text-3xl uppercase">🕹️ Main di tempat</h3>
+                    </div>
+                    <p class="text-xs text-gray-400">Harga per unit, sudah termasuk 2 stik.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-obsidian/70 border border-eblue/60 p-5 flex items-center justify-between">
+                        <div><div class="text-xs font-heading font-bold uppercase tracking-widest text-eblue-accent">PlayStation 3</div><div class="text-xs text-gray-400 mt-1">Per jam</div></div>
+                        <strong class="font-display text-2xl text-white">Rp5.000</strong>
+                    </div>
+                    <div class="bg-obsidian/70 border border-lime/60 p-5 flex items-center justify-between">
+                        <div><div class="text-xs font-heading font-bold uppercase tracking-widest text-lime">PlayStation 4</div><div class="text-xs text-gray-400 mt-1">Per jam</div></div>
+                        <strong class="font-display text-2xl text-white">Rp7.000</strong>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-400 mt-4">Tambah stik ke-3 dan seterusnya: +Rp1.000/jam per stik.</p>
+            </div>
+
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-borderline pb-3">
                 <div>
                     <span class="text-xs font-heading font-bold uppercase tracking-widest text-eblue-accent">Home Rental Price List</span>
-                    <h3 class="font-display font-black text-2xl sm:text-3xl uppercase">Pilih paket sewaanmu</h3>
+                    <h3 class="font-display font-black text-2xl sm:text-3xl uppercase">🏠 Bawa pulang</h3>
                 </div>
-                <p class="text-xs text-gray-400 max-w-md">Harga dalam rupiah. Ketersediaan perangkat dikonfirmasi admin sebelum penyewaan.</p>
+                <p class="text-xs text-gray-400 max-w-md">Harga paket dalam rupiah. Semua paket termasuk 2 stik + kabel. Harga +TV adalah harga total paket konsol dan TV.</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                <article class="hud-box clip-angled-sm p-5 flex flex-col gap-4">
-                    <div class="flex items-center justify-between"><span class="text-[10px] font-heading font-bold tracking-widest text-eblue-accent uppercase">Console Only</span><i class="fa-brands fa-playstation text-2xl text-eblue-accent"></i></div>
-                    <h3 class="font-display font-black text-2xl uppercase">PS3</h3>
-                    <div class="flex flex-wrap gap-1.5" aria-label="Contoh game PS3">
-                        <span class="rounded-full border border-eblue/60 bg-eblue/10 px-2.5 py-1 text-[10px] font-heading font-bold text-eblue-accent">PES PATCH 2027</span>
-                        <span class="rounded-full border border-eblue/60 bg-eblue/10 px-2.5 py-1 text-[10px] font-heading font-bold text-eblue-accent">GTA V</span>
-                        <span class="rounded-full border border-eblue/60 bg-eblue/10 px-2.5 py-1 text-[10px] font-heading font-bold text-eblue-accent">NARUTO</span>
-                        <span class="rounded-full border border-eblue/60 bg-eblue/10 px-2.5 py-1 text-[10px] font-heading font-bold text-eblue-accent">TEKKEN</span>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <article class="hud-box clip-angled-sm p-5 md:p-6 flex flex-col gap-4">
+                    <div class="flex items-center justify-between"><div><span class="text-[10px] font-heading font-bold tracking-widest text-eblue-accent uppercase">Console Only</span><h3 class="font-display font-black text-2xl uppercase mt-1">PS3</h3></div><i class="fa-brands fa-playstation text-3xl text-eblue-accent"></i></div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead><tr class="text-[10px] uppercase tracking-wider text-gray-500 border-b border-borderline"><th class="text-left py-2">Durasi</th><th class="text-right py-2">PS3 saja</th><th class="text-right py-2">+ TV</th></tr></thead>
+                            <tbody class="divide-y divide-borderline">
+                                <tr><td class="py-2.5 text-gray-300">3 Jam</td><td class="py-2.5 text-right font-bold">Rp15.000</td><td class="py-2.5 text-right text-lime font-bold">Rp25.000</td></tr>
+                                <tr><td class="py-2.5 text-gray-300">6 Jam</td><td class="py-2.5 text-right font-bold">Rp25.000</td><td class="py-2.5 text-right text-lime font-bold">Rp40.000</td></tr>
+                                <tr><td class="py-2.5 text-gray-300">12 Jam</td><td class="py-2.5 text-right font-bold">Rp40.000</td><td class="py-2.5 text-right text-lime font-bold">Rp60.000</td></tr>
+                                <tr><td class="py-2.5 text-gray-300">24 Jam</td><td class="py-2.5 text-right font-bold">Rp65.000</td><td class="py-2.5 text-right text-lime font-bold">Rp100.000</td></tr>
+                                <tr><td class="py-2.5 text-gray-300">2 Hari</td><td class="py-2.5 text-right font-bold">Rp120.000</td><td class="py-2.5 text-right text-lime font-bold">Rp180.000</td></tr>
+                                <tr><td class="py-2.5 text-gray-300">3 Hari</td><td class="py-2.5 text-right font-bold">Rp165.000</td><td class="py-2.5 text-right text-lime font-bold">Rp250.000</td></tr>
+                                <tr class="bg-lime/5"><td class="py-2.5 text-lime font-bold">7 Hari</td><td class="py-2.5 text-right text-lime font-black">Rp325.000</td><td class="py-2.5 text-right text-lime font-black">Rp500.000</td></tr>
+                            </tbody>
+                        </table>
                     </div>
-                    <div class="space-y-2">
-                        <div class="flex justify-between items-center border-b border-borderline pb-2"><span class="text-xs text-gray-400">12 Jam</span><strong class="font-display text-xl text-white">Rp45.000</strong></div>
-                        <div class="flex justify-between items-center"><span class="text-xs text-gray-400">24 Jam</span><strong class="font-display text-xl text-lime">Rp75.000</strong></div>
-                    </div>
-                    <a href="https://wa.me/6281220262827?text=Halo%20Elvano%20Station%2C%20saya%20ingin%20menyewa%20PS3%20tanpa%20TV.%20Mohon%20info%20ketersediaannya." target="_blank" rel="noopener" class="mt-auto block text-center bg-surface hover:bg-eblue border border-eblue text-white font-display font-bold text-xs uppercase py-3 clip-btn">Pilih PS3</a>
+                    <div class="border border-lime/50 bg-lime/10 p-3 text-xs text-lime font-bold"><i class="fa-solid fa-fire mr-1"></i> Paket 7 hari: bayar 5 hari, main 7 hari!</div>
+                    <a href="https://wa.me/6281220262827?text=Halo%20Elvano%20Station%2C%20saya%20ingin%20pesan%20Home%20Rental%20PS3." target="_blank" rel="noopener noreferrer" class="mt-auto block text-center bg-surface hover:bg-eblue border border-eblue text-white font-display font-bold text-xs uppercase py-3 clip-btn">Pesan PS3</a>
                 </article>
-                <article class="hud-box clip-angled-sm p-5 flex flex-col gap-4 border-lime/70">
-                    <div class="flex items-center justify-between"><span class="text-[10px] font-heading font-bold tracking-widest text-lime uppercase">Console + TV</span><i class="fa-solid fa-tv text-2xl text-lime"></i></div>
-                    <h3 class="font-display font-black text-2xl uppercase">PS3 + TV 32"</h3>
-                    <div class="flex flex-wrap gap-1.5" aria-label="Contoh game PS3">
-                        <span class="rounded-full border border-eblue/60 bg-eblue/10 px-2.5 py-1 text-[10px] font-heading font-bold text-eblue-accent">PES PATCH 2027</span>
-                        <span class="rounded-full border border-eblue/60 bg-eblue/10 px-2.5 py-1 text-[10px] font-heading font-bold text-eblue-accent">GTA V</span>
-                        <span class="rounded-full border border-eblue/60 bg-eblue/10 px-2.5 py-1 text-[10px] font-heading font-bold text-eblue-accent">NARUTO</span>
-                        <span class="rounded-full border border-eblue/60 bg-eblue/10 px-2.5 py-1 text-[10px] font-heading font-bold text-eblue-accent">TEKKEN</span>
+
+                <article class="hud-box clip-angled-sm p-5 md:p-6 flex flex-col gap-4 border-lime/50">
+                    <div class="flex items-center justify-between"><div><span class="text-[10px] font-heading font-bold tracking-widest text-lime uppercase">Console Only</span><h3 class="font-display font-black text-2xl uppercase mt-1">PS4</h3></div><i class="fa-solid fa-gamepad text-3xl text-lime"></i></div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead><tr class="text-[10px] uppercase tracking-wider text-gray-500 border-b border-borderline"><th class="text-left py-2">Durasi</th><th class="text-right py-2">PS4 saja</th><th class="text-right py-2">+ TV</th></tr></thead>
+                            <tbody class="divide-y divide-borderline">
+                                <tr><td class="py-2.5 text-gray-300">3 Jam</td><td class="py-2.5 text-right font-bold">Rp25.000</td><td class="py-2.5 text-right text-lime font-bold">Rp35.000</td></tr>
+                                <tr><td class="py-2.5 text-gray-300">6 Jam</td><td class="py-2.5 text-right font-bold">Rp40.000</td><td class="py-2.5 text-right text-lime font-bold">Rp55.000</td></tr>
+                                <tr><td class="py-2.5 text-gray-300">12 Jam</td><td class="py-2.5 text-right font-bold">Rp65.000</td><td class="py-2.5 text-right text-lime font-bold">Rp85.000</td></tr>
+                                <tr><td class="py-2.5 text-gray-300">24 Jam</td><td class="py-2.5 text-right font-bold">Rp100.000</td><td class="py-2.5 text-right text-lime font-bold">Rp135.000</td></tr>
+                                <tr><td class="py-2.5 text-gray-300">2 Hari</td><td class="py-2.5 text-right font-bold">Rp180.000</td><td class="py-2.5 text-right text-lime font-bold">Rp240.000</td></tr>
+                                <tr><td class="py-2.5 text-gray-300">3 Hari</td><td class="py-2.5 text-right font-bold">Rp255.000</td><td class="py-2.5 text-right text-lime font-bold">Rp340.000</td></tr>
+                                <tr class="bg-lime/5"><td class="py-2.5 text-lime font-bold">7 Hari</td><td class="py-2.5 text-right text-lime font-black">Rp500.000</td><td class="py-2.5 text-right text-lime font-black">Rp675.000</td></tr>
+                            </tbody>
+                        </table>
                     </div>
-                    <div class="space-y-2">
-                        <div class="flex justify-between items-center border-b border-borderline pb-2"><span class="text-xs text-gray-400">12 Jam</span><strong class="font-display text-xl text-white">Rp70.000</strong></div>
-                        <div class="flex justify-between items-center"><span class="text-xs text-gray-400">24 Jam</span><strong class="font-display text-xl text-lime">Rp120.000</strong></div>
-                    </div>
-                    <a href="https://wa.me/6281220262827?text=Halo%20Elvano%20Station%2C%20saya%20ingin%20menyewa%20PS3%20plus%20TV%2032%20inci.%20Mohon%20info%20ketersediaannya." target="_blank" rel="noopener" class="mt-auto block text-center bg-surface hover:bg-lime hover:text-obsidian border border-lime text-white font-display font-bold text-xs uppercase py-3 clip-btn">Pilih PS3 + TV</a>
-                </article>
-                <article class="hud-box clip-angled-sm p-5 flex flex-col gap-4">
-                    <div class="flex items-center justify-between"><span class="text-[10px] font-heading font-bold tracking-widest text-eblue-accent uppercase">Console Only</span><i class="fa-solid fa-gamepad text-2xl text-eblue-accent"></i></div>
-                    <h3 class="font-display font-black text-2xl uppercase">PS4</h3>
-                    <div class="flex flex-wrap gap-1.5" aria-label="Contoh game PS4">
-                        <span class="rounded-full border border-lime/60 bg-lime/10 px-2.5 py-1 text-[10px] font-heading font-bold text-lime">PES / eFOOTBALL</span>
-                        <span class="rounded-full border border-lime/60 bg-lime/10 px-2.5 py-1 text-[10px] font-heading font-bold text-lime">GTA V</span>
-                        <span class="rounded-full border border-lime/60 bg-lime/10 px-2.5 py-1 text-[10px] font-heading font-bold text-lime">TEKKEN 7</span>
-                        <span class="rounded-full border border-lime/60 bg-lime/10 px-2.5 py-1 text-[10px] font-heading font-bold text-lime">NARUTO</span>
-                    </div>
-                    <div class="space-y-2">
-                        <div class="flex justify-between items-center border-b border-borderline pb-2"><span class="text-xs text-gray-400">12 Jam</span><strong class="font-display text-xl text-white">Rp70.000</strong></div>
-                        <div class="flex justify-between items-center"><span class="text-xs text-gray-400">24 Jam</span><strong class="font-display text-xl text-lime">Rp125.000</strong></div>
-                    </div>
-                    <a href="https://wa.me/6281220262827?text=Halo%20Elvano%20Station%2C%20saya%20ingin%20menyewa%20PS4%20tanpa%20TV.%20Mohon%20info%20ketersediaannya." target="_blank" rel="noopener" class="mt-auto block text-center bg-surface hover:bg-eblue border border-eblue text-white font-display font-bold text-xs uppercase py-3 clip-btn">Pilih PS4</a>
-                </article>
-                <article class="hud-box clip-angled-sm p-5 flex flex-col gap-4 border-fox/70">
-                    <div class="flex items-center justify-between"><span class="text-[10px] font-heading font-bold tracking-widest text-fox uppercase">Complete Set</span><i class="fa-solid fa-tv text-2xl text-fox"></i></div>
-                    <h3 class="font-display font-black text-2xl uppercase">PS4 + TV 32"</h3>
-                    <div class="flex flex-wrap gap-1.5" aria-label="Contoh game PS4">
-                        <span class="rounded-full border border-lime/60 bg-lime/10 px-2.5 py-1 text-[10px] font-heading font-bold text-lime">PES / eFOOTBALL</span>
-                        <span class="rounded-full border border-lime/60 bg-lime/10 px-2.5 py-1 text-[10px] font-heading font-bold text-lime">GTA V</span>
-                        <span class="rounded-full border border-lime/60 bg-lime/10 px-2.5 py-1 text-[10px] font-heading font-bold text-lime">TEKKEN 7</span>
-                        <span class="rounded-full border border-lime/60 bg-lime/10 px-2.5 py-1 text-[10px] font-heading font-bold text-lime">NARUTO</span>
-                    </div>
-                    <div class="space-y-2">
-                        <div class="flex justify-between items-center border-b border-borderline pb-2"><span class="text-xs text-gray-400">12 Jam</span><strong class="font-display text-xl text-white">Rp90.000</strong></div>
-                        <div class="flex justify-between items-center"><span class="text-xs text-gray-400">24 Jam</span><strong class="font-display text-xl text-lime">Rp160.000</strong></div>
-                    </div>
-                    <a href="https://wa.me/6281220262827?text=Halo%20Elvano%20Station%2C%20saya%20ingin%20menyewa%20PS4%20plus%20TV%2032%20inci.%20Mohon%20info%20ketersediaannya." target="_blank" rel="noopener" class="mt-auto block text-center bg-surface hover:bg-fox hover:text-obsidian border border-fox text-white font-display font-bold text-xs uppercase py-3 clip-btn">Pilih PS4 + TV</a>
+                    <div class="border border-lime/50 bg-lime/10 p-3 text-xs text-lime font-bold"><i class="fa-solid fa-fire mr-1"></i> Paket 7 hari: bayar 5 hari, main 7 hari!</div>
+                    <a href="https://wa.me/6281220262827?text=Halo%20Elvano%20Station%2C%20saya%20ingin%20pesan%20Home%20Rental%20PS4." target="_blank" rel="noopener noreferrer" class="mt-auto block text-center bg-surface hover:bg-lime hover:text-obsidian border border-lime text-white font-display font-bold text-xs uppercase py-3 clip-btn">Pesan PS4</a>
                 </article>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="hud-box p-5 clip-angled-sm">
-                    <h3 class="font-display font-bold uppercase text-lg text-lime mb-3"><i class="fa-solid fa-clipboard-check mr-2"></i>Ketentuan penyewaan</h3>
+                    <h3 class="font-display font-bold uppercase text-lg text-lime mb-3"><i class="fa-solid fa-gamepad mr-2"></i>Tambah stik</h3>
+                    <p class="text-xs text-gray-400 mb-3">Biaya tambahan per stik di luar 2 stik bawaan:</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between border-b border-borderline pb-2"><span class="text-gray-300">3–6 jam</span><strong>Rp5.000</strong></div>
+                        <div class="flex justify-between border-b border-borderline pb-2"><span class="text-gray-300">12–24 jam</span><strong>Rp10.000</strong></div>
+                        <div class="flex justify-between border-b border-borderline pb-2"><span class="text-gray-300">2 hari</span><strong>Rp15.000</strong></div>
+                        <div class="flex justify-between border-b border-borderline pb-2"><span class="text-gray-300">3 hari</span><strong>Rp20.000</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-300">7 hari</span><strong>Rp35.000</strong></div>
+                    </div>
+                </div>
+                <div class="hud-box p-5 clip-angled-sm">
+                    <h3 class="font-display font-bold uppercase text-lg text-fox mb-3"><i class="fa-solid fa-truck-fast mr-2"></i>Ongkir antar-jemput PP</h3>
+                    <p class="text-xs text-gray-400 mb-3">Dihitung dari Elvano Station, Gembongan Mekar.</p>
+                    <div class="space-y-3 text-sm">
+                        <div class="border-b border-borderline pb-2"><div class="flex justify-between gap-2"><strong>Zona 1 · ≤2 km</strong><strong class="text-lime">Rp10.000</strong></div><p class="text-xs text-gray-400 mt-1">Gratis untuk paket ≥24 jam · +TV Rp15.000</p></div>
+                        <div class="border-b border-borderline pb-2"><div class="flex justify-between gap-2"><strong>Zona 2 · &gt;2–5 km</strong><strong>Rp15.000</strong></div><p class="text-xs text-gray-400 mt-1">Gratis untuk paket 3–7 hari · +TV Rp25.000</p></div>
+                        <div class="border-b border-borderline pb-2"><div class="flex justify-between gap-2"><strong>Zona 3 · &gt;5–10 km</strong><strong>Rp25.000–30.000</strong></div><p class="text-xs text-gray-400 mt-1">+TV Rp40.000–50.000</p></div>
+                        <div><div class="flex justify-between gap-2"><strong>Zona 4 · &gt;10 km</strong><strong>Rp30.000 + Rp3.000/km</strong></div><p class="text-xs text-gray-400 mt-1">+TV: kesepakatan khusus</p></div>
+                    </div>
+                    <p class="text-[11px] text-fox mt-3">* Paket 3 jam hanya tersedia untuk ambil dan antar sendiri.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="hud-box p-5 clip-angled-sm">
+                    <h3 class="font-display font-bold uppercase text-lg text-lime mb-3"><i class="fa-solid fa-clipboard-check mr-2"></i>Syarat & ketentuan</h3>
                     <ul class="space-y-2 text-sm text-gray-300">
-                        <li><i class="fa-solid fa-check text-lime mr-2"></i>Verifikasi identitas menggunakan KTP.</li>
-                        <li><i class="fa-solid fa-check text-lime mr-2"></i>Pembayaran dilakukan di awal.</li>
-                        <li><i class="fa-solid fa-check text-lime mr-2"></i>Pengambilan dan pengembalian dilakukan sendiri di Elvano Station.</li>
-                        <li><i class="fa-solid fa-check text-lime mr-2"></i>Waktu sewa dihitung sejak perangkat dibawa keluar.</li>
-                        <li><i class="fa-solid fa-check text-lime mr-2"></i>Perpanjangan harus dikonfirmasi sebelum masa sewa berakhir.</li>
+                        <li><i class="fa-solid fa-check text-lime mr-2"></i>KTP asli diperiksa dan dititipkan langsung saat serah terima. Tidak perlu mengirim foto KTP lewat chat atau formulir.</li>
+                        <li><i class="fa-solid fa-check text-lime mr-2"></i>Pembayaran lunas di awal.</li>
+                        <li><i class="fa-solid fa-check text-lime mr-2"></i>Paket +TV wajib verifikasi alamat domisili.</li>
+                        <li><i class="fa-solid fa-check text-lime mr-2"></i>Cek kondisi dan kelengkapan unit bersama saat pengambilan dan pengembalian.</li>
+                        <li><i class="fa-solid fa-check text-lime mr-2"></i>Kerusakan akibat kelalaian penyewa menjadi tanggung jawab penyewa.</li>
                     </ul>
                 </div>
                 <div class="hud-box p-5 clip-angled-sm">
-                    <h3 class="font-display font-bold uppercase text-lg text-fox mb-3"><i class="fa-solid fa-shield-halved mr-2"></i>Jaga perangkat bersama</h3>
-                    <p class="text-sm text-gray-300 leading-relaxed">Periksa kondisi dan kelengkapan perangkat bersama admin sebelum dibawa pulang. Perangkat wajib dikembalikan lengkap dan dalam kondisi baik. Kerusakan atau kehilangan ditangani berdasarkan hasil pemeriksaan dan kesepakatan penyewaan.</p>
-                    <a href="https://wa.me/6281220262827?text=Halo%20Elvano%20Station%2C%20saya%20ingin%20booking%20Home%20Rental." target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-4 text-lime font-heading font-bold uppercase text-xs hover:underline"><i class="fa-brands fa-whatsapp"></i> Hubungi admin</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== 2. BOOKING (booking.html + booking.js) ==================== -->
-        <section id="view-booking" class="view-section hidden space-y-6">
-            <div class="border-b border-borderline pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                <div>
-                    <span class="text-xs font-heading font-bold uppercase tracking-widest text-lime">PEMESANAN UNIT</span>
-                    <h2 class="font-display font-black text-3xl uppercase text-white">Booking / Tanya Ketersediaan</h2>
-                </div>
-                <p class="text-xs text-gray-400">Pilih konsol, unit, tanggal, dan durasi. Permintaan akan diteruskan ke WhatsApp admin untuk konfirmasi.</p>
-                <p class="text-xs text-lime/90 mt-2"><i class="fa-solid fa-circle-info mr-1"></i>Jam operasional 07.30–23.00 WIB. Ketersediaan slot akan dikonfirmasi admin melalui WhatsApp.</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Left Form -->
-                <div class="lg:col-span-8 space-y-6">
-                    <!-- 1. Kategori -->
-                    <div class="hud-box p-5 clip-angled-sm">
-                        <h3 class="font-heading font-bold uppercase tracking-wider text-sm text-gray-300 mb-3">
-                            <span class="text-lime mr-2">01.</span>Pilih Konsol
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="category-selector">
-                            <button type="button" onclick="selectCategory('PS3')" data-cat="PS3" class="cat-btn p-3.5 border text-left clip-angled-sm transition-all">
-                                <i class="fa-brands fa-playstation text-lg mb-1"></i><div class="font-display font-bold text-sm uppercase">PS3</div><div class="text-[11px] font-mono opacity-80">Rp 5k/jam</div>
-                            </button>
-                            <button type="button" onclick="selectCategory('PS4')" data-cat="PS4" class="cat-btn p-3.5 border text-left clip-angled-sm transition-all">
-                                <i class="fa-solid fa-gamepad text-lg mb-1"></i><div class="font-display font-bold text-sm uppercase">PS4</div><div class="text-[11px] font-mono opacity-80">Rp 7k/jam</div>
-                            </button>
-                            <button type="button" onclick="selectCategory('Steam Deck')" data-cat="Steam Deck" class="cat-btn p-3.5 border text-left clip-angled-sm transition-all">
-                                <i class="fa-solid fa-gamepad text-lg mb-1"></i><div class="font-display font-bold text-sm uppercase">Steam Deck</div><div class="text-[11px] font-mono opacity-80">Rp 7k/jam</div>
-                            </button>
-                        </div>
+                    <h3 class="font-display font-bold uppercase text-lg text-fox mb-3"><i class="fa-solid fa-shield-halved mr-2"></i>Keterlambatan & kontak</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">Toleransi keterlambatan pengembalian 15 menit. Setelah toleransi, denda dihitung per jam: PS3 Rp5.000/jam dan PS4 Rp7.000/jam.</p>
+                    <div class="border-t border-borderline mt-4 pt-4 space-y-2 text-sm text-gray-300">
+                        <p><i class="fa-solid fa-location-dot text-eblue-accent mr-2"></i>Jl. Delima, Dusun 02, RT.03 RW.02, Gembongan Mekar, Cirebon</p>
+                        <p><i class="fa-regular fa-clock text-eblue-accent mr-2"></i>07.30–23.00 WIB</p>
+                        <p><i class="fa-brands fa-whatsapp text-lime mr-2"></i>0812-2026-2827</p>
                     </div>
-
-                    <!-- 2. Visual Slot Picker -->
-                    <div class="hud-box p-5 clip-angled-sm">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <h3 class="font-heading font-bold uppercase tracking-wider text-sm text-gray-300">
-                                <span class="text-lime mr-2">02.</span>Pilih Slot Unit
-                            </h3>
-                            <div class="flex items-center gap-3 text-[11px] font-heading font-bold uppercase">
-                                <span class="flex items-center gap-1"><span class="w-3 h-3 bg-lime/20 border border-lime inline-block"></span> Tersedia</span>
-                                <span class="flex items-center gap-1"><span class="w-3 h-3 bg-eblue inline-block"></span> Dipilih</span>
-                                <span class="flex items-center gap-1"><span class="w-3 h-3 bg-fox/30 border border-fox inline-block"></span> Terisi</span>
-                            </div>
-                        </div>
-                        <div id="station-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5"></div>
-                        <p class="text-[11px] text-gray-500 mt-3">Status slot pada halaman ini merupakan pilihan unit. Jadwal final tetap menunggu konfirmasi admin.</p>
-                    </div>
-
-                    <!-- 3. Form Detail -->
-                    <div class="hud-box p-5 clip-angled-sm space-y-4">
-                        <h3 class="font-heading font-bold uppercase tracking-wider text-sm text-gray-300">
-                            <span class="text-lime mr-2">03.</span>Jadwal & Data Pemesan
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <div>
-                                <label class="block text-xs uppercase font-heading font-bold text-gray-400 mb-1">Tanggal</label>
-                                <input type="date" id="booking-date" class="w-full bg-obsidian border border-borderline focus:border-eblue text-white px-3 py-2.5 text-sm outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs uppercase font-heading font-bold text-gray-400 mb-1">Jam Mulai</label>
-                                <select id="booking-time" onchange="updateDurationOptions()" class="w-full bg-obsidian border border-borderline focus:border-eblue text-white px-3 py-2.5 text-sm outline-none">
-                                    <option value="08:00">08:00 WIB</option>
-                                    <option value="10:00">10:00 WIB</option>
-                                    <option value="12:00">12:00 WIB</option>
-                                    <option value="14:00">14:00 WIB</option>
-                                    <option value="16:00">16:00 WIB</option>
-                                    <option value="18:00">18:00 WIB</option>
-                                    <option value="19:00">19:00 WIB</option>
-                                    <option value="20:00">20:00 WIB</option>
-                                    <option value="21:00">21:00 WIB</option>
-                                    <option value="22:00">22:00 WIB</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs uppercase font-heading font-bold text-gray-400 mb-1">Durasi (Jam)</label>
-                                <select id="booking-duration" onchange="updateBookingSummary()" class="w-full bg-obsidian border border-borderline focus:border-eblue text-white px-3 py-2.5 text-sm outline-none">
-                                    <option value="1">1 Jam</option>
-                                    <option value="2" selected>2 Jam</option>
-                                    <option value="3">3 Jam</option>
-                                    <option value="4">4 Jam</option>
-                                    <option value="5">5 Jam</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs uppercase font-heading font-bold text-gray-400 mb-1">Nama Lengkap *</label>
-                                <input type="text" id="booking-name" autocomplete="name" placeholder="Nama lengkap / Nickname" class="w-full bg-obsidian border border-borderline focus:border-eblue text-white px-3 py-2.5 text-sm outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs uppercase font-heading font-bold text-gray-400 mb-1">No. WhatsApp *</label>
-                                <input type="tel" id="booking-phone" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxxx" class="w-full bg-obsidian border border-borderline focus:border-eblue text-white px-3 py-2.5 text-sm outline-none">
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs uppercase font-heading font-bold text-gray-400 mb-1">Jumlah Controller</label>
-                                <select id="booking-controllers" onchange="updateBookingSummary()" class="w-full bg-obsidian border border-borderline focus:border-eblue text-white px-3 py-2.5 text-sm outline-none">
-                                    <option value="2" selected>2 Controller — termasuk tarif</option>
-                                    <option value="3">3 Controller — tambah Rp 1.000/jam</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs uppercase font-heading font-bold text-gray-400 mb-1">Nomor Member (Opsional)</label>
-                                <input type="text" id="booking-member-id" oninput="updateBookingSummary()" placeholder="Contoh: ELV-MEM-101" class="w-full bg-obsidian border border-borderline focus:border-lime text-white px-3 py-2.5 text-sm outline-none uppercase">
-                            </div>
-                            <div>
-                                <label class="block text-xs uppercase font-heading font-bold text-gray-400 mb-1">Catatan Tambahan</label>
-                                <input type="text" id="booking-notes" placeholder="Contoh: Request 4 stick / game FC25" class="w-full bg-obsidian border border-borderline focus:border-eblue text-white px-3 py-2.5 text-sm outline-none">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Summary Box -->
-                <div class="lg:col-span-4">
-                    <div class="hud-box p-6 clip-angled sticky top-24 space-y-4">
-                        <div class="border-b border-borderline pb-3">
-                            <h3 class="font-display font-bold uppercase text-lg text-white">Kalkulasi Harga</h3>
-                            <p class="text-xs text-gray-400">Berdasarkan tarif unit dan durasi bermain</p>
-                        </div>
-                        <div class="space-y-2.5 text-sm">
-                            <div class="flex justify-between"><span class="text-gray-400">Kategori</span><span class="font-bold text-white" id="sum-category">PS3</span></div>
-                            <div class="flex justify-between"><span class="text-gray-400">Unit Dipilih</span><span class="font-mono font-bold text-eblue-accent" id="sum-station">-</span></div>
-                            <div class="flex justify-between"><span class="text-gray-400">Tarif / Jam</span><span class="font-mono text-white" id="sum-rate">Rp 5.000</span></div>
-                            <div class="flex justify-between"><span class="text-gray-400">Durasi</span><span class="font-bold text-white" id="sum-duration">2 Jam</span></div>
-                            <div class="flex justify-between"><span class="text-gray-400">Controller ke-3</span><span class="font-mono text-white" id="sum-controller-fee">Rp 0</span></div>
-                            
-                            <div id="sum-package-note" class="hidden text-xs text-lime bg-lime/10 border border-lime/40 p-2">Paket Hemat aktif — 3 jam pertama Rp 20.000, jam berikutnya Rp 6.000/jam.</div>
-                            <div class="flex justify-between border-t border-borderline pt-3">
-                                <span class="font-heading font-bold uppercase text-gray-200">Total Bayar</span>
-                                <span class="font-display font-black text-2xl text-lime text-glow-lime" id="sum-total">Rp 10.000</span>
-                            </div>
-                        </div>
-                        <button onclick="submitBooking()" class="w-full bg-eblue hover:bg-eblue-accent text-white font-display font-black uppercase tracking-wider py-3.5 clip-btn glow-blue transition-all">
-                            <i class="fa-solid fa-check-double mr-2"></i>Konfirmasi Booking
-                        </button>
-                    </div>
+                    <a href="https://wa.me/6281220262827?text=Halo%20Elvano%20Station%2C%20saya%20ingin%20booking%20Home%20Rental." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-lime font-heading font-bold uppercase text-xs hover:underline"><i class="fa-brands fa-whatsapp"></i> Hubungi admin</a>
                 </div>
             </div>
         </section>
